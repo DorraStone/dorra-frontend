@@ -213,7 +213,7 @@ const MAX_PROMOS=2;
    Flip BLACK_FRIDAY to false to switch the whole thing off (banner, free items, mystery gifts).
    Offer 1: for every 3 pieces in the cart the lowest-priced one is free (3 -> 1 free, 6 -> 2 free, 9 -> 3 free ...).
    Offer 2: every EGP 1,000 spent on pieces (after discounts, shipping not counted) adds 1 mystery gift. */
-const BLACK_FRIDAY=true;
+const BLACK_FRIDAY=false;
 const MYSTERY_STEP=1000;
 function bfCalc(cart){
   const none={freeCount:0,value:0,custom:0,standard:0,toNext:3,units:0};
