@@ -200,6 +200,34 @@ const VISIBLE_CATALOG=CATALOG.filter(p=>!p.hidden);
 const SHOW_SET_PROMO=false;
 
 
+
+// A short, human note on each piece's name, shown on its product page ("The name").
+// Add a line here when a new piece is added - pieces without one simply show nothing.
+const NAME_STORIES={
+  "Nile":"The river every Egyptian story begins with. Herodotus called Egypt \"the gift of the Nile\" - and two pearls wound into one spiral felt like the right way to say it.",
+  "Sinai":"Sinai's red granite mountains are full of quartz that flashes in the afternoon sun. These beads catch the light the same way.",
+  "Ra":"Ra was the sun god, said to sail across the sky each day. Tiger's eye glows from inside as you turn it - the shimmer is called chatoyancy, from the French for \"cat's eye\".",
+  "Luxor":"Luxor comes from the Arabic al-Uqsur, \"the palaces\" - the name travellers gave the ancient city of Thebes, home of Karnak and the Valley of the Kings.",
+  "Siwa":"Siwa is a desert oasis near the Libyan border, with salt lakes and palm groves. Alexander the Great crossed the desert to consult its oracle of Amun - every agate here is just as one-of-a-kind.",
+  "Marsa":"Marsa means \"harbour\" in Arabic - the same word that begins Marsa Alam and Marsa Matruh. Turquoise, the colour of a calm bay.",
+  "Mira":"Mira is a real star, named \"the wonderful\" because it brightens and fades over the year. A small ring, a small light.",
+  "Céleste":"Céleste is French for \"heavenly\", from the Latin for \"of the sky\". Turquoise has been called a piece of sky since the pharaohs, who mined it in Sinai over 4,000 years ago.",
+  "Alexandria":"Alexander the Great founded Alexandria in 331 BC, and its lighthouse became one of the Seven Wonders. Pliny tells how Cleopatra once dissolved a pearl in vinegar to win a wager.",
+  "Alexandria Mini":"A smaller echo of Alexandria - the same pearls and colours, scaled down for everyday wear.",
+  "Nour":"Nour means \"light\" in Arabic. One soft stone, worn close - rose quartz is said to be the stone of gentle love.",
+  "Mediterranean":"Mediterranean comes from the Latin for \"in the middle of the land\" - the sea that sits between continents. Pearls, naturally, come from the sea.",
+  "Wadi":"A wadi is a dry valley that fills with water only after rain, then goes quiet again. Turquoise and amethyst, the colours of the desert after a storm.",
+  "Fossil Coast":"Egypt's deserts were once seabed. In Wadi El-Hitan, the Valley of the Whales, 40-million-year-old whale skeletons still lie in the sand.",
+  "Hurghada":"Hurghada was a small fishing village before it became the Red Sea's best-known port. Coral and turquoise, the colours of the reef just offshore.",
+  "Dahab":"Dahab means \"gold\" in Arabic - named for the sand of its Sinai bay. Tiger's eye brings the same warm gold to your wrist.",
+  "Sahl Hasheesh":"Sahl Hasheesh is a quiet bay on the Red Sea, roughly \"the grassy plain\" in Arabic. Tiger's eye and crystal quartz, sand and sea glass.",
+  "Rosetta":"Rosetta is the Nile Delta town, called Rashid in Arabic, where the Rosetta Stone was found in 1799 - the key that let us read hieroglyphs again. Rose quartz, for a name that begins with a rose.",
+  "Sun & Salt":"Salt was once traded like gold, and Egypt's coasts have been drying it in the sun for thousands of years. Tiger's eye for the sun, pearls for the sea.",
+  "Snow":"The Greeks called quartz krystallos - \"ice\" - because they believed it was water frozen so hard it could never melt. Crystal quartz and pearl, for a piece that looks like frost.",
+  "The Original":"The first piece we ever made, and the one that started Dorra. Simple on purpose.",
+  "The Citadel":"Saladin began building the Citadel of Cairo in 1176, and it was the seat of Egypt's rulers for nearly 700 years. Strong stones, held together carefully.",
+  "Onyx":"Onyx comes from the Greek word for \"fingernail\" - ancient writers thought the banded stone looked like one. Deep hematite, set against soft pearl."
+};
 const RING_NUM_SIZES=["5","6","7","8","9","10"]; // standard (US) ring sizes, shown on every ring alongside Small-Pinky
 const STONES=["Coral","Malachite","Turquoise","Tiger's Eye","Amethyst","Pearl","Rose Quartz","Agate","Hematite","Crystal Quartz","Lava Stone"];
 // Promo codes: percent off the product subtotal (not shipping). expires:null means no expiry.
@@ -1899,6 +1927,10 @@ function DetailPage({product,initStone,onBack,onA}){
           <h1 className="detail-name">{product.name}</h1>
           <div className="detail-price">{fmt(price)}</div>
           {product.desc&&<p className="detail-desc">{product.desc}</p>}
+          {NAME_STORIES[product.name]&&<div style={{margin:"0 0 16px",padding:"12px 14px",borderLeft:"2px solid var(--gold)",background:"rgba(184,145,60,.05)"}}>
+            <div style={{fontSize:12,letterSpacing:".22em",textTransform:"uppercase",color:"var(--gold)",marginBottom:4}}>The name</div>
+            <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.75,margin:0,fontStyle:"italic"}}>{NAME_STORIES[product.name]}</p>
+          </div>}
 
           <div style={{marginBottom:16,paddingBottom:14,borderBottom:"1px solid rgba(26,18,10,.08)"}}>
             <div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",marginBottom:6}}>Materials</div>
