@@ -168,32 +168,71 @@ const IMGS={
 
 const CATALOG=[
   {id:23,name:"Nile",subtype:"Statement",type:"Ring",price:249,sizes:["Small","Medium","Large","Pinky"],stones:["Pearl","Pearl"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],img:"nile_2",img2:"nile_1",desc:"Thick hand-hammered copper wire spiralling around two freshwater pearls, one at each end, like the river it is named after. A bold ring that moves with your hand.",care:"Pearl must not contact water or perfume. Put on last, take off first."},
-  {id:24,name:"Sinai",subtype:"Statement",type:"Ring",price:199,sizes:["Small","Medium","Large","Pinky"],stones:["Crystal Quartz","Crystal Quartz","Crystal Quartz"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],shadeOptions:["Smoky & Clear","Smoky Grey","Clear","Ruby Red","Green Blue","Baby Blue","Orange","Green","Purple"],img:"sinai_2",desc:"A double wrap of thick copper wire holding faceted crystal quartz beads that catch the light - smoky and clear, as pictured. Choose your shade for each stone.",care:"Handle gently. Rinse with cool water occasionally. Avoid harsh chemicals."},
+  {id:24,name:"Sinai",subtype:"Statement",type:"Ring",price:199,sizes:["Small","Medium","Large","Pinky"],stones:["Crystal Quartz","Crystal Quartz","Crystal Quartz"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],shadeOptions:["Smoky & Clear","Smoky Grey","Clear","Ruby Red","Green Blue","Baby Blue","Orange","Green","Purple"],img:"sinai_2",desc:"A double wrap of thick copper wire holding faceted decorative crystal beads that catch the light - smoky and clear, as pictured. Choose your shade for each stone.",care:"Handle gently. Rinse with cool water occasionally. Avoid harsh chemicals."},
   {id:25,name:"Ra",subtype:"Statement",type:"Ring",price:299,sizes:["Small","Medium","Large","Pinky"],stones:["Tiger's Eye"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],img:"ra_1",desc:"One large round tiger's eye caged in coiled copper wire on a thick, layered band. Warm like the sun it is named for.",care:"Avoid prolonged water and perfume. Wipe with a soft dry cloth."},
   {id:26,name:"Luxor",subtype:"Standard",type:"Ring",price:149,sizes:["Small","Medium","Large","Pinky"],stones:["Rose Quartz"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],img:"luxor_1",img2:"luxor_2",desc:"Three raw-cut stone chips set on a doubled gold wire band. Choose rose quartz or agate - the photos show both styles of stone.",care:"Avoid prolonged sunlight. Clean gently with cool water."},
   {id:22,name:"Siwa",subtype:"Statement",type:"Ring",price:299,sizes:["Small","Medium","Large","Pinky"],stones:["Agate"],img:"siwa_1",img2:"siwa_2",img3:"siwa_3",desc:"A statement ring set with a single agate stone, hand-wound on a slim copper band. Agate comes in naturally varied colors and patterns - no two stones are exactly alike.",care:"Handle gently. Wipe with a soft dry cloth. Avoid harsh chemicals and prolonged water exposure."},
   {id:15,name:"Marsa",subtype:"Statement",type:"Ring",price:199,sizes:["Small","Medium","Large","Pinky"],stones:["Turquoise"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral"],img:"marsa_1",img2:"marsa_2",desc:"A statement ring set with turquoise, hand-wound on a slim copper band.",care:"Porous stone - avoid water, perfume, lotions and direct sunlight. Wipe with a soft dry cloth only."},
-  {id:17,name:"Mira",subtype:"Standard",type:"Ring",price:99,sizes:["Small","Medium","Large","Pinky"],stones:["Crystal Quartz","Crystal Quartz","Crystal Quartz"],lockedStone:true,img:"mira_1",img2:"mira_2",desc:"Our most delicate ring - three crystal quartz stones on a fine copper band. Wear it as a pinky ring or on any finger you like, whichever fits best. Crystal quartz comes in six shades - Ruby Red (pictured), Green Blue, Baby Blue, Orange, Green and Purple. Choose yours at checkout.",care:"Handle gently. Rinse with cool water occasionally. Avoid harsh chemicals."},
+  {id:17,name:"Mira",subtype:"Standard",type:"Ring",price:99,sizes:["Small","Medium","Large","Pinky"],stones:["Crystal Quartz","Crystal Quartz","Crystal Quartz"],lockedStone:true,img:"mira_1",img2:"mira_2",desc:"Our most delicate ring - three decorative crystal stones on a fine copper band. Wear it as a pinky ring or on any finger you like, whichever fits best. Decorative crystal comes in six shades - Ruby Red (pictured), Green Blue, Baby Blue, Orange, Green and Purple. Choose yours at checkout.",care:"Handle gently. Rinse with cool water occasionally. Avoid harsh chemicals."},
   {id:18,name:"Céleste",type:"Necklace",price:999,stones:["Turquoise","Pearl"],img:"celeste_1",img2:"celeste_2",img3:"celeste_3",desc:"Turquoise and freshwater pearl on a gold-toned stainless steel chain. A quiet luxury piece for everyday wear.",care:"Turquoise - avoid water, perfume and direct sunlight. Pearl must not contact liquids or perfume."},
-  {id:8,name:"Alexandria",type:"Necklace",price:659,variesPerOrder:true,stones:["Pearl","Crystal Quartz","Amethyst","Agate"],img:"alexandria_1",img2:"alexandria_2",img3:"alexandria_3",img4:"alexandria_silver_1",desc:"Freshwater pearls at the heart of this necklace, joined by crystal quartz, amethyst, and agate on a gold or silver-toned stainless steel chain. Exact stone selection varies with each piece.",care:"Pearl must not contact perfume, water, or oils. Put on last."},
+  {id:8,name:"Alexandria",type:"Necklace",price:659,variesPerOrder:true,stones:["Pearl","Crystal Quartz","Amethyst","Agate"],img:"alexandria_1",img2:"alexandria_2",img3:"alexandria_3",img4:"alexandria_silver_1",desc:"Freshwater pearls at the heart of this necklace, joined by decorative crystal, amethyst, and agate on a gold or silver-toned stainless steel chain. Exact stone selection varies with each piece.",care:"Pearl must not contact perfume, water, or oils. Put on last."},
   {id:20,name:"Nour",type:"Necklace",price:299,freeSwap:true,stones:["Rose Quartz"],img:"rose_1",img2:"rose_2",desc:"A single stone, quietly stated - rose quartz on a gold-toned stainless steel chain. The stone can be swapped for any other at no extra cost.",care:"Avoid prolonged sunlight. Clean gently with cool water."},
-  {id:7,name:"Mediterranean",type:"Necklace",price:659,stones:["Pearl","Crystal Quartz"],img:"mediterranean_1",img2:"mediterranean_2",img3:"mediterranean_3",desc:"Three luminous pearls cradled in hand-wound gold copper wire, flanked by soft Crystal Quartz rondelles. A quiet statement on a gold stainless steel chain.",care:"Pearl must not contact perfume or water. Put on last, take off first."},
+  {id:7,name:"Mediterranean",type:"Necklace",price:659,stones:["Pearl","Crystal Quartz"],img:"mediterranean_1",img2:"mediterranean_2",img3:"mediterranean_3",desc:"Three luminous pearls cradled in hand-wound gold copper wire, flanked by soft decorative crystal rondelles. A quiet statement on a gold stainless steel chain.",care:"Pearl must not contact perfume or water. Put on last, take off first."},
   {id:10,name:"Wadi",type:"Necklace",price:659,stones:["Turquoise","Amethyst"],img:"wadi_1",img2:"wadi_2",desc:"Turquoise and deep amethyst spheres on a stainless steel and copper chain.",care:"Turquoise is sensitive to moisture. Put on after applying perfume."},
-  {id:9,name:"Fossil Coast",type:"Necklace",price:659,variesPerOrder:true,stones:["Crystal Quartz"],img:"fossilcoast_1",img2:"fossilcoast_2",img3:"fossilcoast_3",desc:"A layered necklace on a gold-toned stainless steel chain, mainly hand-selected glass beads with Crystal Quartz. Exact bead selection varies with each piece.",care:"Remove before water."},
-  {id:19,name:"Alexandria Mini",type:"Necklace",price:450,variesPerOrder:true,stones:["Pearl","Crystal Quartz","Amethyst","Agate"],img:"alexmini_1",img2:"alexmini_2",desc:"A smaller-scale take on Alexandria - freshwater pearls, crystal quartz, amethyst and agate on a gold-toned stainless steel chain. Exact stone selection varies with each piece.",care:"Pearl must not contact perfume or water. Handle gently."},
-  {id:21,name:"Hurghada",type:"Bracelet",price:599,sizes:["Small","Medium","Large"],stones:["Coral","Turquoise"],img:"hurghada_1",img2:"hurghada_2",desc:"Coral and turquoise threaded together on hand-wound copper wire - a warm, coastal pairing inspired by the Red Sea.",care:"Coral and turquoise are porous - avoid water, perfume, lotions and direct sunlight."},
-  {id:2,name:"Dahab",type:"Bracelet",price:599,sizes:["Small","Medium","Large"],stones:["Turquoise","Pearl","Tiger's Eye"],img:"dahab_2",img2:"dahab_1",img3:"dahab_3",desc:"A large raw Turquoise stone at the centre of a doubled copper spiral, with Tiger's Eye spheres and freshwater pearl clusters. Every detail shaped by hand over four days.",care:"Turquoise - handle gently, avoid water and perfume. Pearl must not contact liquids. Dry cloth only."},
-  {id:4,name:"Sahl Hasheesh",type:"Bracelet",price:399,sizes:["Small","Medium","Large"],stones:["Tiger's Eye","Crystal Quartz"],img:"sahlhasheesh_4",img2:"sahlhasheesh_5",img3:"sahlhasheesh_1",img4:"sahlhasheesh_2",img5:"sahlhasheesh_3",desc:"Tiger's Eye and crystal quartz threaded across a copper wire structure, anchored by hand-wound spiral clasps for added strength. Textured, earthy, made to wear every day.",care:"Copper patinas naturally. Polish with a dry cloth or lemon juice.",durabilityNote:"Crafted with extra structural wire spirals for enhanced durability and a resilient shape."},
+  {id:9,name:"Fossil Coast",type:"Necklace",price:659,variesPerOrder:true,stones:["Crystal Quartz"],img:"fossilcoast_1",img2:"fossilcoast_2",img3:"fossilcoast_3",desc:"A layered necklace on a gold-toned stainless steel chain, made mainly with hand-selected glass beads and decorative crystal. The glass is there for its colour and is not a natural stone. The exact beads vary with each piece.",stoneLabel:"Glass Beads - Decorative Crystal",materialsText:"Copper base, stainless steel chain, decorative glass beads, decorative crystal.",glass:true,famWord:"beads",care:"Remove before water."},
+  {id:19,name:"Alexandria Mini",type:"Necklace",price:450,variesPerOrder:true,stones:["Pearl","Crystal Quartz","Amethyst","Agate"],img:"alexmini_1",img2:"alexmini_2",desc:"A smaller-scale take on Alexandria - freshwater pearls, decorative crystal, amethyst and agate on a gold-toned stainless steel chain. Exact stone selection varies with each piece.",care:"Pearl must not contact perfume or water. Handle gently."},
+  {id:21,name:"Hurghada",type:"Bracelet",price:499,sizes:["Small","Medium","Large"],stones:["Coral","Turquoise"],img:"hurghada_1",img2:"hurghada_2",desc:"Coral and turquoise threaded together on hand-wound copper wire - a warm, coastal pairing inspired by the Red Sea.",care:"Coral and turquoise are porous - avoid water, perfume, lotions and direct sunlight."},
+  {id:2,name:"Dahab",type:"Bracelet",price:499,sizes:["Small","Medium","Large"],stones:["Turquoise","Pearl","Tiger's Eye"],img:"dahab_2",img2:"dahab_1",img3:"dahab_3",desc:"A large raw Turquoise stone at the centre of a doubled copper spiral, with Tiger's Eye spheres and freshwater pearl clusters. Every detail shaped by hand over four days.",care:"Turquoise - handle gently, avoid water and perfume. Pearl must not contact liquids. Dry cloth only."},
+  {id:4,name:"Sahl Hasheesh",type:"Bracelet",price:399,sizes:["Small","Medium","Large"],stones:["Tiger's Eye","Crystal Quartz"],img:"sahlhasheesh_4",img2:"sahlhasheesh_5",img3:"sahlhasheesh_1",img4:"sahlhasheesh_2",img5:"sahlhasheesh_3",desc:"Tiger's Eye and decorative crystal threaded across a copper wire structure, anchored by hand-wound spiral clasps for added strength. Textured, earthy, made to wear every day.",care:"Copper patinas naturally. Polish with a dry cloth or lemon juice.",durabilityNote:"Crafted with extra structural wire spirals for enhanced durability and a resilient shape."},
   {id:6,name:"Rosetta",type:"Bracelet",price:449,sizes:["Small","Medium","Large"],stones:["Rose Quartz","Amethyst","Pearl"],img:"rosetta_4",img2:"rosetta_1",img3:"rosetta_2",img4:"rosetta_3",desc:"Rose quartz at the heart of a hand-coiled copper spiral, with agate and freshwater pearl beads. Shaped over three days.",care:"Remove before washing hands. Apply products first, then wear.",delicateNote:"Artisanal Note: Designed with a single, delicate layer of pure copper. This piece possesses a flexible, delicate fluidity that contours elegantly to your form - handle with care as a true statement of minimalist luxury."},
   {id:3,name:"Sun & Salt",type:"Bracelet",price:449,sizes:["Small","Medium","Large"],stones:["Tiger's Eye","Pearl"],img:"sunsalt_1",img2:"sunsalt_2",img3:"sunsalt_3",desc:"Tiger's Eye and freshwater pearls alternating on doubled twisted copper wire. Fire and water, held simultaneously. Renamed and reimagined.",care:"Keep away from water. Pearls always last on, first off.",delicateNote:"Artisanal Note: Designed with a single, delicate layer of pure copper. This piece possesses a flexible, delicate fluidity that contours elegantly to your form - handle with care as a true statement of minimalist luxury."},
-  {id:14,name:"Snow",type:"Bracelet",subtype:"Statement",price:549,sizes:["Small","Medium","Large"],stones:["Turquoise","Crystal Quartz","Pearl","Amethyst"],img:"snow_1",img2:"snow_2",img3:"snow_3",desc:"Turquoise in varying shades on hand-wound copper wire, with crystal quartz, freshwater pearl and amethyst. Ethereal, clean, and effortlessly refined.",care:"Turquoise - avoid water, perfume and direct sunlight. Pearl must not contact liquids or perfume."},
-  {id:1,name:"The Original",hidden:true,type:"Bracelet",price:499,sizes:["Small","Medium","Large"],stones:["Crystal Quartz","Pearl"],img:"original_1",img2:"original_2",img3:"original_3",desc:"Delicate copper wirework with crystal quartz and freshwater pearls. The piece that started it all - minimal, intentional, complete.",care:"Crystal Quartz - handle gently. Pearl must not contact liquids."},
-  {id:5,name:"The Citadel",hidden:true,type:"Bracelet",price:599,sizes:["Small","Medium","Large"],stones:["Crystal Quartz","Pearl","Hematite","Turquoise"],img:"citadel_1",img2:"citadel_2",img3:"citadel_3",desc:"Crystal Quartz anchors this piece, surrounded by freshwater pearls, hematite, and turquoise on a doubled copper wire base with gold accents.",care:"Crystal Quartz - keep away from water. Remove before washing hands."},
-  {id:12,name:"Onyx",hidden:true,type:"Earring",price:377,stones:["Pearl","Hematite","Crystal Quartz"],img:"onyx_1",img2:"onyx_2",img3:"onyx_3",desc:"Freshwater pearl, deep hematite, and Crystal Quartz rondelles on gold stainless steel hooks. Three stones, one intention - worn light, felt deeply.",care:"Pearl must not contact perfume or water. Put on last, take off first."},
+  {id:14,name:"Snow",type:"Bracelet",subtype:"Statement",price:449,sizes:["Small","Medium","Large"],stones:["Turquoise","Crystal Quartz","Pearl","Amethyst"],img:"snow_1",img2:"snow_2",img3:"snow_3",desc:"Turquoise in varying shades on hand-wound copper wire, with decorative crystal, freshwater pearl and amethyst. Ethereal, clean, and effortlessly refined.",care:"Turquoise - avoid water, perfume and direct sunlight. Pearl must not contact liquids or perfume."},
+  {id:1,name:"The Original",hidden:true,type:"Bracelet",price:499,sizes:["Small","Medium","Large"],stones:["Crystal Quartz","Pearl"],img:"original_1",img2:"original_2",img3:"original_3",desc:"Delicate copper wirework with decorative crystal and freshwater pearls. The piece that started it all - minimal, intentional, complete.",care:"Decorative crystal - handle gently. Pearl must not contact liquids."},
+  {id:5,name:"The Citadel",hidden:true,type:"Bracelet",price:599,sizes:["Small","Medium","Large"],stones:["Crystal Quartz","Pearl","Hematite","Turquoise"],img:"citadel_1",img2:"citadel_2",img3:"citadel_3",desc:"Decorative crystal anchors this piece, surrounded by freshwater pearls, hematite, and turquoise on a doubled copper wire base with gold accents.",care:"Decorative crystal - keep away from water. Remove before washing hands."},
+  {id:12,name:"Onyx",hidden:true,type:"Earring",price:377,stones:["Pearl","Hematite","Crystal Quartz"],img:"onyx_1",img2:"onyx_2",img3:"onyx_3",desc:"Freshwater pearl, deep hematite, and decorative crystal rondelles on gold stainless steel hooks. Three stones, one intention - worn light, felt deeply.",care:"Pearl must not contact perfume or water. Put on last, take off first."},
   {id:13,name:"Copper Care Kit",type:"Care",price:150,stones:[],img:"",img2:"",desc:"Anti-rust spray, a soft polishing cloth and copper cleaning solution, in a Dorra pouch - everything you need to keep your piece exactly as you first received it. It is EGP 150, and comes free as a gift with every order over EGP 700.",care:"Apply a few drops to the cloth. Rub gently. Rinse. Dry immediately."},
 ];
 
 const VISIBLE_CATALOG=CATALOG.filter(p=>!p.hidden);
+// ---- Permanent links (URLs), page titles and Google structured data ----
+const SITE_URL="https://dorrastone.shop";
+const slugify=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g,"and").replace(/['\u2019]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+CATALOG.forEach(p=>{p.slug=slugify(p.name);});
+const PAGE_PATHS={home:"/",all:"/collection",rings:"/rings",necklaces:"/necklaces",bracelets:"/bracelets",earrings:"/earrings",mens:"/mens",stones:"/stones",care:"/care",story:"/our-story",contact:"/contact",returns:"/returns",exchanges:"/exchanges",reviews:"/reviews",customize:"/customize",set:"/set"};
+const PATH_PAGES=Object.fromEntries(Object.entries(PAGE_PATHS).map(([k,v])=>[v,k]));
+// PAGE_META is read by scripts/seo.mjs at build time too - keep it a plain literal.
+const PAGE_META={
+  home:["Dorra - The Luxury of Nature","Handcrafted copper jewelry with natural stones and decorative beads. Made entirely by hand in Egypt."],
+  all:["The Collection | Dorra","Every Dorra piece - rings, necklaces and bracelets - handwound in copper in Egypt."],
+  rings:["Rings | Dorra","Hand-wound copper rings with natural stones, made by hand in Egypt."],
+  necklaces:["Necklaces | Dorra","Stone, copper and stainless steel chain necklaces, handcrafted in Egypt."],
+  bracelets:["Bracelets | Dorra","Hand-wound copper bracelets with natural stones, made by hand in Egypt."],
+  earrings:["Earrings | Dorra","Copper hook earrings with stone drops, handcrafted in Egypt."],
+  mens:["Men's Collection | Dorra","The Dorra men's collection is coming soon."],
+  stones:["Shop by Stone | Dorra","Browse Dorra jewelry by stone, and see which materials are natural and which are decorative."],
+  care:["Copper Care | Dorra","How to care for your handmade copper jewelry, and the Dorra Copper Care Kit."],
+  story:["Our Story | Dorra","Dorra means pearl in Arabic. Read how every piece is chosen, shaped and finished by hand in Egypt."],
+  contact:["Contact | Dorra","Get in touch with Dorra - questions, custom pieces and orders."],
+  returns:["Returns | Dorra","Dorra's returns policy, and how to request a return."],
+  exchanges:["Exchanges | Dorra","How to exchange a Dorra piece."],
+  reviews:["Reviews | Dorra","Read and leave reviews for Dorra jewelry."]
+};
+const imgExt=u=>{const m=/^data:image\/([a-z0-9+]+);/i.exec(u||"");const t=(m?m[1]:"jpeg").toLowerCase();return t==="jpeg"?"jpg":t==="svg+xml"?"svg":t;};
+// Product photos are also published as real files (public/img/products/<slug>-<n>.<ext>) by scripts/seo.mjs, so Google can fetch them.
+const productImageUrls=p=>["img","img2","img3","img4","img5","img6"].map(k=>p[k]).filter(k=>k&&IMGS[k]).map((k,i)=>SITE_URL+"/img/products/"+p.slug+"-"+(i+1)+"."+imgExt(IMGS[k]));
+const productJsonLd=p=>{const imgs=productImageUrls(p);if(!imgs.length)return null;return{"@context":"https://schema.org","@type":"Product",name:p.name,image:imgs,description:p.desc||p.name,sku:p.slug,brand:{"@type":"Brand",name:"Dorra"},offers:{"@type":"Offer",url:SITE_URL+"/products/"+p.slug,priceCurrency:"EGP",price:String(p.price),availability:"https://schema.org/InStock",itemCondition:"https://schema.org/NewCondition"}};};
+function routeFromLocation(){
+  try{
+    let path=(window.location.pathname||"/").replace(/\/+$/,"")||"/";
+    const hm=/^#page-(.+)$/.exec(window.location.hash||"");   // old-style links
+    if(hm){if(hm[1].startsWith("_d_")){const pr=VISIBLE_CATALOG.find(x=>x.id===parseInt(hm[1].slice(3),10));if(pr)return{page:"_detail",detail:pr};}else if(PAGE_PATHS[hm[1]])return{page:hm[1],detail:null};}
+    const pm=/^\/products\/([^/]+)$/.exec(path);
+    if(pm){const pr=VISIBLE_CATALOG.find(x=>x.slug===pm[1]);return pr?{page:"_detail",detail:pr}:{page:"all",detail:null};}
+    if(PATH_PAGES[path])return{page:PATH_PAGES[path],detail:null};
+  }catch(e){}
+  return{page:"home",detail:null};
+}
+const urlForRoute=(page,detail)=>page==="_detail"&&detail?"/products/"+detail.slug:(PAGE_PATHS[page]||"/");
 // Temporarily hides the "20% Off / The Set" promo slide from the home hero carousel.
 // Flip back to true to bring it back - the Set page and its discount logic are untouched.
 const SHOW_SET_PROMO=false;
@@ -219,16 +258,21 @@ const NAME_STORIES={
   "Fossil Coast":"Egypt's deserts were once seabed. In Wadi El-Hitan, the Valley of the Whales, 40-million-year-old whale skeletons still lie in the sand.",
   "Hurghada":"Hurghada was a small fishing village before it became the Red Sea's best-known port. Coral and turquoise, the colours of the reef just offshore.",
   "Dahab":"Dahab means \"gold\" in Arabic - named for the sand of its Sinai bay. Tiger's eye brings the same warm gold to your wrist.",
-  "Sahl Hasheesh":"Sahl Hasheesh is a quiet bay on the Red Sea, roughly \"the grassy plain\" in Arabic. Tiger's eye and crystal quartz, sand and sea glass.",
+  "Sahl Hasheesh":"Sahl Hasheesh is a quiet bay on the Red Sea, roughly \"the grassy plain\" in Arabic. Tiger's eye and decorative crystal, sand and sea glass.",
   "Rosetta":"Rosetta is the Nile Delta town, called Rashid in Arabic, where the Rosetta Stone was found in 1799 - the key that let us read hieroglyphs again. Rose quartz, for a name that begins with a rose.",
   "Sun & Salt":"Salt was once traded like gold, and Egypt's coasts have been drying it in the sun for thousands of years. Tiger's eye for the sun, pearls for the sea.",
-  "Snow":"The Greeks called quartz krystallos - \"ice\" - because they believed it was water frozen so hard it could never melt. Crystal quartz and pearl, for a piece that looks like frost.",
+  "Snow":"The Greeks called rock crystal krystallos - \"ice\" - because they believed it was water frozen so hard it could never melt. Ours is decorative crystal and pearl, made to look like frost.",
   "The Original":"The first piece we ever made, and the one that started Dorra. Simple on purpose.",
   "The Citadel":"Saladin began building the Citadel of Cairo in 1176, and it was the seat of Egypt's rulers for nearly 700 years. Strong stones, held together carefully.",
   "Onyx":"Onyx comes from the Greek word for \"fingernail\" - ancient writers thought the banded stone looked like one. Deep hematite, set against soft pearl."
 };
 const RING_NUM_SIZES=["5","6","7","8","9","10"]; // standard (US) ring sizes, shown on every ring alongside Small-Pinky
 const STONES=["Coral","Malachite","Turquoise","Tiger's Eye","Amethyst","Pearl","Rose Quartz","Agate","Hematite","Crystal Quartz","Lava Stone"];
+// "Crystal Quartz" stays as the internal ID (saved carts, orders and links use it); customers see "Decorative Crystal".
+const dn=s=>typeof s==="string"?s.replace(/Crystal Quartz/g,"Decorative Crystal"):s;
+// Swap-menu groups: every stone except Decorative Crystal is natural (confirmed by the owner); Decorative Crystal is man-made.
+const SWAP_NATURAL=STONES.filter(s=>s!=="Crystal Quartz");
+const SWAP_DECORATIVE=["Crystal Quartz"];
 // Promo codes: percent off the product subtotal (not shipping). expires:null means no expiry.
 // oneTime:true codes can only be used once per browser (tracked in localStorage once an order is placed).
 const PROMO_CODES={
@@ -324,7 +368,6 @@ const STONE_LORE={
   "Rose Quartz":{birth:"January / Taurus",symbol:"Unconditional love, compassion, and emotional healing. The stone of the heart.",formation:"Formed deep within pegmatite rock as silicon and oxygen crystallize slowly over millions of years, tinted rose by traces of titanium or manganese.",energy:"Opens the heart chakra. Invites tenderness, self-love, and deep emotional restoration. Calms anxiety and brings inner peace."},
   "Agate":{birth:"May / Gemini",symbol:"Balance, stability, and grounding. One of the oldest protective stones known to humanity.",formation:"Born in volcanic rock cavities over thousands of years as silica-rich water deposits band upon band of chalcedony.",energy:"Harmonizes yin and yang energies. Encourages mental clarity, focus, and a centered, stable state of being."},
   "Pearl":{birth:"June / Cancer",symbol:"Purity, wisdom, and feminine power. A stone not of the earth, but of the sea.",formation:"Created by living mollusks over years as they coat an irritant in nacre, layer upon luminous layer, until a pearl is born.",energy:"Connects to lunar and water energy. Encourages integrity, loyalty, and a profound sense of inner calm and dignity."},
-  "Crystal Quartz":{birth:"March / Pisces",symbol:"Clarity, serenity, and communication. The stone of still water and clear skies.",formation:"Quartz crystals grow in hydrothermal veins deep within the earth as silicon-dioxide solutions cool and solidify over millennia, taking on soft color from trace minerals.",energy:"Stimulates the throat and third eye chakras. Enhances honest expression, intuition, and peaceful focus."},
   "Tiger's Eye":{birth:"November / Capricorn",symbol:"Courage, confidence, and clarity of vision. The warrior stone.",formation:"Forms through the transformation of crocidolite fibers silicified by quartz, creating its signature golden chatoyant shimmer.",energy:"Activates the solar plexus chakra. Inspires motivation, resilience, and the courage to act with clear, grounded intention."},
   "Crystal":{birth:"April / Aries",symbol:"Amplification, clarity, and pure light. The master healer of the stone world.",formation:"Pure silicon dioxide crystallizing in perfect hexagonal prisms within hydrothermal veins and metamorphic rocks over millions of years.",energy:"Amplifies energy and intention. Brings clarity of mind, heightens awareness, and enhances the properties of surrounding stones."},
   "Hematite":{birth:"December / Aquarius",symbol:"Protection, strength, and mastery of self. A shield against negative energy.",formation:"A natural iron oxide mineral formed within sedimentary and metamorphic rock, prized for its dark, highly reflective metallic luster.",energy:"Grounds and fortifies. Supports self-discipline, shields from external negativity, and promotes inner strength and focus."},
@@ -333,13 +376,11 @@ const STONE_LORE={
   "Amethyst":{birth:"February / Aquarius",symbol:"Wisdom, spiritual clarity, and calm intuition. The stone of the enlightened mind.",formation:"A violet variety of quartz colored by iron impurities and natural irradiation, crystallizing in geodes over millions of years.",energy:"Activates the crown and third eye chakras. Calms the mind, enhances meditation, and deepens spiritual awareness and protection."},
   "Malachite":{birth:"May / Taurus",symbol:"Transformation, protection, and emotional truth. A stone of deep change.",formation:"A copper carbonate mineral formed near copper ore deposits through weathering, its concentric green bands a record of geological time.",energy:"Stimulates transformation and healing. Draws out deep emotions, clears the heart chakra, and encourages growth through change."},
   "Amazonite":{birth:"August / Virgo",symbol:"Truth, harmony, and hope. The stone of the fearless communicator.",formation:"A blue-green feldspar mineral colored by small amounts of lead, formed in granite pegmatites and metamorphic rock.",energy:"Soothes the nervous system. Encourages truthful communication, emotional balance, and a calm, open-hearted perspective."},
-  "Crystal Quartz":{birth:"May / Taurus",symbol:"Renewal, growth, and the energy of nature in its purest form.",formation:"Green crystals encompass varieties of quartz and glass-crystal tinted by trace minerals, forming in geological veins worldwide.",energy:"Connects to the heart chakra and the energy of the natural world. Promotes healing, renewal, and vibrant life-force energy."},
   "Purple Agate":{birth:"February / Pisces",symbol:"Intuition, mysticism, and inner vision. A stone of the dreamer and the seer.",formation:"Agate tinted violet by manganese and other trace minerals, forming in volcanic cavities as silica-rich water deposits over time.",energy:"Opens the crown chakra. Deepens intuition, encourages peaceful reflection, and supports spiritual insight and emotional healing."},
 };
 
 
 const fmt=p=>"EGP "+Number(p).toLocaleString();
-const ADMIN_PASS="dorra2026";
 
 
 function SwapPanel({stones,swaps,setSwaps,price,currentPrice,shades,setShades,freeSwap,isRing,lockedStone,allowedSwaps,shadeOptions}){
@@ -357,7 +398,7 @@ function SwapPanel({stones,swaps,setSwaps,price,currentPrice,shades,setShades,fr
         <div style={{display:"flex",alignItems:"center",gap:10}}>
           <span style={{fontFamily:"var(--serif)",fontSize:16,color:"var(--gold)",lineHeight:1}}>*</span>
           <span style={{fontFamily:"var(--sans)",fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:isSwapped?"var(--gold)":"var(--ink)"}}>
-            {lockedStone?"Choose Your Shade":(isSwapped?"Stones Customised":"Alter or Swap Gemstones")}
+            {lockedStone?"Choose Your Shade":(isSwapped?"Stones Customised":"Swap Stones and Beads")}
           </span>
         </div>
         <div style={{display:"flex",alignItems:"center",gap:8}}>
@@ -369,7 +410,7 @@ function SwapPanel({stones,swaps,setSwaps,price,currentPrice,shades,setShades,fr
         <div style={{border:"1px solid rgba(26,18,10,.1)",borderTop:"none",background:"var(--cr2)",padding:"12px 14px",overflow:"visible",width:"100%",boxSizing:"border-box"}}>
           {lockedStone?(
             <div>
-              <p style={{fontSize:14,color:"var(--ink3)",marginBottom:12,lineHeight:1.7}}>This piece is set with {stones[0]} throughout - choose the shade you'd like for all {stones.length} stones.</p>
+              <p style={{fontSize:14,color:"var(--ink3)",marginBottom:12,lineHeight:1.7}}>This piece is set with {dn(stones[0])} throughout - choose the shade you'd like for all {stones.length} stones.</p>
               <div style={{display:"flex",flexWrap:"wrap",gap:5}}>
                 {(stones[0]==="Crystal Quartz"?shadeList:stones[0]==="Lava Stone"?["Black","Colorful"]:[]).map(shade=>(
                   <button key={shade} onClick={()=>setShades(p=>{const n={...p};stones.forEach((s,i)=>{n[i]=shade;});return n;})}
@@ -387,12 +428,14 @@ function SwapPanel({stones,swaps,setSwaps,price,currentPrice,shades,setShades,fr
               <div key={i} style={{marginBottom:i<stones.length-1?10:0,paddingBottom:i<stones.length-1?10:0,borderBottom:i<stones.length-1?"1px solid rgba(26,18,10,.07)":"none"}}>
                 <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:4}}>
                   <div style={{width:7,height:7,borderRadius:"50%",background:changed?"var(--gold)":"transparent",border:"1.5px solid",borderColor:changed?"var(--gold)":"rgba(26,18,10,.25)",flexShrink:0,transition:"all .2s"}}/>
-                  <span style={{fontSize:13,letterSpacing:".1em",textTransform:"uppercase",color:changed?"var(--gold)":"var(--ink3)"}}>Stone {i+1}: <em style={{fontStyle:"italic",letterSpacing:0,textTransform:"none"}}>{orig}</em></span>
+                  <span style={{fontSize:13,letterSpacing:".1em",textTransform:"uppercase",color:changed?"var(--gold)":"var(--ink3)"}}>Stone {i+1}: <em style={{fontStyle:"italic",letterSpacing:0,textTransform:"none"}}>{dn(orig)}</em></span>
                   {changed&&<span style={{fontSize:13,color:"var(--gold)",marginLeft:"auto",letterSpacing:".08em",textTransform:"uppercase"}}>Changed</span>}
                 </div>
                 <select value={cur} onChange={e=>{const n=[...swaps];n[i]=e.target.value;setSwaps(n);}}
                   style={{width:"100%",fontFamily:"var(--sans)",fontSize:15,background:"var(--cr)",border:"1px solid rgba(26,18,10,.15)",color:"var(--ink)",padding:"7px 10px",outline:"none",cursor:"pointer",WebkitAppearance:"menulist",appearance:"menulist",display:"block",boxSizing:"border-box"}}>
-                  {options.map(s=><option key={s} value={s}>{s}{s===orig?" (original)":""}</option>)}
+                  {(()=>{const opt=s=><option key={s} value={s}>{dn(s)}{s===orig?" (original)":""}</option>;
+                    const nat=options.filter(s=>SWAP_NATURAL.includes(s)),dec=options.filter(s=>SWAP_DECORATIVE.includes(s)),oth=options.filter(s=>!SWAP_NATURAL.includes(s)&&!SWAP_DECORATIVE.includes(s));
+                    return<>{nat.length>0&&<optgroup label="Natural stones">{nat.map(opt)}</optgroup>}{oth.length>0&&<optgroup label="Other stones and beads">{oth.map(opt)}</optgroup>}{dec.length>0&&<optgroup label="Decorative, man-made">{dec.map(opt)}</optgroup>}</>;})()}
                 </select>
                 {cur==="Crystal Quartz"&&<div style={{marginTop:8,display:"flex",flexWrap:"wrap",gap:5}}>
                   {shadeList.map(shade=>(
@@ -891,23 +934,10 @@ function Nav({page,setPage,cc,setCO,customer,onOpenAccount}){
   const[scr,setScr]=useState(false);
   useEffect(()=>{const h=()=>setScr(window.scrollY>60);window.addEventListener("scroll",h,{passive:true});return()=>window.removeEventListener("scroll",h);},[]);
   const go=id=>{setCO(false);setPage(id);window.__dorraGo=go;setMob(false);setSs(false);setQ("");window.scrollTo(0,0);document.documentElement.scrollTop=0;
-    try{
-      const h="#page-"+id;
-      window.history.pushState({dorraPage:id},"",h);
-    }catch(e){}
   };
   window.__dorraGo=go;
-  useEffect(()=>{
-    const onPop=e=>{
-      if(e.state&&e.state.dorraPage){
-        setCO(false);setPage(e.state.dorraPage);window.scrollTo(0,0);
-      }
-    };
-    window.addEventListener("popstate",onPop);
-    return()=>window.removeEventListener("popstate",onPop);
-  },[]);
   const links=[{id:"home",l:"Home"},{id:"all",l:"The Collection"},{id:"rings",l:"Rings"},{id:"necklaces",l:"Necklaces"},{id:"bracelets",l:"Bracelets"},{id:"mens",l:"Men"},{id:"stones",l:"Stones"},{id:"care",l:"Care"},{id:"reviews",l:"Reviews"},{id:"returns",l:"Returns"},{id:"exchanges",l:"Exchanges"},{id:"story",l:"Our Story"},{id:"contact",l:"Contact"}];
-  const results=q.length>1?VISIBLE_CATALOG.filter(p=>p.type!=="Care"&&(p.name.toLowerCase().includes(q.toLowerCase())||p.stones.some(s=>s.toLowerCase().includes(q.toLowerCase())))):[];
+  const results=q.length>1?VISIBLE_CATALOG.filter(p=>p.type!=="Care"&&(p.name.toLowerCase().includes(q.toLowerCase())||p.stones.some(s=>dn(s).toLowerCase().includes(q.toLowerCase()))||(p.stoneLabel||"").toLowerCase().includes(q.toLowerCase()))):[];
   useEffect(()=>{
     if(!ss)return;
     const close=e=>{if(!e.target.closest(".search-drop")&&!e.target.closest(".nav-icon")){setSs(false);setQ("");}};
@@ -953,11 +983,11 @@ function Nav({page,setPage,cc,setCO,customer,onOpenAccount}){
     </nav>
     {ss&&<div className="search-drop">
       <input className="search-input" autoFocus placeholder="Search by name or stone..." value={q} onChange={e=>setQ(e.target.value)} onKeyDown={e=>e.key==="Escape"&&setSs(false)}/>
-      {results.length>0&&<div className="search-results">{results.map(p=><button key={p.id} className="search-row" onClick={()=>{go("_d_"+p.id);setSs(false);}}>{IMGS[p.img]&&<img className="search-thumb" src={IMGS[p.img]} alt={p.name}/>}<div><span className="search-name">{p.name}</span><span className="search-meta">{p.stones.join(" - ")} - {fmt(p.price)}</span></div></button>)}</div>}
+      {results.length>0&&<div className="search-results">{results.map(p=><button key={p.id} className="search-row" onClick={()=>{go("_d_"+p.id);setSs(false);}}>{IMGS[p.img]&&<img className="search-thumb" src={IMGS[p.img]} alt={p.name}/>}<div><span className="search-name">{p.name}</span><span className="search-meta">{p.stoneLabel||dn(p.stones.join(" - "))} - {fmt(p.price)}</span></div></button>)}</div>}
     </div>}
     {mob&&<div className="mob-menu">
       <input className="mob-search" autoFocus placeholder="Search..." value={q} onChange={e=>setQ(e.target.value)}/>
-      {results.length>0&&<div className="search-results" style={{marginBottom:16}}>{results.map(p=><button key={p.id} className="search-row" onClick={()=>{go("_d_"+p.id);setMob(false);}}>{IMGS[p.img]&&<img className="search-thumb" src={IMGS[p.img]} alt={p.name}/>}<div><span className="search-name">{p.name}</span><span className="search-meta">{p.stones.join(" - ")}</span></div></button>)}</div>}
+      {results.length>0&&<div className="search-results" style={{marginBottom:16}}>{results.map(p=><button key={p.id} className="search-row" onClick={()=>{go("_d_"+p.id);setMob(false);}}>{IMGS[p.img]&&<img className="search-thumb" src={IMGS[p.img]} alt={p.name}/>}<div><span className="search-name">{p.name}</span><span className="search-meta">{p.stoneLabel||dn(p.stones.join(" - "))}</span></div></button>)}</div>}
       {links.map(l=><button key={l.id} className={"mob-link"+(page===l.id?" on":"")} onClick={()=>go(l.id)}>{l.l}</button>)}
       {SHOW_BESPOKE&&<button className="mob-cta" onClick={()=>go("customize")}>Design Your Dorra Piece</button>}
     </div>}
@@ -1021,7 +1051,7 @@ function PC({product,onV,onA}){
         </div>
       </div>
       <div className="pc-body">
-        <div style={{minHeight:20}}>{(product.stones||[]).length>0&&<div className="pc-stones">{[...new Set(product.stones)].slice(0,3).join(" - ")}</div>}</div>
+        <div style={{minHeight:20}}>{(product.stones||[]).length>0&&<div className="pc-stones">{product.stoneLabel||[...new Set(product.stones)].slice(0,3).map(dn).join(" - ")}</div>}</div>
         <div className="pc-name">{product.name}</div>
         {product.subtype&&<div style={{fontSize:11,color:"var(--ink3)",letterSpacing:".01em",textTransform:"none",marginBottom:2}}>{product.subtype}</div>}
         <div className="pc-price">{fmt(price)}</div>
@@ -1232,7 +1262,7 @@ function HomePage({setPage,onV,onA}){
           <span className="hero-line"><span><em>of Nature</em></span></span>
         </h1>
         <div className="hero-rule"/>
-        <p className="hero-sub">Natural stones. No two pieces alike. Every piece shaped entirely by hand in Egypt.</p>
+        <p className="hero-sub">Natural stones, with touches of decorative crystal and glass. No two pieces alike. Every piece shaped entirely by hand in Egypt.</p>
         <div className="hero-btns">
           <button className="btn btn-gold" style={{padding:"13px 28px",fontSize:12.5,letterSpacing:".03em",justifyContent:"flex-start",textAlign:"left"}} onClick={()=>setPage("all")}>Shop Now</button>
           {SHOW_BESPOKE&&<button className="btn btn-ghost" style={{padding:"13px 28px",fontSize:12.5,letterSpacing:".03em",justifyContent:"flex-start",textAlign:"left"}} onClick={()=>setPage("customize")}>Design Your Dorra Piece</button>}
@@ -1399,7 +1429,10 @@ function TypePage({type,title,sub,onV,onA,setPage}){
 function StonesPage({onV,onA}){
   const[active,setActive]=useState(null);
   useRv();
-  const used=[...new Set(VISIBLE_CATALOG.filter(p=>p.type!=="Care").flatMap(p=>p.stones))].sort();
+  const usedAll=[...new Set(VISIBLE_CATALOG.filter(p=>p.type!=="Care").flatMap(p=>p.stones))].sort();
+  const used=usedAll.filter(s=>!SWAP_DECORATIVE.includes(s));
+  const usedDec=usedAll.filter(s=>SWAP_DECORATIVE.includes(s));
+  const DEC_NOTE="Man-made and chosen for its colour. Not a natural stone.";
 
   if(active){
     const products=VISIBLE_CATALOG.filter(p=>p.type!=="Care"&&p.stones.includes(active));
@@ -1413,9 +1446,11 @@ function StonesPage({onV,onA}){
         <div style={{background:"var(--g)",width:"100%"}}>
           <div style={{maxWidth:1200,margin:"0 auto",padding:"28px 52px 52px"}}>
             <button onClick={()=>setActive(null)} style={{background:"none",border:"none",color:"rgba(245,239,227,.5)",fontSize:13,letterSpacing:".02em",textTransform:"uppercase",cursor:"pointer",marginBottom:24,display:"flex",alignItems:"center",gap:5}}>Back to Stones</button>
-            <span style={{fontSize:13,letterSpacing:".5em",textTransform:"uppercase",color:"var(--gold)",display:"block",marginBottom:14}}>{active}</span>
-            <h1 style={{fontFamily:"var(--serif)",fontSize:"clamp(36px,5vw,72px)",fontWeight:300,color:"var(--cr)",lineHeight:1.03,marginBottom:32}}>{active}</h1>
-            {lore?(
+            <span style={{fontSize:13,letterSpacing:".5em",textTransform:"uppercase",color:"var(--gold)",display:"block",marginBottom:14}}>{dn(active)}</span>
+            <h1 style={{fontFamily:"var(--serif)",fontSize:"clamp(36px,5vw,72px)",fontWeight:300,color:"var(--cr)",lineHeight:1.03,marginBottom:32}}>{dn(active)}</h1>
+            {SWAP_DECORATIVE.includes(active)?(
+              <p style={{fontSize:15,color:"rgba(245,239,227,.55)",lineHeight:1.88,fontWeight:300,borderTop:"1px solid rgba(184,145,60,.1)",paddingTop:20}}>{DEC_NOTE}</p>
+            ):lore?(
               <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(280px,1fr))",gap:0,width:"100%",borderTop:"1px solid rgba(184,145,60,.1)"}}>
                 {[
                   {k:"Birthstone",v:lore.birth},
@@ -1436,14 +1471,14 @@ function StonesPage({onV,onA}){
         </div>
         <div style={{background:"var(--cr)",padding:"40px clamp(16px,5vw,72px)"}}>
           <div style={{marginBottom:24}} data-rv>
-            <span style={{fontSize:13,letterSpacing:".3em",textTransform:"uppercase",color:"var(--gold)",display:"block",marginBottom:6}}>{products.length} {products.length===1?"piece":"pieces"} featuring {active}</span>
+            <span style={{fontSize:13,letterSpacing:".3em",textTransform:"uppercase",color:"var(--gold)",display:"block",marginBottom:6}}>{products.length} {products.length===1?"piece":"pieces"} featuring {dn(active)}</span>
             <p style={{fontSize:15,color:"var(--ink3)",fontWeight:300}}>Each piece can be further customised with any stone of your choice.</p>
           </div>
           {products.length>0
             ?<div className="pgrid" data-rv>{products.map(p=><PC key={p.id} product={p} onV={onV} onA={onA}/>)}</div>
             :<div style={{textAlign:"center",padding:"52px 0"}}>
-              <p style={{fontSize:13,color:"var(--ink3)",marginBottom:12}}>No pieces currently feature {active} as a default stone.</p>
-              <p style={{fontSize:15,color:"var(--ink3)",fontStyle:"italic"}}>You can add {active} to any piece using the stone swap on any product.</p>
+              <p style={{fontSize:13,color:"var(--ink3)",marginBottom:12}}>No pieces currently feature {dn(active)} as a default stone.</p>
+              <p style={{fontSize:15,color:"var(--ink3)",fontStyle:"italic"}}>You can add {dn(active)} to any piece using the stone swap on any product.</p>
             </div>}
         </div>
       </div>
@@ -1473,6 +1508,24 @@ function StonesPage({onV,onA}){
             );
           })}
         </div>
+        {usedDec.length>0&&<div style={{marginTop:44}}>
+          <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(22px,2.6vw,30px)",fontWeight:300,color:"var(--ink)",margin:"0 0 6px"}} data-rv>Decorative crystal and glass</h2>
+          <p style={{fontSize:14,color:"var(--ink3)",fontWeight:300,margin:"0 0 16px"}} data-rv>Man-made, and used for colour.</p>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(240px,1fr))",gap:1}} data-rv>
+            {usedDec.map(stone=>{
+              const pcs=VISIBLE_CATALOG.filter(p=>p.type!=="Care"&&p.stones.includes(stone));
+              return(
+                <button key={stone} onClick={()=>setActive(stone)} style={{background:"var(--cr2)",padding:"22px 20px",textAlign:"left",border:"none",cursor:"pointer",transition:"background .22s",borderTop:"2px solid transparent"}}
+                  onMouseEnter={e=>{e.currentTarget.style.background="var(--cr3)";e.currentTarget.style.borderTopColor="var(--gold)";}}
+                  onMouseLeave={e=>{e.currentTarget.style.background="var(--cr2)";e.currentTarget.style.borderTopColor="transparent";}}>
+                  <div style={{fontFamily:"var(--serif)",fontSize:19,color:"var(--ink)",marginBottom:4}}>{dn(stone)}</div>
+                  <p style={{fontSize:14,color:"var(--ink3)",marginBottom:8,lineHeight:1.6,fontWeight:300,fontStyle:"italic"}}>{DEC_NOTE}</p>
+                  <span style={{fontSize:13,letterSpacing:".14em",textTransform:"uppercase",color:"var(--gold)"}}>{pcs.length} {pcs.length===1?"piece":"pieces"} - tap to explore</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>}
       </div>
     </div>
   );
@@ -1517,6 +1570,11 @@ function StoryPage(){useRv();return(<div style={{paddingTop:64}}>
         <p style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--ink3)"}}>Made in Egypt</p>
       </div>
     </div>
+  </div>
+  <div style={{background:"var(--cr)",padding:"56px clamp(16px,5vw,72px) 0",maxWidth:680,margin:"0 auto"}} data-rv>
+    <span className="sec-label" style={{marginBottom:10}}>Our Story</span>
+    <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(24px,3vw,32px)",fontWeight:300,color:"var(--ink)",marginBottom:16}}>What's natural, and what isn't</h2>
+    <p style={{fontSize:15,color:"var(--ink3)",lineHeight:1.9,fontWeight:300}}>We work with natural stones. Sometimes we add glass or crystal for colour. When we do, we tell you, because you should know exactly what you're wearing.</p>
   </div>
   <div style={{background:"var(--cr)",padding:"56px clamp(16px,5vw,72px)",maxWidth:680,margin:"0 auto"}} data-rv>
     <span className="sec-label" style={{marginBottom:10}}>On Pricing</span>
@@ -1582,7 +1640,7 @@ function CustomizePage({onAddCart,onGoCart}){
     if(now-addedRef.current<800)return; // guard against double-fire from touch+click both triggering on mobile
     addedRef.current=now;
     const stoneNotes=[];
-    if(picked.includes("Crystal Quartz"))stoneNotes.push("Crystal Quartz shade: "+cqShade);
+    if(picked.includes("Crystal Quartz"))stoneNotes.push("Decorative Crystal shade: "+cqShade);
     if(picked.includes("Lava Stone"))stoneNotes.push("Lava Stone color: "+lavaColor);
     const p={id:Date.now(),name:"Bespoke "+(pt==="Ring"?ringSubtype+" Ring":pt),type:pt.includes("Bracelet")?"Bracelet":pt==="Necklace"?"Necklace":pt==="Ring"?"Ring":"Earring",price:est,stones:picked,img:"",img2:"",img3:"",desc:"Bespoke "+pt+(pt==="Ring"?" ("+ringSubtype+")":"")+". Base: "+baseColor+". Wire: "+(decoWires.length?decoWires.join(", "):"none")+". Stones: "+picked.join(", ")+"."+(stoneNotes.length?" "+stoneNotes.join(". ")+".":"")+(note?" Notes: "+note:""),care:"Handle with care.",isFromScratch:true,size:needsSize?size:"",wireColor:baseColor,decoWires:decoWires,inspoImg:inspoB64||null};
     if(onAddCart)onAddCart(p,picked,est,needsSize?size:"");
@@ -1679,9 +1737,9 @@ function CustomizePage({onAddCart,onGoCart}){
                   <button key={s} onClick={()=>tog(s)}
                     style={{position:"relative",border:"2px solid",borderColor:sel?(isExtra?"var(--gold)":"var(--g)"):"rgba(26,18,10,.12)",background:sel?(isExtra?"rgba(184,145,60,.1)":"rgba(6,35,24,.08)"):"var(--cr2)",cursor:"pointer",padding:0,overflow:"hidden",textAlign:"left",transition:"all .2s",boxShadow:sel?"0 0 0 1px "+(isExtra?"var(--gold)":"var(--g)"):"none"}}>
                     {sel&&<div style={{position:"absolute",top:6,right:6,width:22,height:22,borderRadius:"50%",background:isExtra?"var(--gold)":"var(--g)",color:"var(--cr)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:13,fontWeight:700,zIndex:2,boxShadow:"0 1px 3px rgba(0,0,0,.3)"}}>&#10003;</div>}
-                    {SP[s]&&<div style={{height:72,overflow:"hidden"}}><img src={SP[s]} alt={s} style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}} onError={e=>e.currentTarget.style.display="none"}/></div>}
+                    {SP[s]&&<div style={{height:72,overflow:"hidden"}}><img src={SP[s]} alt={dn(s)} style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}} onError={e=>e.currentTarget.style.display="none"}/></div>}
                     <div style={{padding:"8px 10px"}}>
-                      <div style={{fontFamily:"var(--serif)",fontSize:14,color:sel?"var(--g)":"var(--ink)",fontWeight:sel?600:400,marginBottom:2}}>{s}</div>
+                      <div style={{fontFamily:"var(--serif)",fontSize:14,color:sel?"var(--g)":"var(--ink)",fontWeight:sel?600:400,marginBottom:2}}>{dn(s)}</div>
                       {rarity&&<div style={{fontSize:12,color:RARITY_COLOR[rarity],letterSpacing:".1em",textTransform:"uppercase"}}>{rarity}</div>}
                     </div>
                   </button>
@@ -1693,7 +1751,7 @@ function CustomizePage({onAddCart,onGoCart}){
               <span style={{fontSize:14,color:"var(--g)",fontWeight:600}}>{picked.join(", ")}</span>
             </div>}
             {picked.includes("Crystal Quartz")&&<div style={{marginTop:4,marginBottom:14,padding:"12px 14px",background:"var(--cr2)",border:"1px solid rgba(26,18,10,.1)"}}>
-              <label className="field-label" style={{marginBottom:8,display:"block"}}>Crystal Quartz Shade</label>
+              <label className="field-label" style={{marginBottom:8,display:"block"}}>Decorative Crystal Shade</label>
               <div style={{display:"flex",flexWrap:"wrap",gap:6}}>
                 {(pt==="Ring"?CQ_SHADES_RING:CQ_SHADES_DEFAULT).map(shade=>(
                   <button key={shade} onClick={()=>setCqShade(shade)}
@@ -1776,7 +1834,7 @@ function CustomizePage({onAddCart,onGoCart}){
                 <div className="estimate-row"><span className="estimate-key">Type</span><span className="estimate-val">{pt}</span></div>
                 {pt==="Ring"&&<div className="estimate-row"><span className="estimate-key">Ring Style</span><span className="estimate-val">{ringSubtype}</span></div>}
                 <div className="estimate-row"><span className="estimate-key">Stones</span><span className="estimate-val">{picked.join(", ")}</span></div>
-                {picked.includes("Crystal Quartz")&&<div className="estimate-row"><span className="estimate-key">Crystal Quartz Shade</span><span className="estimate-val">{cqShade}</span></div>}
+                {picked.includes("Crystal Quartz")&&<div className="estimate-row"><span className="estimate-key">Decorative Crystal Shade</span><span className="estimate-val">{cqShade}</span></div>}
                 {picked.includes("Lava Stone")&&<div className="estimate-row"><span className="estimate-key">Lava Color</span><span className="estimate-val">{lavaColor}</span></div>}
                 <div className="estimate-row"><span className="estimate-key">Base</span><span className="estimate-val">{baseColor==="gold"?"Gold-Toned":"Silver-Toned"}</span></div>
                 {needsSize&&<div className="estimate-row"><span className="estimate-key">Size</span><span className="estimate-val">{size}</span></div>}
@@ -1934,11 +1992,12 @@ function DetailPage({product,initStone,onBack,onA}){
           <div style={{marginBottom:16,paddingBottom:14,borderBottom:"1px solid rgba(26,18,10,.08)"}}>
             <div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",marginBottom:6}}>Materials</div>
             <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,fontWeight:300}}>
-              Copper base{product.type==="Necklace"?", stainless steel chain":""}{product.stones&&product.stones.length>0?", "+[...new Set(product.stones)].join(", "):""}.
+              {product.materialsText||<>Copper base{product.type==="Necklace"?", stainless steel chain":""}{product.stones&&product.stones.length>0?", "+dn([...new Set(product.stones)].join(", ")):""}.</>}
             </p>
+            {(()=>{const cur=(swaps&&swaps.length?swaps:(product.stones||[]));const hasDec=!!product.glass||cur.includes("Crystal Quartz");if(!hasDec)return null;const hasNat=cur.some(s=>s!=="Crystal Quartz");return<p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.75,fontWeight:300,fontStyle:"italic",margin:"8px 0 0"}}>{hasNat&&!product.glass?"Decorative crystal and glass are man-made. We use them for colour, next to our natural stones.":"Decorative crystal and glass are man-made. We use them for colour."}</p>;})()}
           </div>
           {product.variesPerOrder&&<div style={{marginBottom:16,padding:"14px 16px",background:"rgba(184,145,60,.06)",borderLeft:"2px solid var(--gold)"}}>
-            <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.8,fontStyle:"italic",margin:0}}>This piece is a variation on the design above, made from the same family of stones. As with all handmade jewelry, the exact arrangement is one of a kind - no two pieces are ever 100% alike.</p>
+            <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.8,fontStyle:"italic",margin:0}}>This piece is a variation on the design above, made from the same family of {product.famWord||"stones"}. As with all handmade jewelry, the exact arrangement is one of a kind - no two pieces are ever 100% alike.</p>
           </div>}
           <div style={{marginBottom:16,padding:"12px 14px",background:"rgba(184,145,60,.05)",borderLeft:"2px solid rgba(184,145,60,.3)"}}>
             <p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.75,margin:0}}>This piece is entirely handmade - the one you receive may vary slightly from the photos shown, and no two pieces are ever perfectly identical. This page is a faithful reference, not an exact guarantee.</p>
@@ -2258,7 +2317,7 @@ function SetBuilder({onAddCart,onApplyPromo,onGoCart}){
       }else{
         const name="Bespoke "+(slot.type==="Ring"?slot.ringSubtype+" Ring":slot.type);
         const price=slotPrice(slot);
-        onAddCart&&onAddCart({id:Date.now()+Math.random(),name,type:slot.type,price,stones:slot.stones,img:"",desc:"Bespoke "+slot.type+". Stones: "+slot.stones.join(", ")+".",care:"Handle with care.",isFromScratch:true,size:slot.type!=="Earring"?(slot.type==="Ring"?"Medium":"Medium"):"",wireColor:slot.metal},slot.stones,price,slot.type!=="Earring"?"Medium":"");
+        onAddCart&&onAddCart({id:Date.now()+Math.random(),name,type:slot.type,price,stones:slot.stones,img:"",desc:"Bespoke "+slot.type+". Stones: "+dn(slot.stones.join(", "))+".",care:"Handle with care.",isFromScratch:true,size:slot.type!=="Earring"?(slot.type==="Ring"?"Medium":"Medium"):"",wireColor:slot.metal},slot.stones,price,slot.type!=="Earring"?"Medium":"");
       }
     });
     if(onApplyPromo)onApplyPromo({code:"SET20",percent:0.20});
@@ -2285,7 +2344,7 @@ function SetBuilder({onAddCart,onApplyPromo,onGoCart}){
                   <span style={{fontSize:12,letterSpacing:".08em",textTransform:"uppercase",color:"var(--ink3)"}}>Stone {si+1}</span>
                   <select value={slot.swaps[si]||orig} onChange={e=>{const n=[...slot.swaps];n[si]=e.target.value;updateSlot(i,{swaps:n});}}
                     style={{width:"100%",fontSize:14,padding:"7px 8px",border:"1px solid rgba(26,18,10,.15)",background:"var(--cr2)",color:"var(--ink)",cursor:"pointer",marginTop:3}}>
-                    {STONES.map(s=><option key={s} value={s}>{s}{s===orig?" (original)":""}</option>)}
+                    {STONES.map(s=><option key={s} value={s}>{dn(s)}{s===orig?" (original)":""}</option>)}
                   </select>
                 </div>
               ))}
@@ -2314,7 +2373,7 @@ function SetBuilder({onAddCart,onApplyPromo,onGoCart}){
                     <button key={s} type="button" disabled={disabled} onClick={()=>{
                       const next=picked?slot.stones.filter(x=>x!==s):(max===1?[s]:[...slot.stones,s]);
                       updateSlot(i,{stones:next});
-                    }} style={{padding:"5px 10px",fontSize:12,background:picked?"var(--g)":"transparent",color:picked?"var(--cr)":"var(--ink3)",border:"1px solid",borderColor:picked?"var(--g)":"rgba(26,18,10,.15)",cursor:disabled?"default":"pointer",opacity:disabled?.4:1}}>{s}</button>
+                    }} style={{padding:"5px 10px",fontSize:12,background:picked?"var(--g)":"transparent",color:picked?"var(--cr)":"var(--ink3)",border:"1px solid",borderColor:picked?"var(--g)":"rgba(26,18,10,.15)",cursor:disabled?"default":"pointer",opacity:disabled?.4:1}}>{dn(s)}</button>
                   );
                 })}
               </div>
@@ -2427,7 +2486,7 @@ function CartDrawer({cart,onClose,onQty,onPkg,onCk,promos,onApplyPromo,onRemoveP
               <div className="cart-item-img">{item.product.img&&IMGS[item.product.img]&&<img src={IMGS[item.product.img]} alt={item.product.name} style={{width:"100%",height:"100%",objectFit:"cover"}}/>}</div>
               <div className="cart-item-info">
                 <div className="cart-item-name">{item.product.name}</div>
-                <div className="cart-item-stone">{Array.isArray(item.swapStone)?item.swapStone.join(", "):item.swapStone}{item.size&&item.product.sizes?" - "+item.size:""}</div>
+                <div className="cart-item-stone">{dn(Array.isArray(item.swapStone)?item.swapStone.join(", "):item.swapStone)}{item.size&&item.product.sizes?" - "+item.size:""}</div>
                 {item.product.isFromScratch&&<span style={{fontSize:13,color:"var(--gold)",letterSpacing:".1em",textTransform:"uppercase"}}>Bespoke</span>}
                 <div className="cart-item-foot">
                   <span className="cart-item-price">{fmt(item.price*item.qty)}</span>
@@ -2869,8 +2928,20 @@ function ReturnsPage({setPage}){
         <button onClick={()=>{if(window.__dorraGo)window.__dorraGo("home");}} style={{background:"none",border:"none",cursor:"pointer",fontSize:15,color:"var(--ink3)",letterSpacing:".07em",textTransform:"uppercase",display:"flex",alignItems:"center",gap:6,padding:"6px 0"}}>&#8592; Home</button>
       </div>
       
-    <div className="page-header"><span className="page-header-tag" data-rv>After Your Order</span><h1 className="page-header-title" data-rv data-d="1">Returns</h1><p className="page-header-sub" data-rv data-d="2">We review every return request within 48 hours.</p></div>
+    <div className="page-header"><span className="page-header-tag" data-rv>After Your Order</span><h1 className="page-header-title" data-rv data-d="1">Returns</h1><p className="page-header-sub" data-rv data-d="2">We review every return request and reply within 2-3 business days.</p></div>
     <div className="section-cream" style={{maxWidth:560,margin:"0 auto"}}>
+      <div style={{marginBottom:28,paddingBottom:24,borderBottom:"1px solid rgba(26,18,10,.08)"}} data-rv>
+        <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(22px,2.6vw,28px)",fontWeight:300,color:"var(--ink)",margin:"0 0 14px"}}>Returns policy</h2>
+        {[["Return period","You can request a return within 14 days of delivery."],
+          ["Return shipping","Dorra arranges collection from your address. The collection fee is paid by you and is deducted from your refund."],
+          ["Custom and made-to-order pieces","Custom and made-to-order pieces, including pieces with swapped stones, cannot be returned. The only exception is a piece that arrives faulty or damaged."],
+          ["Deposits","A deposit is non-refundable once we have started making your piece. Before we start, it can be refunded."]].map(([t,tx])=>(
+          <div key={t} style={{marginBottom:12}}>
+            <div style={{fontSize:12,letterSpacing:".18em",textTransform:"uppercase",color:"var(--gold)",marginBottom:3}}>{t}</div>
+            <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.75,fontWeight:300,margin:0}}>{tx}</p>
+          </div>))}
+        <p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.7,fontWeight:300,margin:"14px 0 0",fontStyle:"italic"}}>To start a return, fill in the form below.</p>
+      </div>
       {sent?<div style={{textAlign:"center",padding:"40px 0"}}><div style={{fontFamily:"var(--serif)",fontSize:44,color:"var(--gold)",marginBottom:12}}>*</div><p style={{fontSize:13,color:"var(--ink3)"}}>Your request has been received. This is not yet a confirmation  our team will review and contact you within 2-3 business days.</p><button className="btn btn-dark" style={{marginTop:12}} onClick={()=>setSent(false)}>Submit Another</button></div>
       :<div>
         <div className="field"><label className="field-label">Order Reference Code *</label><input className="field-input" placeholder="e.g. DRR-ABC123" value={form.code} onChange={e=>setForm({...form,code:e.target.value})}/></div>
@@ -2987,11 +3058,22 @@ function ReviewsPage(){
 }
 
 function AdminDashboard(){
-  const[authed,setAuthed]=useState(()=>sessionStorage.getItem("dorra_adm")==="1");
+  // The admin secret is typed in here and checked by the server. It is no longer written in the website's code.
+  const[secret,setSecret]=useState(()=>{try{return sessionStorage.getItem("dorra_adm_secret")||"";}catch(e){return "";}});
   const[pwInput,setPwInput]=useState("");
   const[pwErr,setPwErr]=useState(false);
-  const doLogin=()=>{if(pwInput==="dorra2026"){setAuthed(true);sessionStorage.setItem("dorra_adm","1");}else setPwErr(true);};
-  if(!authed)return(
+  const[checking,setChecking]=useState(false);
+  const doLogin=async()=>{
+    if(!pwInput||checking)return;
+    setChecking(true);setPwErr(false);
+    try{
+      const r=await fetch(API_BASE+"/api/orders",{headers:{"x-admin-secret":pwInput}});
+      if(r.ok){try{sessionStorage.setItem("dorra_adm_secret",pwInput);}catch(e){}setSecret(pwInput);}
+      else setPwErr(true);
+    }catch(e){setPwErr(true);}
+    setChecking(false);
+  };
+  if(!secret)return(
     <div style={{minHeight:"100vh",background:"#062318",display:"flex",alignItems:"center",justifyContent:"center",fontFamily:"'Helvetica Neue',Arial,sans-serif"}}>
       <div style={{background:"#0a2d1a",padding:"40px 32px",width:"90%",maxWidth:320,textAlign:"center",boxSizing:"border-box"}}>
         <div style={{fontFamily:"Georgia,serif",fontSize:28,fontWeight:300,color:"#f5efe3",marginBottom:4}}>Dorra</div>
@@ -3000,11 +3082,15 @@ function AdminDashboard(){
           onKeyDown={e=>e.key==="Enter"&&doLogin()}
           placeholder="Password"
           style={{width:"100%",background:"rgba(245,239,227,.06)",border:"1px solid rgba(184,145,60,.2)",color:"#f5efe3",padding:"12px 14px",fontSize:15,outline:"none",boxSizing:"border-box",marginBottom:8}}/>
-        {pwErr&&<p style={{fontSize:15,color:"#e74c3c",marginBottom:8}}>Incorrect password</p>}
-        <button onClick={doLogin} style={{width:"100%",background:"#b8913c",border:"none",color:"#062318",padding:"13px",fontSize:14,letterSpacing:".02em",textTransform:"uppercase",cursor:"pointer"}}>Enter</button>
+        {pwErr&&<p style={{fontSize:15,color:"#e74c3c",marginBottom:8}}>Incorrect admin password</p>}
+        <button onClick={doLogin} disabled={checking} style={{width:"100%",background:"#b8913c",border:"none",color:"#062318",padding:"13px",fontSize:14,letterSpacing:".02em",textTransform:"uppercase",cursor:"pointer"}}>{checking?"Checking...":"Enter"}</button>
       </div>
     </div>
   );
+  return <AdminPanel secret={secret}/>;
+}
+
+function AdminPanel({secret}){
   const[orders,setOrders]=useState([]);
   const[reviews,setReviews]=useState([]);
   const[published,setPublished]=useState([]);
@@ -3020,7 +3106,7 @@ function AdminDashboard(){
   const[tab,setTab]=useState("orders");
   const[loading,setLoading]=useState(true);
   const[updating,setUpdating]=useState(null);
-  const ADMIN_SECRET="dorra2026admin";
+  const ADMIN_SECRET=secret;
   const headers={"Content-Type":"application/json","x-admin-secret":ADMIN_SECRET};
 
   const load=async()=>{
@@ -3132,7 +3218,7 @@ function AdminDashboard(){
                         <div style={{fontSize:14,color:item.isCustom?G.gold:G.faint}}>
                           {item.isCustom?"[BESPOKE] ":""}{item.name}{item.size?" ("+item.size+")":""} x{item.qty}  EGP {item.price}
                         </div>
-                        {item.stones&&item.stones.length>0&&<div style={{fontSize:14,color:G.faint,marginLeft:8}}>Stones: {item.stones.join(", ")}</div>}
+                        {item.stones&&item.stones.length>0&&<div style={{fontSize:14,color:G.faint,marginLeft:8}}>Stones: {dn(item.stones.join(", "))}</div>}
                         {item.wireColor&&<div style={{fontSize:14,color:G.faint,marginLeft:8}}>Wire finish: {item.wireColor==="gold"?"Gold-toned":item.wireColor==="silver"?"Silver-toned":item.wireColor}</div>}
                         {item.isCustom&&item.customNote&&<div style={{fontSize:14,color:G.gold,marginLeft:8,fontStyle:"italic"}}>{item.customNote}</div>}
                         {item.isCustom&&<div style={{fontSize:14,color:G.faint,marginLeft:8,marginTop:4}}>Inspiration photo: {item.inspoImg?<a href={item.inspoImg} target="_blank" rel="noopener noreferrer" style={{color:G.gold}}>YES - tap to view<br/><img src={item.inspoImg} alt="Inspiration" style={{width:110,height:110,objectFit:"cover",border:"1px solid rgba(184,145,60,.3)",marginTop:4}}/></a>:"None"}</div>}
@@ -3372,7 +3458,7 @@ function Footer({setPage}){
           <div>
             {col("About")}
             <p style={{fontFamily:"var(--sans)",fontSize:15,fontWeight:300,color:"rgba(245,239,227,.38)",lineHeight:1.9,maxWidth:240,marginBottom:0}}>
-              Handcrafted copper jewelry with natural gemstones. Made entirely by hand in Egypt.
+              Handcrafted copper jewelry with natural stones and decorative beads. Made entirely by hand in Egypt.
             </p>
             <p style={{fontFamily:"var(--serif)",fontStyle:"italic",fontSize:15,color:"rgba(184,145,60,.4)",marginTop:16}}>The Luxury of Nature</p>
           </div>
@@ -3419,9 +3505,9 @@ function Footer({setPage}){
 export default function App(){
   const isAdmin=()=>{try{return window.location.hash==="#/admin";}catch{return false;}};
   if(isAdmin())return <AdminDashboard/>;
-  const[page,setPage]=useState("home");
-  const[detail,setDetail]=useState(null);
-  const[detailStone,setDetailStone]=useState("");
+  const[page,setPage]=useState(()=>routeFromLocation().page);
+  const[detail,setDetail]=useState(()=>routeFromLocation().detail);
+  const[detailStone,setDetailStone]=useState(()=>{const r=routeFromLocation();return r.detail?(r.detail.stones[0]||""):"";});
   const[cart,setCart]=useState([]);
   const[cO,setCO]=useState(false);
   const[ck,setCk]=useState(false);
@@ -3454,8 +3540,41 @@ export default function App(){
   const[loading,setLoading]=useState(true);
   useEffect(()=>{const t=setTimeout(()=>setLoading(false),1900);return()=>clearTimeout(t);},[]);
   const scrollTop=()=>{try{document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo(0,0);const r=document.getElementById("app-root");if(r)r.scrollTop=0;}catch(e){}};
-  const go=useCallback(p=>{setCO(false);setPage(p);setDetail(null);scrollTop();setTimeout(scrollTop,80);},[]);
-  const showDetail=useCallback((product,stone)=>{setDetail(product);setDetailStone(stone||product.stones[0]||"");setPage("_detail");scrollTop();setTimeout(scrollTop,80);},[]);
+  // Every page has a real URL. pushState adds a history entry, so the phone's Back button works.
+  const syncUrl=(path)=>{try{if(window.location.pathname===path&&!window.location.hash)return;window.history.pushState({dorra:1},"",path);}catch(e){}};
+  const showDetail=useCallback((product,stone)=>{setDetail(product);setDetailStone(stone||product.stones[0]||"");setPage("_detail");syncUrl(urlForRoute("_detail",product));scrollTop();setTimeout(scrollTop,80);},[]);
+  const go=useCallback(p=>{
+    if(typeof p==="string"&&p.startsWith("_d_")){const prod=VISIBLE_CATALOG.find(x=>x.id===parseInt(p.slice(3),10));if(prod){setCO(false);showDetail(prod,"");return;}p="all";}
+    setCO(false);setPage(p);setDetail(null);syncUrl(urlForRoute(p,null));scrollTop();setTimeout(scrollTop,80);
+  },[showDetail]);
+  useEffect(()=>{
+    const onPop=()=>{const r=routeFromLocation();setCO(false);setPage(r.page);setDetail(r.detail);setDetailStone(r.detail?(r.detail.stones[0]||""):"");scrollTop();};
+    window.addEventListener("popstate",onPop);
+    return()=>window.removeEventListener("popstate",onPop);
+  },[]);
+  // First load: tidy the address bar (unknown or hidden links land on a real page, old #page- links become real URLs).
+  useEffect(()=>{try{const r=routeFromLocation();const want=urlForRoute(r.page,r.detail);if(window.location.pathname.replace(/\/+$/,"")!==want.replace(/\/+$/,"")||window.location.hash)window.history.replaceState({dorra:1},"",want);}catch(e){}},[]);
+  // Page title, description, canonical link and Google product data follow the page.
+  useEffect(()=>{
+    try{
+      const prod=page==="_detail"&&detail?detail:null;
+      const meta=PAGE_META[page]||PAGE_META.home;
+      const title=prod?prod.name+" | Dorra Handcrafted Jewelry":meta[0];
+      const desc=prod?String(prod.desc||prod.name).slice(0,200):meta[1];
+      const url=SITE_URL+(prod?"/products/"+prod.slug:(PAGE_PATHS[page]||"/")).replace(/^\/$/,"/");
+      document.title=title;
+      const setTag=(sel,make,attr,val)=>{let el=document.head.querySelector(sel);if(!el){el=document.createElement(make);document.head.appendChild(el);}Object.entries(attr).forEach(([k,v])=>el.setAttribute(k,v));if(val!==undefined)el.setAttribute("content",val);return el;};
+      setTag('meta[name="description"]',"meta",{name:"description"},desc);
+      setTag('link[rel="canonical"]',"link",{rel:"canonical",href:url});
+      setTag('meta[property="og:title"]',"meta",{property:"og:title"},title);
+      setTag('meta[property="og:description"]',"meta",{property:"og:description"},desc);
+      setTag('meta[property="og:url"]',"meta",{property:"og:url"},url);
+      const ld=prod?productJsonLd(prod):null;
+      let s=document.getElementById("dorra-jsonld");
+      if(ld){if(!s){s=document.createElement("script");s.type="application/ld+json";s.id="dorra-jsonld";document.head.appendChild(s);}s.textContent=JSON.stringify(ld);}
+      else if(s)s.remove();
+    }catch(e){}
+  },[page,detail]);
   const showT=msg=>{setToast(msg);setTimeout(()=>setToast(null),2600);};
   const addCart=(product,swapStone,price,size)=>{
     const sw=Array.isArray(swapStone)?swapStone:(swapStone?[swapStone]:[product.stones[0]||""]);
