@@ -77,7 +77,7 @@ function pre() {
     const cat = CATEGORY[p.type] || null;
     const stones = [...new Set(p.stones || [])].slice(0, 3).map(dn);
     const label = p.stoneLabel || stones.join(", ");
-    const title = p.name + " - Handmade Copper " + (p.type || "Jewelry") + (label ? " with " + label : "");
+    const title = p.type === "Care" ? p.name + " - copper care tin, polishing cloth and care card" : p.name + " - Handmade Copper " + (p.type || "Jewelry") + (label ? " with " + label : "");
     const lines = [
       "<item>",
       "<g:id>" + esc(p.slug) + "</g:id>",
