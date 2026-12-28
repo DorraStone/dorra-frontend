@@ -17,7 +17,8 @@ function grab(src, start, endMarker) {
   const j = src.indexOf(endMarker, i);
   if (j < 0) throw new Error("Could not find the end of " + start);
   const text = src.slice(i + start.length - 1, j + endMarker.length - 1 + (endMarker.length > 1 ? 1 : 0));
-  return new Function("return " + text.replace(/;\s*$/, ""))();
+  const lf = /const MEN_LAUNCH=(true|false)/.exec(src);
+  return new Function("const MEN_LAUNCH=" + (lf ? lf[1] : "false") + "; return " + text.replace(/;\s*$/, ""))();
 }
 function load() {
   const src = fs.readFileSync(path.join(root, "src/App.jsx"), "utf8");
@@ -39,7 +40,7 @@ const CATEGORY = {
 };
 
 function prepare(data) {
-  const products = data.CATALOG.filter((p) => !p.hidden).map((p) => {
+  const products = data.CATALOG.filter((p) => !p.hidden && p.price != null).map((p) => {
     const slug = slugify(p.name);
     const keys = ["img", "img2", "img3", "img4", "img5", "img6"].map((k) => p[k]).filter((k) => k && data.IMGS[k]);
     const images = keys.map((k, i) => ({ key: k, file: slug + "-" + (i + 1) + "." + imgExt(data.IMGS[k]) }));

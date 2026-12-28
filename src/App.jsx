@@ -170,6 +170,24 @@ const IMGS={
 // STONES options: see STONES array below
 // ================================================================
 
+// MEN_LAUNCH: keep false until Hania says "launch". While false, Mi Amore (men's bracelet), the men's grid and the new footer line stay hidden and the Men page shows "Coming Soon".
+const MEN_LAUNCH=false;
+// Pieces left of small-batch pieces (Mi Amore). null = not known yet (the server still checks when ordering).
+let _stockCache=null,_stockPromise=null;
+function useStock(){
+  const[st,setSt]=useState(_stockCache);
+  useEffect(()=>{
+    if(_stockCache){setSt(_stockCache);return;}
+    if(!_stockPromise)_stockPromise=fetch(API_BASE+"/api/orders/stock").then(r=>r.json()).then(d=>{_stockCache=(d&&typeof d==="object"&&!d.error)?d:null;return _stockCache;}).catch(()=>null);
+    let live=true;_stockPromise.then(d=>{if(live)setSt(d);_stockPromise=null;});
+    return()=>{live=false;};
+  },[]);
+  return st;
+}
+const isSoldOut=(p,st)=>!!(p&&p.limited&&st&&Number(st[p.stockSlug])<=0);
+const SOLD_OUT_TEXT="Sold out, DM me for the next batch";
+const MI_AMORE_PLACEHOLDER="data:image/svg+xml;utf8,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><rect width='900' height='900' fill='#efe6d3'/><text x='450' y='440' font-family='Georgia,serif' font-size='44' fill='#8a7a5a' text-anchor='middle'>Mi Amore</text><text x='450' y='500' font-family='Georgia,serif' font-size='28' fill='#8a7a5a' text-anchor='middle'>photos coming</text></svg>");
+IMGS.mi_amore_1=MI_AMORE_PLACEHOLDER; // temporary picture until Hania sends the real photos
 const CATALOG=[
   {id:23,name:"Nile",subtype:"Statement",type:"Ring",price:249,sizes:["Small","Medium","Large","Pinky"],stones:["Pearl","Pearl"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],img:"nile_2",img2:"nile_1",desc:"Thick hand-hammered copper wire spiralling around two freshwater pearls, one at each end, like the river it is named after. A bold ring that moves with your hand.",care:"Pearl must not contact water or perfume. Put on last, take off first."},
   {id:24,name:"Sinai",subtype:"Statement",type:"Ring",price:199,sizes:["Small","Medium","Large","Pinky"],stones:["Crystal Quartz","Crystal Quartz","Crystal Quartz"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],shadeOptions:["Smoky & Clear","Smoky Grey","Clear","Ruby Red","Green Blue","Baby Blue","Orange","Green","Purple"],img:"sinai_2",desc:"A double wrap of thick copper wire holding faceted decorative crystal beads that catch the light - smoky and clear, as pictured. Choose your shade for each stone.",care:"Keep dry. Wipe with a soft dry cloth. Avoid perfume and harsh chemicals."},
@@ -194,6 +212,7 @@ const CATALOG=[
   {id:1,name:"The Original",hidden:true,type:"Bracelet",price:499,sizes:["Small","Medium","Large"],stones:["Crystal Quartz","Pearl"],img:"original_1",img2:"original_2",img3:"original_3",desc:"Delicate copper wirework with decorative crystal and freshwater pearls. The piece that started it all - minimal, intentional, complete.",care:"Decorative crystal - handle gently. Pearl must not contact liquids."},
   {id:5,name:"The Citadel",hidden:true,type:"Bracelet",price:599,sizes:["Small","Medium","Large"],stones:["Crystal Quartz","Pearl","Hematite","Turquoise"],img:"citadel_1",img2:"citadel_2",img3:"citadel_3",desc:"Decorative crystal anchors this piece, surrounded by freshwater pearls, hematite, and turquoise on a doubled copper wire base with gold accents.",care:"Decorative crystal - keep away from water. Remove before washing hands."},
   {id:12,name:"Onyx",hidden:true,type:"Earring",price:377,stones:["Pearl","Hematite","Crystal Quartz"],img:"onyx_1",img2:"onyx_2",img3:"onyx_3",desc:"Freshwater pearl, deep hematite, and decorative crystal rondelles on gold stainless steel hooks. Three stones, one intention - worn light, felt deeply.",care:"Pearl must not contact perfume or water. Put on last, take off first."},
+  {id:31,name:"Mi Amore",hidden:!MEN_LAUNCH,men:true,noCopper:true,noSwap:true,type:"Bracelet",price:500,limited:true,stockSlug:"mi-amore",sizes:["Small","Medium","Large"],sizeInfo:{Small:"Wrist 16 to 17 cm · bracelet 18.5 cm",Medium:"Wrist 17.5 to 18.5 cm · bracelet 20 cm",Large:"Wrist 19 to 20 cm · bracelet 21.5 cm"},sizeNote:"Between two sizes? Take the bigger one. Need another size? DM us.",measureWrist:true,materialsText:"Hematite, Agate, Tiger's Eye, Malachite and Lava Stone. Silver-toned clasp.",note:"Stones vary in colour and pattern, so yours will look a little different from the photo.",stones:["Hematite","Agate","Tiger's Eye","Malachite","Lava Stone"],img:"mi_amore_1",img2:"",img3:"",desc:"Four statement stones, each one different, on a band of dark, shiny hematite beads. Made by hand in small batches.",care:"Take it off before water, perfume and sport. Wipe with a soft dry cloth."},
   {id:13,name:"Copper Care Kit",type:"Care",price:150,stones:[],img:"care_kit",img2:"",desc:"A copper care tin, a soft polishing cloth and a care card. Works best on necklaces, and you can use it on your non-Dorra copper pieces too. Free with every order over EGP 700, or add one for EGP 150.",care:"1. Lightly apply to the copper, avoiding the stones. 2. Let it sit for a little while. 3. Gently wipe with the cloth."},
 ];
 
@@ -269,6 +288,7 @@ const NAME_STORIES={
   "Snow":"The Greeks called rock crystal krystallos - \"ice\" - because they believed it was water frozen so hard it could never melt. Ours is decorative crystal and pearl, made to look like frost.",
   "The Original":"The first piece we ever made, and the one that started Dorra. Simple on purpose.",
   "The Citadel":"Saladin began building the Citadel of Cairo in 1176, and it was the seat of Egypt's rulers for nearly 700 years. Strong stones, held together carefully.",
+  "Mi Amore":"Mi Amore means \"my love\".",
   "Onyx":"Onyx comes from the Greek word for \"fingernail\" - ancient writers thought the banded stone looked like one. Deep hematite, set against soft pearl."
 };
 const RING_NUM_SIZES=["5","6","7","8","9","10"]; // standard (US) ring sizes, shown on every ring alongside Small-Pinky
@@ -467,7 +487,7 @@ const STONE_LORE={
 };
 
 
-const fmt=p=>"EGP "+Number(p).toLocaleString();
+const fmt=p=>p==null?"Price coming soon":"EGP "+Number(p).toLocaleString();
 
 
 function SwapPanel({stones,swaps,setSwaps,price,currentPrice,shades,setShades,freeSwap,isRing,lockedStone,allowedSwaps,shadeOptions,stoneChoices}){
@@ -1097,6 +1117,7 @@ function PC({product,onV,onA}){
   const pcDragRef=useRef({startX:0,startY:0,dragging:false,moved:false,lock:null,width:300});
   const pcWrapRef=useRef(null);
   const pcImgs=[product.img,product.img2,product.img3].filter(k=>k&&IMGS[k]);
+  const stockNow=useStock();
   const price=product.price;
 
   const pcTouchStart=e=>{
@@ -1157,10 +1178,10 @@ function PC({product,onV,onA}){
             </button>
           ))}
         </div>
-        <button className="pc-add" style={{marginTop:"auto"}} onClick={()=>{
+        {isSoldOut(product,stockNow)?<p style={{marginTop:"auto",fontSize:14,color:"var(--ink)",lineHeight:1.5,textAlign:"center"}}>{SOLD_OUT_TEXT}</p>:<button className="pc-add" style={{marginTop:"auto"}} onClick={()=>{
           if(product.type==="Ring"){onV(product,product.stones);return;}
           if(product.sizes&&product.sizes.length>0&&!selSize){setSizeErr(true);setTimeout(()=>setSizeErr(false),3000);return;}
-          onA({...product,wireColor:product.wireColor||"gold"},product.stones,price,selSize);}}>{product.type==="Ring"?"Choose Size":"Add to Cart"}</button>
+          onA({...product,wireColor:product.noCopper?"":(product.wireColor||"gold")},product.stones,price,selSize);}}>{product.type==="Ring"?"Choose Size":"Add to Cart"}</button>}
         {sizeErr&&<p style={{fontSize:13,color:"#c0392b",textAlign:"center",marginTop:4,padding:"2px 8px",fontFamily:"var(--sans)"}}>Please select a size</p>}
       </div>
     </div>
@@ -1481,11 +1502,11 @@ function ComingSoonPage({title}){
   );
 }
 
-function TypePage({type,title,sub,onV,onA,setPage}){
+function TypePage({type,title,sub,onV,onA,setPage,menOnly}){
   const[tpSort,setTpSort]=useState("best");
   useRv();
   useEffect(()=>{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;},[]);
-  let products=VISIBLE_CATALOG.filter(p=>p.type===type);
+  let products=VISIBLE_CATALOG.filter(p=>p.type===type&&(!menOnly||p.men));
   if(tpSort==="price_asc") products=[...products].sort((a,b)=>a.price-b.price);
   else if(tpSort==="price_desc") products=[...products].sort((a,b)=>b.price-a.price);
   return(
@@ -1512,9 +1533,9 @@ function TypePage({type,title,sub,onV,onA,setPage}){
             </button>
           ))}
         </div>
-        <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,marginBottom:28,fontStyle:"italic",letterSpacing:".01em",maxWidth:560}}>
+        {!menOnly&&<p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,marginBottom:28,fontStyle:"italic",letterSpacing:".01em",maxWidth:560}}>
           Each image is an inspiration, a reflection of the copper winding style and stone selection. As every piece is shaped entirely by hand, no two are exactly alike. What you receive will carry the same soul, never the same mark.
-        </p>
+        </p>}
         <div className="pgrid" data-rv>
           {products.map(p=><PC key={p.id} product={p} onV={onV} onA={onA}/>)}
         </div>
@@ -2024,6 +2045,7 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
   const dragRef=useRef({startX:0,startY:0,dragging:false,moved:false,lock:null,width:400});
   const wrapRef=useRef(null);
   const[lightbox,setLightbox]=useState(false);
+  const stockNow=useStock();
   const[sizeGuide,setSizeGuide]=useState(false);
   const[selSize,setSelSize]=useState("");const[sizeErr,setSizeErr]=useState(false);
   const isGift=/bracelet|necklace/i.test(product.type||"");
@@ -2112,7 +2134,7 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
           {imgs.length>1&&<div className="detail-dots">{imgs.map((_,i)=><button key={i} onClick={e=>{e.stopPropagation();setIdx(i);}} className={"detail-dot"+(i===idx?" on":"")}/>)}</div>}
         </div>
 
-        {sizeGuide&&<RingSizeGuide onClose={()=>setSizeGuide(false)}/>}
+        {sizeGuide&&(product.measureWrist?<WristSizeGuide onClose={()=>setSizeGuide(false)}/>:<RingSizeGuide onClose={()=>setSizeGuide(false)}/>)}
         {lightbox&&<div style={{position:"fixed",inset:0,zIndex:9999,background:"rgba(6,35,24,.97)",display:"flex",alignItems:"center",justifyContent:"center"}}
           onClick={()=>setLightbox(false)}
           onTouchStart={dTouchStart}
@@ -2152,21 +2174,21 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
             <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.75,margin:0,fontStyle:"italic"}}>{NAME_STORIES[product.name]}</p>
           </div>}
 
-          <div style={{marginBottom:16,paddingBottom:14,borderBottom:"1px solid rgba(26,18,10,.08)"}}>
+          {!(product.noCopper&&!(product.stones&&product.stones.length>0)&&!product.materialsText)&&<div style={{marginBottom:16,paddingBottom:14,borderBottom:"1px solid rgba(26,18,10,.08)"}}>
             <div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",marginBottom:6}}>Materials</div>
             <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,fontWeight:300}}>
-              {product.materialsText||<>Copper base{product.type==="Necklace"?", stainless steel chain":""}{product.stones&&product.stones.length>0?", "+dn([...new Set(product.stones)].join(", ")):""}.</>}
+              {product.materialsText||(product.noCopper?(dn([...new Set(product.stones||[])].join(", "))+"."):<>Copper base{product.type==="Necklace"?", stainless steel chain":""}{product.stones&&product.stones.length>0?", "+dn([...new Set(product.stones)].join(", ")):""}.</>)}
             </p>
             {(()=>{const cur=(swaps&&swaps.length?swaps:(product.stones||[]));const hasDec=!!product.glass||cur.includes("Crystal Quartz");if(!hasDec)return null;const hasNat=cur.some(s=>s!=="Crystal Quartz");return<p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.75,fontWeight:300,fontStyle:"italic",margin:"8px 0 0"}}>{hasNat&&!product.glass?"Decorative crystal and glass are man-made. We use them for colour, next to our natural stones.":"Decorative crystal and glass are man-made. We use them for colour."}</p>;})()}
-          </div>
+          </div>}
           {product.variesPerOrder&&<div style={{marginBottom:16,padding:"14px 16px",background:"rgba(184,145,60,.06)",borderLeft:"2px solid var(--gold)"}}>
             <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.8,fontStyle:"italic",margin:0}}>This piece is a variation on the design above, made from the same family of {product.famWord||"stones"}. As with all handmade jewelry, the exact arrangement is one of a kind - no two pieces are ever 100% alike.</p>
           </div>}
           <div style={{marginBottom:16,padding:"12px 14px",background:"rgba(184,145,60,.05)",borderLeft:"2px solid rgba(184,145,60,.3)"}}>
-            <p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.75,margin:0}}>This piece is entirely handmade - the one you receive may vary slightly from the photos shown, and no two pieces are ever perfectly identical. This page is a faithful reference, not an exact guarantee.</p>
+            <p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.75,margin:0}}>{product.note||"This piece is entirely handmade - the one you receive may vary slightly from the photos shown, and no two pieces are ever perfectly identical. This page is a faithful reference, not an exact guarantee."}</p>
           </div>
 
-          {product.stones&&product.stones.length>0&&<div style={{marginBottom:10}}>
+          {product.stones&&product.stones.length>0&&!product.noSwap&&<div style={{marginBottom:10}}>
             {product.stoneChoices&&<div style={{marginBottom:12}}>
               <div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",marginBottom:8}}>Stone</div>
               <div style={{display:"flex",gap:8}}>
@@ -2176,7 +2198,7 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
             <SwapPanel stones={product.stones} swaps={swaps} setSwaps={setSwaps} price={product.price} currentPrice={price} shades={stoneShades} setShades={setStoneShades} freeSwap={product.freeSwap} isRing={product.type==="Ring"} lockedStone={product.lockedStone} allowedSwaps={product.allowedSwaps} shadeOptions={product.shadeOptions} stoneChoices={product.stoneChoices}/>
           </div>}
 
-          <div style={{marginBottom:16}}>
+          {!product.noCopper&&<div style={{marginBottom:16}}>
               <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",marginBottom:8}}>Wire Finish</div>
               <div style={{display:"flex",gap:8}}>
                 {[{id:"gold",label:"Gold-Toned"},{id:"silver",label:"Silver-Toned"}].map(b=>(
@@ -2186,9 +2208,9 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
                   </button>
                 ))}
               </div>
-            </div>
+            </div>}
           {product.sizes&&product.sizes.length>0&&<div style={{marginBottom:16}}>
-            <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",marginBottom:8}}>Size</div>
+            <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",marginBottom:8,display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><span>Size</span>{product.measureWrist&&<button type="button" onClick={()=>setSizeGuide(true)} style={{background:"none",border:"none",padding:0,fontSize:14,color:"var(--gold)",textDecoration:"underline",cursor:"pointer",textTransform:"none",letterSpacing:0}}>How to measure</button>}</div>
             {product.type==="Ring"&&<>
               <div style={{fontSize:13,color:"var(--ink3)",marginBottom:6,display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><span>Ring size (US)</span><button type="button" onClick={()=>setSizeGuide(true)} style={{background:"none",border:"none",padding:0,fontSize:14,color:"var(--gold)",textDecoration:"underline",cursor:"pointer"}}>How to measure</button></div>
               <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:10}}>
@@ -2202,6 +2224,8 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
                 <button key={sz} onClick={()=>{setSelSize(sz);setSizeErr(false);}} style={{flex:1,minWidth:70,padding:"9px 8px",fontSize:14,letterSpacing:".06em",textTransform:"uppercase",background:selSize===sz?"var(--g)":"transparent",color:selSize===sz?"var(--cr)":"var(--ink3)",border:"1px solid",borderColor:selSize===sz?"var(--g)":"rgba(26,18,10,.15)",cursor:"pointer"}}>{sz}</button>
               ))}
             </div>
+            {product.sizeInfo&&<div style={{marginTop:10,fontSize:14,color:"var(--ink3)",lineHeight:1.7}}>{product.sizes.map(sz=><div key={sz}><span style={{color:"var(--ink)"}}>{sz}</span> - {product.sizeInfo[sz]}</div>)}</div>}
+            {product.sizeNote&&<p style={{fontSize:13,color:"var(--ink3)",margin:"8px 0 0",lineHeight:1.6}}>{product.sizeNote}</p>}
             {sizeErr&&<p style={{fontSize:13,color:"#c0392b",marginTop:8}}>Please choose a size first.</p>}
           </div>}
           {product.type!=="Care"&&<div style={{marginBottom:14}}>
@@ -2209,20 +2233,22 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
             <PackChoice kind={tinKindForType(product.type)} on={tinOn} onChange={setTinOn} thumb={48} label={isGift?(freeUnused?"FREE":"+EGP "+TIN_PRICE):undefined}/>
             {isGift&&<p style={{fontSize:13,color:"var(--ink3)",margin:"6px 0 0",lineHeight:1.6,fontStyle:"italic"}}>{freeUnused?"One tin is free with any bracelet or necklace order.":"Your free tin is already in your cart. Add another for EGP "+TIN_PRICE+"."}</p>}
           </div>}
-          <button onClick={()=>{
+          {isSoldOut(product,stockNow)?<p style={{margin:"0 0 14px",padding:"14px",border:"1px solid var(--gold)",fontSize:15,color:"var(--ink)",lineHeight:1.6,textAlign:"center"}}>{SOLD_OUT_TEXT}</p>:<button onClick={()=>{
             if(product.sizes&&product.sizes.length>0&&!selSize){setSizeErr(true);return;}
             const annotatedSwaps=swaps.map((s,i)=>{
-              if(s==="Crystal Quartz"||s==="Lava Stone")return s+" ("+(stoneShades[i]||(s==="Crystal Quartz"?((product.shadeOptions&&product.shadeOptions[0])||(product.type==="Ring"?CQ_SHADES_RING[0]:"Light Blue")):"Black"))+")";
+              if(!product.noSwap&&(s==="Crystal Quartz"||s==="Lava Stone"))return s+" ("+(stoneShades[i]||(s==="Crystal Quartz"?((product.shadeOptions&&product.shadeOptions[0])||(product.type==="Ring"?CQ_SHADES_RING[0]:"Light Blue")):"Black"))+")";
               return s;
             });
-            onA({...product,wireColor:baseMetal},annotatedSwaps,price,selSize,tinOn?1:0);
+            if(product.price==null)return;
+            onA({...product,wireColor:product.noCopper?"":baseMetal},annotatedSwaps,price,selSize,tinOn?1:0);
             setTinOn(false);
           }}
             style={{width:"100%",padding:"14px",fontFamily:"var(--sans)",fontSize:13,letterSpacing:".02em",textTransform:"uppercase",background:"var(--g)",color:"var(--gold)",border:"none",cursor:"pointer",transition:"all .25s",marginBottom:10}}
             onMouseEnter={e=>{e.currentTarget.style.background="var(--gold)";e.currentTarget.style.color="var(--g)";}}
             onMouseLeave={e=>{e.currentTarget.style.background="var(--g)";e.currentTarget.style.color="var(--gold)";}}>
-            Add to Cart &nbsp; {fmt(price+tinCost)}
-          </button>
+            {product.price==null?"Price coming soon":<>Add to Cart &nbsp; {fmt(price+tinCost)}</>}
+          </button>}
+          {product.noSwap&&<p style={{fontSize:14,color:"var(--ink)",lineHeight:1.6,margin:"0 0 12px"}}>Want different stones or separators? DM us on Instagram.</p>}
           {product.type!=="Care"&&<p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.6,margin:"0 0 14px"}}>14 days to request a return on ready-made pieces. Swapped and custom pieces can't be returned unless faulty or damaged.</p>}
           {product.type!=="Care"&&<HowItArrives variant={tinKindForType(product.type)==="copper"?"gift":"ring"}/>}
 
@@ -2892,6 +2918,7 @@ function Checkout({cart,freeTin,onClose,onOk,setLastOrder,promos,onAddCart,custo
     // customers could see a false confirmation while nothing was saved or emailed.
     const result = await apiPost("/api/orders", order);
     setSubmitting(false);
+    if(result&&result.code==="SOLD_OUT"){setFieldErr(result.error);setStep(2);return;}
     if(result&&result.code==="DEPOSIT_REQUIRED"){setFieldErr(result.error);setStep(2);return;}
     if(result&&result.code==="AREA_NOT_ALLOWED"){setFieldErr(result.error||DELIVERY_NOTE);setStep(1);return;}
     if(!result || result.error || result.success===false){
@@ -3212,6 +3239,22 @@ function HowToOrderPage({setPage}){
     </div>
   </div>);
 }
+function WristSizeGuide({onClose}){
+  return(<div onClick={onClose} style={{position:"fixed",inset:0,zIndex:9998,background:"rgba(6,35,24,.72)",display:"flex",alignItems:"center",justifyContent:"center",padding:16}}>
+    <div onClick={e=>e.stopPropagation()} role="dialog" aria-label="How to measure the wrist" style={{background:"var(--cr)",maxWidth:380,width:"100%",maxHeight:"88vh",overflowY:"auto",padding:"22px 20px"}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}}>
+        <div style={{fontFamily:"var(--serif)",fontSize:22,color:"var(--ink)"}}>How to measure</div>
+        <button onClick={onClose} aria-label="Close" style={{background:"none",border:"none",fontSize:20,cursor:"pointer",color:"var(--ink3)"}}>x</button>
+      </div>
+      <ol style={{margin:"0 0 14px",paddingLeft:20,fontSize:15,color:"var(--ink)",lineHeight:1.7}}>
+        <li>Wrap a string around the wrist, just below the wrist bone.</li>
+        <li>Mark where it meets.</li>
+        <li>Measure it in cm. That's the wrist size.</li>
+      </ol>
+      <p style={{fontSize:15,color:"var(--ink)",margin:0,lineHeight:1.6}}>Buying it as a surprise? Measure a bracelet or watch he already wears, or choose Medium.</p>
+    </div>
+  </div>);
+}
 function RingSizeGuide({onClose}){
   const rows=[["5","49.3"],["6","51.9"],["7","54.4"],["8","57.0"],["9","59.5"],["10","62.1"]];
   return(<div onClick={onClose} style={{position:"fixed",inset:0,zIndex:9998,background:"rgba(6,35,24,.72)",display:"flex",alignItems:"center",justifyContent:"center",padding:16}}>
@@ -3409,6 +3452,19 @@ function AdminDashboard(){
   return <AdminPanel secret={secret}/>;
 }
 
+function AdminStock({secret}){
+  const[n,setN]=useState("");const[msg,setMsg]=useState("");
+  useEffect(()=>{fetch(API_BASE+"/api/orders/stock").then(r=>r.json()).then(d=>{if(d&&d['mi-amore']!=null)setN(String(d['mi-amore']));}).catch(()=>{});},[]);
+  const save=async()=>{setMsg("Saving...");const r=await apiPatch("/api/orders/stock/mi-amore",{remaining:Number(n)},secret);setMsg(r&&r.remaining!=null?"Saved: "+r.remaining+" left":(r&&r.error)||"Could not save");if(r&&r.remaining!=null)_stockCache=null;};
+  return<div style={{margin:"0 0 20px",padding:"14px 16px",border:"1px solid rgba(184,145,60,.35)"}}>
+    <div style={{fontSize:14,marginBottom:8}}>Mi Amore: pieces available (goes down by 1 with each sale; at 0 the page says "{SOLD_OUT_TEXT}")</div>
+    <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap"}}>
+      <input type="number" min="0" value={n} onChange={e=>setN(e.target.value)} style={{width:90,padding:"8px 10px",fontSize:15}}/>
+      <button onClick={save} style={{padding:"8px 16px",fontSize:14,cursor:"pointer"}}>Save</button>
+      <span style={{fontSize:14}}>{msg}</span>
+    </div>
+  </div>;
+}
 function AdminPanel({secret}){
   const[orders,setOrders]=useState([]);
   const[reviews,setReviews]=useState([]);
@@ -3522,6 +3578,7 @@ function AdminPanel({secret}){
         {/* ORDERS TAB */}
         {!loading&&tab==="orders"&&(
           <div>
+            <AdminStock secret={secret}/>
             {orders.length===0&&<p style={{color:G.faint,fontSize:14,textAlign:"center",padding:"40px 0"}}>No orders yet.</p>}
             {orders.map(o=>(
               <div key={o.ref||o._id} style={{background:G.card,marginBottom:12,padding:"18px 20px",borderLeft:"2px solid "+(statusColors[o.status]||G.gold)}}>
@@ -3780,7 +3837,7 @@ function Footer({setPage}){
           <div>
             {col("About")}
             <p style={{fontFamily:"var(--sans)",fontSize:15,fontWeight:300,color:"rgba(245,239,227,.38)",lineHeight:1.9,maxWidth:240,marginBottom:0}}>
-              Handcrafted copper jewelry with natural stones and decorative beads. Made entirely by hand in Egypt.
+              {MEN_LAUNCH?"Handcrafted jewelry in copper, natural stones and decorative beads.":"Handcrafted copper jewelry with natural stones and decorative beads."} Made entirely by hand in Egypt.
             </p>
             <p style={{fontFamily:"var(--serif)",fontStyle:"italic",fontSize:15,color:"rgba(184,145,60,.4)",marginTop:16}}>The Luxury of Nature</p>
           </div>
@@ -3954,7 +4011,7 @@ export default function App(){
           {activePage==="necklaces"&&<TypePage type="Necklace" title="Necklaces" sub="Stone, copper & stainless steel chain." onV={showDetail} onA={addCart}/>}
           {activePage==="earrings"&&<TypePage type="Earring" title="Earrings" sub="Copper hook earrings with real stone drops." onV={showDetail} onA={addCart}/>}
           {activePage==="rings"&&<TypePage type="Ring" title="Rings" sub="Hand-wound copper rings with natural stones and decorative beads." onV={showDetail} onA={addCart}/>}
-          {activePage==="mens"&&<ComingSoonPage title="Men's Collection"/>}
+          {activePage==="mens"&&(MEN_LAUNCH?<TypePage type="Bracelet" menOnly title="Men's" sub="Handcrafted jewelry for men." onV={showDetail} onA={addCart}/>:<ComingSoonPage title="Men's Collection"/>)}
           {activePage==="all"&&<AllPage onP={showDetail} onA={addCart}/>}
           {activePage==="stones"&&<StonesPage onV={showDetail} onA={addCart}/>}
           {activePage==="care"&&<CarePage setPage={go} onA={addCart}/>}
