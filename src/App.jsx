@@ -177,7 +177,7 @@ const CATALOG=[
   {id:26,name:"Luxor",subtype:"Standard",type:"Ring",price:199,sizes:["Small","Medium","Large","Pinky"],stones:["Rose Quartz"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],img:"luxor_1",img2:"luxor_2",desc:"Three raw-cut stone chips set on a doubled gold wire band. Choose rose quartz or agate - the photos show both styles of stone.",care:"Avoid prolonged sunlight. Clean gently with cool water."},
   {id:22,name:"Siwa",subtype:"Statement",type:"Ring",price:299,sizes:["Small","Medium","Large","Pinky"],stones:["Agate"],img:"siwa_1",img2:"siwa_2",img3:"siwa_3",desc:"A statement ring set with a single agate stone, hand-wound on a slim copper band. Agate comes in naturally varied colors and patterns - no two stones are exactly alike.",care:"Handle gently. Wipe with a soft dry cloth. Avoid harsh chemicals and prolonged water exposure."},
   {id:15,name:"Marsa",subtype:"Statement",type:"Ring",price:199,sizes:["Small","Medium","Large","Pinky"],stones:["Turquoise"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral"],img:"marsa_1",img2:"marsa_2",desc:"A statement ring set with turquoise, hand-wound on a slim copper band.",care:"Porous stone - avoid water, perfume, lotions and direct sunlight. Wipe with a soft dry cloth only."},
-  {id:17,name:"Mira",subtype:"Standard",type:"Ring",price:99,sizes:["Small","Medium","Large","Pinky"],stones:["Crystal Quartz","Crystal Quartz","Crystal Quartz"],lockedStone:true,img:"mira_1",img2:"mira_2",desc:"Our most delicate ring - three decorative crystal stones on a fine copper band. Wear it as a pinky ring or on any finger you like, whichever fits best. Decorative crystal comes in six shades - Ruby Red (pictured), Green Blue, Baby Blue, Orange, Green and Purple. Choose yours at checkout.",care:"Handle gently. Rinse with cool water occasionally. Avoid harsh chemicals."},
+  {id:17,name:"Mira",subtype:"Standard",type:"Ring",price:99,sizes:["Small","Medium","Large","Pinky"],stones:["Crystal Quartz","Crystal Quartz","Crystal Quartz"],lockedStone:true,img:"mira_1",img2:"mira_2",desc:"Our most delicate ring - three decorative crystal stones on a fine copper band. Wear it as a pinky ring or on any finger you like, whichever fits best. Decorative crystal comes in six shades - Ruby Red (pictured), Green Blue, Baby Blue, Orange, Green and Purple. Choose yours below.",care:"Handle gently. Rinse with cool water occasionally. Avoid harsh chemicals."},
   {id:18,name:"Céleste",type:"Necklace",price:999,stones:["Turquoise","Pearl"],img:"celeste_1",img2:"celeste_2",img3:"celeste_3",desc:"Turquoise and freshwater pearl on a gold-toned stainless steel chain. A quiet luxury piece for everyday wear.",care:"Turquoise - avoid water, perfume and direct sunlight. Pearl must not contact liquids or perfume."},
   {id:8,name:"Alexandria",type:"Necklace",price:659,variesPerOrder:true,stones:["Pearl","Crystal Quartz","Amethyst","Agate"],img:"alexandria_1",img2:"alexandria_2",img3:"alexandria_3",img4:"alexandria_silver_1",desc:"Freshwater pearls at the heart of this necklace, joined by decorative crystal, amethyst, and agate on a gold or silver-toned stainless steel chain. Exact stone selection varies with each piece.",care:"Pearl must not contact perfume, water, or oils. Put on last."},
   {id:20,name:"Nour",type:"Necklace",price:299,freeSwap:true,stones:["Rose Quartz"],img:"rose_1",img2:"rose_2",desc:"A single stone, quietly stated - rose quartz on a gold-toned stainless steel chain. The stone can be swapped for any other at no extra cost.",care:"Avoid prolonged sunlight. Clean gently with cool water."},
@@ -186,7 +186,7 @@ const CATALOG=[
   {id:9,name:"Fossil Coast",type:"Necklace",price:659,variesPerOrder:true,stones:["Crystal Quartz"],img:"fossilcoast_1",img2:"fossilcoast_2",img3:"fossilcoast_3",desc:"A layered necklace on a gold-toned stainless steel chain, made mainly with hand-selected glass beads and decorative crystal. The glass is there for its colour and is not a natural stone. The exact beads vary with each piece.",stoneLabel:"Glass Beads - Decorative Crystal",materialsText:"Copper base, stainless steel chain, decorative glass beads, decorative crystal.",glass:true,famWord:"beads",care:"Remove before water."},
   {id:19,name:"Alexandria Mini",type:"Necklace",price:450,variesPerOrder:true,stones:["Pearl","Crystal Quartz","Amethyst","Agate"],img:"alexmini_1",img2:"alexmini_2",desc:"A smaller-scale take on Alexandria - freshwater pearls, decorative crystal, amethyst and agate on a gold-toned stainless steel chain. Exact stone selection varies with each piece.",care:"Pearl must not contact perfume or water. Handle gently."},
   {id:21,name:"Hurghada",type:"Bracelet",price:499,sizes:["Small","Medium","Large"],stones:["Coral","Turquoise"],img:"hurghada_1",img2:"hurghada_2",desc:"Coral and turquoise threaded together on hand-wound copper wire - a warm, coastal pairing inspired by the Red Sea.",care:"Coral and turquoise are porous - avoid water, perfume, lotions and direct sunlight."},
-  {id:6,name:"Rosetta",type:"Bracelet",price:449,sizes:["Small","Medium","Large"],stones:["Rose Quartz","Amethyst","Pearl"],img:"rosetta_4",img2:"rosetta_2",desc:"Rose quartz at the heart of a hand-coiled copper spiral, with agate and freshwater pearl beads. Shaped over three days.",care:"Remove before washing hands. Apply products first, then wear.",delicateNote:"Artisanal Note: Designed with a single, delicate layer of pure copper. This piece possesses a flexible, delicate fluidity that contours elegantly to your form - handle with care as a true statement of minimalist luxury."},
+  {id:6,name:"Rosetta",type:"Bracelet",price:449,sizes:["Small","Medium","Large"],stones:["Rose Quartz","Amethyst","Pearl"],img:"rosetta_4",img2:"rosetta_2",desc:"Rose quartz at the heart of a hand-coiled copper spiral, with amethyst and freshwater pearl beads. Shaped over three days.",care:"Remove before washing hands. Apply products first, then wear.",delicateNote:"Artisanal Note: Designed with a single, delicate layer of pure copper. This piece possesses a flexible, delicate fluidity that contours elegantly to your form - handle with care as a true statement of minimalist luxury."},
   {id:14,name:"Snow",type:"Bracelet",subtype:"Statement",price:449,sizes:["Small","Medium","Large"],stones:["Turquoise","Crystal Quartz","Pearl","Amethyst"],img:"snow_1",img2:"snow_2",img3:"snow_3",desc:"Turquoise in varying shades on hand-wound copper wire, with decorative crystal, freshwater pearl and amethyst. Ethereal, clean, and effortlessly refined.",care:"Turquoise - avoid water, perfume and direct sunlight. Pearl must not contact liquids or perfume."},
   {id:4,name:"Sahl Hasheesh",type:"Bracelet",price:399,sizes:["Small","Medium","Large"],stones:["Tiger's Eye","Crystal Quartz"],img:"sahlhasheesh_4",img2:"sahlhasheesh_5",desc:"Tiger's Eye and decorative crystal threaded across a copper wire structure, anchored by hand-wound spiral clasps for added strength. Textured, earthy, made to wear every day.",care:"Copper patinas naturally. Polish with a dry cloth or lemon juice.",durabilityNote:"Crafted with extra structural wire spirals for enhanced durability and a resilient shape."},
   {id:2,name:"Dahab",type:"Bracelet",oldWirePhoto:true,price:499,sizes:["Small","Medium","Large"],stones:["Turquoise","Pearl","Tiger's Eye"],img:"dahab_2",img2:"dahab_1",img3:"dahab_3",desc:"A large raw Turquoise stone at the centre of a doubled copper spiral, with Tiger's Eye spheres and freshwater pearl clusters. Every detail shaped by hand over four days.",care:"Turquoise - handle gently, avoid water and perfume. Pearl must not contact liquids. Dry cloth only."},
@@ -344,28 +344,76 @@ const TIN_PRICE=75;
 const isTinGift=i=>/bracelet|necklace/i.test((i&&i.product&&i.product.type)||"");
 const canHaveTin=i=>!!(i&&i.product&&i.product.type!=="Care");
 // Two Dorra tins: a small black one for rings, a large copper-coloured one for bracelets and necklaces.
-// Every tin is EGP 75, except ONE free copper tin when the order has a bracelet or a necklace (never for a ring).
+// Every tin is EGP 75, except ONE free copper tin per order (the order needs a bracelet or necklace; never for a ring).
+// The free tin stays on the piece that holds it. Only unticking that piece, or "Use my free tin here", moves it.
 const tinKindForType=t=>/bracelet|necklace/i.test(t||"")?"copper":"black";
 const tinName=k=>k==="copper"?"Large copper-coloured tin":"Small black tin";
 function tinCalc(cart,freeUid){
-  let giftSel=0,black=0;
-  cart.forEach(i=>{if(!canHaveTin(i))return;const t=i.tins||0;if(isTinGift(i))giftSel+=t;else black+=t;});
-  const free=cart.some(isTinGift)?1:0;
-  const copper=Math.max(giftSel,free);
+  let copper=0,black=0;
+  cart.forEach(i=>{if(!canHaveTin(i))return;const t=i.tins||0;if(isTinGift(i))copper+=t;else black+=t;});
+  const free=copper>0?1:0;
   let uid=null;
   if(free){
-    const pool=giftSel>0?cart.filter(i=>isTinGift(i)&&(i.tins||0)>0):cart.filter(isTinGift);
-    const hit=pool.find(i=>i.uid===freeUid);
-    uid=(hit||pool[0]).uid;
+    const pool=cart.filter(i=>isTinGift(i)&&canHaveTin(i)&&(i.tins||0)>0);
+    uid=(pool.find(i=>i.uid===freeUid)||pool[0]).uid;
   }
   const lines=cart.map(i=>{
-    const g=isTinGift(i);
-    const f=(free&&g&&i.uid===uid)?1:0;
-    const t=(canHaveTin(i)?(i.tins||0):0)+((free&&giftSel===0&&f)?1:0);
-    return{tins:t,free:f,paid:Math.max(t-f,0),kind:g?"copper":"black"};
+    const f=(free&&isTinGift(i)&&i.uid===uid)?1:0;
+    const t=canHaveTin(i)?(i.tins||0):0;
+    return{tins:t,free:f,paid:Math.max(t-f,0),kind:isTinGift(i)?"copper":"black"};
   });
   const copperFee=Math.max(copper-free,0)*TIN_PRICE,blackFee=black*TIN_PRICE;
-  return{selected:giftSel,free,copper,black,total:copper+black,fee:copperFee+blackFee,copperFee,blackFee,uid,lines};
+  return{free,copper,black,total:copper+black,fee:copperFee+blackFee,copperFee,blackFee,uid,lines,freeUnused:copper===0};
+}
+// ---- Free Copper Care Kit: any order whose JEWELRY is over EGP 700 (tins, shipping and the kit itself don't count)
+const KIT_FREE_OVER=700;
+function kitCalc(cart){
+  const jewelry=cart.reduce((n,i)=>n+((i.product&&i.product.type!=="Care")?i.price*i.qty:0),0);
+  const eligible=jewelry>KIT_FREE_OVER;
+  const kitIdx=cart.findIndex(i=>i.product&&i.product.type==="Care");
+  return{jewelry,eligible,toGo:Math.max(KIT_FREE_OVER+1-jewelry,0),kitIdx,auto:eligible&&kitIdx<0,deduct:(eligible&&kitIdx>=0)?cart[kitIdx].price:0};
+}
+// ---- Delivery areas. To open a new area, add it to this one list (and to the same list at the top of the backend routes/orders.js).
+const OTHER_AREA="Other area in Cairo";
+const DELIVERY_AREAS=["Nasr City","Heliopolis","New Cairo (Tagamoa / 5th Settlement)","Madinaty","El Sherouk","El Rehab","Badr City","Maadi","Mokattam","Zamalek","Downtown Cairo","Shubra","10th of Ramadan City",OTHER_AREA];
+const DELIVERY_NOTE="We currently deliver in Cairo and 10th of Ramadan City only.";
+const SHIPPING_FEE=70,RAMADAN_AREA="10th of Ramadan City",RAMADAN_FEE=50;
+const SWAP_DEPOSIT_NOTE="Pieces with swapped stones need a 40% deposit by InstaPay. The rest is paid on delivery.";
+const isDepLine=i=>!!(i&&i.product&&(i.product.isFromScratch||(i.swapN||0)>0));
+const shippingFor=a=>a===RAMADAN_AREA?RAMADAN_FEE:SHIPPING_FEE;
+// ---- How a cart line is described (finish, size, stones), used by cart, checkout, emails and admin
+const finishLabel=w=>w==="silver"?"Silver-Toned":w==="gold"?"Gold-Toned":(w||"");
+const uniqList=a=>{const out=[];(Array.isArray(a)?a:[a]).forEach(x=>{const t=String(x==null?"":x).trim();if(t&&!out.includes(t))out.push(t);});return out;};
+const stoneText=a=>dn(uniqList(a).join(", "));
+function lineInfo(item){
+  const p=item.product||{};if(p.type==="Care")return[];
+  const out=[];
+  if(p.wireColor)out.push(finishLabel(p.wireColor));
+  if(item.size)out.push(item.size);
+  const st=stoneText(item.swapStone);if(st)out.push(st);
+  return out;
+}
+const swapPrice=(p,n)=>(n>0&&!p.freeSwap)?Math.round(p.price*(1+n*0.08)):p.price;
+const baseStone=x=>String(x==null?"":x).replace(/ \(.*\)$/,"");
+// ---- Saved cart (survives refresh, new page, closing the tab). Prices are always recomputed from the current catalog.
+const CART_KEY="dorra_cart_v2";
+function saveCartLS(cart,freeTin){
+  try{
+    const lines=cart.filter(i=>i.product&&!i.product.isFromScratch).map(i=>({uid:i.uid,pid:i.product.id,swap:i.swapStone,size:i.size||"",wire:i.product.wireColor||"gold",qty:i.qty,tins:i.tins||0,swapN:i.swapN||0}));
+    if(lines.length)localStorage.setItem(CART_KEY,JSON.stringify({lines,freeTin:freeTin||null}));else localStorage.removeItem(CART_KEY);
+  }catch(e){}
+}
+function loadCartLS(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(CART_KEY)||"null");if(!raw||!Array.isArray(raw.lines))return{cart:[],freeTin:null};
+    const cart=[];
+    raw.lines.forEach(l=>{
+      const p=CATALOG.find(x=>x.id===l.pid&&!x.hidden);if(!p)return;
+      const qty=Math.max(1,Math.floor(Number(l.qty)||1));
+      cart.push({uid:l.uid||("u"+Math.random().toString(36).slice(2,9)),product:{...p,wireColor:p.type==="Care"?undefined:(l.wire||"gold")},swapStone:Array.isArray(l.swap)?l.swap:(l.swap?[l.swap]:[]),price:swapPrice(p,l.swapN||0),qty,pkg:"standard",size:l.size||"",tins:p.type==="Care"?0:Math.min(Math.max(0,Math.floor(Number(l.tins)||0)),qty),swapN:l.swapN||0});
+    });
+    return{cart,freeTin:raw.freeTin||null};
+  }catch(e){return{cart:[],freeTin:null};}
 }
 function giftCount(merchTotal){return BLACK_FRIDAY?Math.floor(Math.max(0,merchTotal)/MYSTERY_STEP):0;}
 // Crystal Quartz shade options - rings get an expanded, more playful palette than
@@ -442,6 +490,7 @@ function SwapPanel({stones,swaps,setSwaps,price,currentPrice,shades,setShades,fr
           <span style={{fontSize:15,color:"var(--ink3)",transition:"transform .3s",display:"inline-block",transform:open?"rotate(180deg)":"rotate(0deg)"}}>v</span>
         </div>
       </button>
+      {!lockedStone&&<p style={{fontSize:13,color:"var(--ink3)",margin:"6px 2px 0",lineHeight:1.5}}>{SWAP_DEPOSIT_NOTE}</p>}
       {open&&(
         <div style={{border:"1px solid rgba(26,18,10,.1)",borderTop:"none",background:"var(--cr2)",padding:"12px 14px",overflow:"visible",width:"100%",boxSizing:"border-box"}}>
           {lockedStone?(
@@ -755,7 +804,7 @@ const CSS_LINES=[
   ".cart-footer{padding:12px 22px 20px;border-top:1px solid rgba(26,18,10,.08);}",
   ".cart-foot{padding:14px 26px 22px;border-top:1px solid rgba(26,18,10,.08);}",
   ".cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}",
-  ".cart-total-label{font-size:8.5px;letter-spacing:.12em;color:var(--ink3);}",
+  ".cart-total-label{font-size:15px;letter-spacing:.02em;color:var(--ink);font-weight:500;}",
   ".cart-total-val{font-family:var(--serif);font-size:16px;color:var(--ink);}",
   ".cart-note{font-size:13px;color:var(--ink3);margin-bottom:10px;line-height:1.7;}",
   ".cart-checkout-btn{width:100%;padding:13px;font-family:var(--sans);font-size:13px;letter-spacing:.02em;text-transform:none;uppercase;background:var(--g);color:var(--cr);border:none;cursor:pointer;transition:background .28s;}",
@@ -875,8 +924,8 @@ const CSS_LINES=[
   ".care-step{background:#062318;padding:22px 18px;border-top:2px solid rgba(184,145,60,.3);display:flex;flex-direction:column;transition:border-top-color .28s,transform .35s var(--ease);}",
   ".care-step:hover{border-top-color:var(--gold);background:#041a0f;}",
   ".care-step-icon{font-family:var(--serif);font-size:15px;color:var(--gold);margin-bottom:9px;opacity:.6;}",
-  ".care-step-title{font-family:var(--serif);font-size:13px;color:var(--ink);margin-bottom:4px;}",
-  ".care-step-text{font-size:15px;color:var(--ink3);line-height:1.75;font-weight:300;}",
+  ".care-step-title{font-family:var(--serif);font-size:19px;color:#f5efe3;margin-bottom:6px;}",
+  ".care-step-text{font-size:15px;color:rgba(245,239,227,.82);line-height:1.75;font-weight:300;}",
   "@media(max-width:1024px){",
   ".nav-links{display:none!important;}",
   
@@ -1387,7 +1436,7 @@ function HomePage({setPage,onV,onA}){
             <button className="btn btn-outline-gold" onClick={()=>setPage("care")} style={{fontSize:13,letterSpacing:".02em",padding:"13px 0",width:200,textAlign:"center",minHeight:42,boxSizing:"border-box"}}>Care Instructions</button>
             <button className="btn btn-gold" onClick={()=>onV(VISIBLE_CATALOG.find(p=>p.name==="Copper Care Kit"),[])} style={{fontSize:13,letterSpacing:".02em",padding:"13px 0",width:200,textAlign:"center",minHeight:42,boxSizing:"border-box"}}>Shop Care Kit  150 EGP</button>
           </div>
-          <p style={{fontSize:13,color:"rgba(184,145,60,.75)",marginTop:16,fontStyle:"italic"}}>Free as a gift with every order over 700 EGP.</p>
+          
       </div>
     </div>
 
@@ -1400,8 +1449,8 @@ function HomePage({setPage,onV,onA}){
       <div className="how-grid" data-rv data-d="1">
         {[{n:"01",t:"Browse",d:"Every piece is a design starting point. Find the shape you love."},
           {n:"02",t:"Choose your stones",d:"Swap stones for any stone you prefer. Price updates instantly."},
-          {n:"03",t:"Confirm and pay deposit",d:"Place your order with a 40% deposit. We confirm within 24 hours."},
-          {n:"04",t:"Receive your piece",d:"Handcrafted in Egypt in 2-4 days, delivered in a Dorra dust bag. Orders over EGP 700 include a free copper care kit."}
+          {n:"03",t:"Confirm your order",d:"Pay by InstaPay or cash on delivery. We confirm within 24 hours."},
+          {n:"04",t:"Receive your piece",d:"Handcrafted in Egypt in 2-4 days, Rings arrive in a Dorra dust bag, bracelets and necklaces in a Dorra tin. Orders over EGP 700 include a free copper care kit."}
         ].map(s=><div key={s.n} className="how-step"><div className="how-num">{s.n}</div><div className="how-title">{s.t}</div><p className="how-desc">{s.d}</p></div>)}
       </div>
     </div>
@@ -1457,7 +1506,7 @@ function TypePage({type,title,sub,onV,onA,setPage}){
           ))}
         </div>
         <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,marginBottom:28,fontStyle:"italic",letterSpacing:".01em",maxWidth:560}}>
-          Each image is an inspiration  a reflection of the copper winding style and stone selection. As every piece is shaped entirely by hand, no two are exactly alike. What you receive will carry the same soul, never the same mark.
+          Each image is an inspiration, a reflection of the copper winding style and stone selection. As every piece is shaped entirely by hand, no two are exactly alike. What you receive will carry the same soul, never the same mark.
         </p>
         <div className="pgrid" data-rv>
           {products.map(p=><PC key={p.id} product={p} onV={onV} onA={onA}/>)}
@@ -1576,10 +1625,10 @@ function CarePage({setPage,onA}){useRv();return(<div style={{paddingTop:64}}>
       <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(64px + var(--bf))",zIndex:500}}>
         <button onClick={()=>{if(window.__dorraGo)window.__dorraGo("home");}} style={{background:"none",border:"none",cursor:"pointer",fontSize:15,color:"var(--ink3)",letterSpacing:".07em",textTransform:"uppercase",display:"flex",alignItems:"center",gap:6,padding:"6px 0"}}>&#8592; Home</button>
       </div>
-      <div className="page-header"><span className="page-header-tag" data-rv>Care</span><h1 className="page-header-title" data-rv data-d="1">Keep your copper alive</h1><p className="page-header-sub" data-rv data-d="2">Orders over EGP 700 include a free copper care kit: a care tin, a soft polishing cloth and a care card. Or add one for EGP 150. Use it when your piece begins to darken.</p></div><div className="section-cream">{IMGS.care_kit&&<div data-rv style={{maxWidth:360,margin:"0 auto 32px"}}><img src={IMGS.care_kit} alt="Dorra copper care kit: care tin, polishing cloth and care card" loading="lazy" style={{width:"100%",aspectRatio:"1 / 1",objectFit:"cover",display:"block"}}/></div>}<div className="care-steps" data-rv>{[["Apply","Lightly apply to the copper, avoiding the stones."],["Wait","Let it sit for a little while."],["Wipe","Gently wipe with the cloth."]].map((s,i)=><div key={s[0]} className="care-step"><div className="care-step-icon">0{i+1}</div><div className="care-step-title">{s[0]}</div><p className="care-step-text">{s[1]}</p></div>)}</div><div style={{maxWidth:560,margin:"40px auto 0",textAlign:"center"}} data-rv data-d="2"><p style={{fontSize:13,color:"var(--ink3)",lineHeight:2.0,marginBottom:20,fontWeight:300}}>The darkening of copper is a natural process called a patina - it is not damage. Your care kit lets you choose when to restore.</p><button className="btn btn-dark" onClick={()=>{
+      <div className="page-header"><span className="page-header-tag" data-rv>Care</span><h1 className="page-header-title" data-rv data-d="1">Keep your copper alive</h1><p className="page-header-sub" data-rv data-d="2">Orders over EGP 700 include a free copper care kit: a care tin, a soft polishing cloth and a care card. Or add one for EGP 150. Use it when your piece begins to darken.</p></div><div className="section-cream">{IMGS.care_kit&&<div data-rv style={{maxWidth:360,margin:"0 auto 32px"}}><img src={IMGS.care_kit} alt="Dorra copper care kit: care tin, polishing cloth and care card" loading="lazy" style={{width:"100%",aspectRatio:"1 / 1",objectFit:"cover",display:"block"}}/></div>}<div className="care-steps" data-rv>{[["Apply","Lightly apply to the copper, avoiding the stones."],["Wait","Let it sit for a little while."],["Wipe","Gently wipe with the cloth."]].map((s,i)=><div key={s[0]} className="care-step"><div className="care-step-icon">0{i+1}</div><div className="care-step-title">{s[0]}</div><p className="care-step-text">{s[1]}</p></div>)}</div><div style={{maxWidth:560,margin:"40px auto 0",textAlign:"center"}} data-rv data-d="2"><p style={{fontSize:13,color:"var(--ink3)",lineHeight:2.0,marginBottom:20,fontWeight:300}}>The darkening of copper is a natural process called a patina - it is not damage. Your care kit lets you choose when to restore.</p><p style={{fontSize:15,color:"var(--ink)",lineHeight:1.8,marginBottom:20}}>Works best on necklaces. You can use it on your non-Dorra copper pieces too.</p><button className="btn btn-dark" onClick={()=>{
               const kit=VISIBLE_CATALOG.find(p=>p.type==="Care");
               if(kit&&onA){onA(kit,[],kit.price);}
-            }}>Add Copper Care Kit to Cart</button></div></div></div>);}
+            }}>Add Copper Care Kit, EGP 150</button></div></div></div>);}
 
 function StoryPage(){useRv();return(<div style={{paddingTop:64}}>
   <div className="story-split">
@@ -1922,7 +1971,7 @@ function ZoomThumb({src,alt,size,fill}){
   </>);
 }
 // Packaging choice. Rings: dust bag (free) or small black tin (+EGP 75). Bracelets/necklaces: large copper-coloured tin.
-function PackChoice({kind,on,onChange,thumb}){
+function PackChoice({kind,on,onChange,thumb,label}){
   const card=(sel,onPick,src,alt,l1,l2)=>(
     <div onClick={onPick} style={{display:"flex",alignItems:"center",gap:10,padding:8,cursor:"pointer",border:"1px solid",borderColor:sel?"var(--gold)":"rgba(26,18,10,.15)",background:sel?"rgba(184,145,60,.09)":"transparent",minWidth:0}}>
       <ZoomThumb src={src} alt={alt} size={thumb}/>
@@ -1933,7 +1982,7 @@ function PackChoice({kind,on,onChange,thumb}){
     {ring&&card(!on,()=>onChange(false),IMGS.pack_bag,"Dorra dust bag","Dust bag","Free")}
     {ring
       ?card(on,()=>onChange(true),IMGS.pack_tin,"Small black Dorra tin","Small black tin","+EGP "+TIN_PRICE)
-      :card(on,()=>onChange(!on),IMGS.pack_tin_copper,"Large copper-coloured Dorra tin","Large copper-coloured tin","+EGP "+TIN_PRICE)}
+      :card(on,()=>onChange(!on),IMGS.pack_tin_copper,"Large copper-coloured Dorra tin","Large copper-coloured tin",label||("+EGP "+TIN_PRICE))}
   </div>);
 }
 // "How It Arrives". variant: "home" (all three), "ring" (bag + black tin), "gift" (copper tin only; bracelets and necklaces)
@@ -1961,7 +2010,7 @@ function HowItArrives({variant}){
       <p style={{...cap,marginTop:14,fontStyle:"italic",textAlign:home?"center":"left"}}>Buying a gift and something for yourself? Choose a tin for just the pieces you want.</p>
     </div>);
 }
-function DetailPage({product,initStone,onBack,onA}){
+function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
   useEffect(()=>{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;const r=document.getElementById("app-root");if(r)r.scrollTop=0;},[]);
   const[idx,setIdx]=useState(0);
   const[drag,setDrag]=useState(0);
@@ -1969,7 +2018,11 @@ function DetailPage({product,initStone,onBack,onA}){
   const wrapRef=useRef(null);
   const[lightbox,setLightbox]=useState(false);
   const[selSize,setSelSize]=useState("");const[sizeErr,setSizeErr]=useState(false);
-  const[tinOn,setTinOn]=useState(false);
+  const isGift=/bracelet|necklace/i.test(product.type||"");
+  const freeUnused=!(cart||[]).some(i=>isTinGift(i)&&(i.tins||0)>0);
+  const[tinOn,setTinOn]=useState(()=>isGift&&freeUnused);
+  const tinCost=tinOn?((isGift&&freeUnused)?0:TIN_PRICE):0;
+  useEffect(()=>{setTinOn(isGift&&freeUnused);},[product.id]);
   const[baseMetal,setBaseMetal]=useState("gold");
   const[swaps,setSwaps]=useState(()=>product.stones?[...product.stones]:[]);
   const[stoneShades,setStoneShades]=useState({});
@@ -2138,8 +2191,8 @@ function DetailPage({product,initStone,onBack,onA}){
           </div>}
           {product.type!=="Care"&&<div style={{marginBottom:14}}>
             <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",marginBottom:8}}>Packaging</div>
-            <PackChoice kind={tinKindForType(product.type)} on={tinOn} onChange={setTinOn} thumb={48}/>
-            {(product.type==="Bracelet"||product.type==="Necklace")&&<p style={{fontSize:13,color:"var(--ink3)",margin:"6px 0 0",lineHeight:1.6,fontStyle:"italic"}}>One tin is free with any bracelet or necklace order.</p>}
+            <PackChoice kind={tinKindForType(product.type)} on={tinOn} onChange={setTinOn} thumb={48} label={isGift?(freeUnused?"FREE":"+EGP "+TIN_PRICE):undefined}/>
+            {isGift&&<p style={{fontSize:13,color:"var(--ink3)",margin:"6px 0 0",lineHeight:1.6,fontStyle:"italic"}}>One tin is free with any bracelet or necklace order.</p>}
           </div>}
           <button onClick={()=>{
             if(product.sizes&&product.sizes.length>0&&!selSize){setSizeErr(true);return;}
@@ -2153,7 +2206,7 @@ function DetailPage({product,initStone,onBack,onA}){
             style={{width:"100%",padding:"14px",fontFamily:"var(--sans)",fontSize:13,letterSpacing:".02em",textTransform:"uppercase",background:"var(--g)",color:"var(--gold)",border:"none",cursor:"pointer",transition:"all .25s",marginBottom:10}}
             onMouseEnter={e=>{e.currentTarget.style.background="var(--gold)";e.currentTarget.style.color="var(--g)";}}
             onMouseLeave={e=>{e.currentTarget.style.background="var(--g)";e.currentTarget.style.color="var(--gold)";}}>
-            Add to Cart &nbsp; {fmt(price)}
+            Add to Cart &nbsp; {fmt(price+tinCost)}
           </button>
           {product.type!=="Care"&&<HowItArrives variant={tinKindForType(product.type)==="copper"?"gift":"ring"}/>}
 
@@ -2533,9 +2586,10 @@ function SetBuilder({onAddCart,onApplyPromo,onGoCart}){
   );
 }
 
-function CartDrawer({cart,onClose,onQty,onTins,freeTin,onFreeTin,onPkg,onCk,promos,onApplyPromo,onRemovePromo,customer}){
+function CartDrawer({cart,onClose,onQty,onTins,freeTin,onUseFree,onPkg,onCk,promos,onApplyPromo,onRemovePromo,customer}){
   const velvetCount=0;
-  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const kit=kitCalc(cart);
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0)-kit.deduct;
   const[promoInput,setPromoInput]=useState("");
   const[promoErr,setPromoErr]=useState("");
   const totalPercent=(()=>{
@@ -2595,39 +2649,50 @@ function CartDrawer({cart,onClose,onQty,onTins,freeTin,onFreeTin,onPkg,onCk,prom
             <div key={i} className="cart-item">
               <div className="cart-item-img">{item.product.img&&IMGS[item.product.img]&&<img src={IMGS[item.product.img]} alt={item.product.name} style={{width:"100%",height:"100%",objectFit:"cover"}}/>}</div>
               <div className="cart-item-info">
-                <div className="cart-item-name">{item.product.name}</div>
-                <div className="cart-item-stone">{dn(Array.isArray(item.swapStone)?item.swapStone.join(", "):item.swapStone)}{item.size&&item.product.sizes?" - "+item.size:""}</div>
+                <div className="cart-item-name">{item.product.name}{item.product.type==="Care"&&kit.eligible?(item.qty>1?" (1 free)":": FREE"):""}</div>
+                {lineInfo(item).length>0&&<div style={{fontSize:13,color:"var(--ink3)",lineHeight:1.5,marginBottom:4}}>{lineInfo(item).join(" · ")}</div>}
                 {item.product.isFromScratch&&<span style={{fontSize:13,color:"var(--gold)",letterSpacing:".1em",textTransform:"uppercase"}}>Bespoke</span>}
                 {item.product.oldWirePhoto&&<div style={{fontSize:13,color:"var(--ink3)",lineHeight:1.5,marginTop:4,fontStyle:"italic"}}>{OLD_WIRE_CART}</div>}
                 <div className="cart-item-foot">
-                  <span className="cart-item-price">{fmt(item.price*item.qty)}</span>
+                  <span className="cart-item-price">{(()=>{const lt=item.price*item.qty-((item.product.type==="Care"&&kit.eligible)?item.price:0);return lt===0?"FREE":fmt(lt);})()}</span>
                   <div className="qty-ctrl">
                     <button className="qty-btn" onClick={()=>onQty(i,item.qty-1)}>-</button>
                     <span className="qty-num">{item.qty}</span>
                     <button className="qty-btn" onClick={()=>onQty(i,item.qty+1)}>+</button>
                   </div>
                 </div>
-                {canHaveTin(item)&&(item.qty===1
-                  ?<div style={{marginTop:8}}><PackChoice kind={tinKindForType(item.product.type)} on={(item.tins||0)>0} onChange={v=>onTins(i,v?1:0)} thumb={36}/></div>
-                  :<div style={{display:"flex",alignItems:"center",gap:8,marginTop:8,fontSize:13,color:"var(--ink3)",flexWrap:"wrap"}}><ZoomThumb src={isTinGift(item)?IMGS.pack_tin_copper:IMGS.pack_tin} alt={tinName(tinKindForType(item.product.type))} size={36}/><span>{tinName(tinKindForType(item.product.type))}s, +EGP {TIN_PRICE} each</span>
-                    <span className="qty-ctrl"><button className="qty-btn" onClick={()=>onTins(i,(item.tins||0)-1)}>-</button><span className="qty-num">{item.tins||0}</span><button className="qty-btn" onClick={()=>onTins(i,(item.tins||0)+1)}>+</button></span></div>)}
+                {canHaveTin(item)&&(()=>{
+                  const g=isTinGift(item),ln=tin.lines[i],kind=tinKindForType(item.product.type);
+                  const holder=g&&tin.uid===item.uid;
+                  const nGift=cart.filter(isTinGift).length;
+                  if(item.qty===1){
+                    const lab=g?((item.tins||0)>0?(holder?"FREE":"+EGP "+TIN_PRICE):(tin.freeUnused?"FREE":"+EGP "+TIN_PRICE)):undefined;
+                    return<div style={{marginTop:8}}>
+                      <PackChoice kind={kind} on={(item.tins||0)>0} onChange={v=>onTins(i,v?1:0)} thumb={36} label={lab}/>
+                      {g&&nGift>1&&!holder&&!tin.freeUnused&&<button type="button" onClick={()=>onUseFree(item.uid)} style={{background:"none",border:"none",padding:"6px 0 0",fontSize:13,color:"var(--gold)",textDecoration:"underline",cursor:"pointer"}}>Use my free tin here</button>}
+                    </div>;
+                  }
+                  const t=item.tins||0;
+                  const sum=t===0?"0":(ln.free?(t-1>0?t+" (1 free, "+(t-1)+" x EGP "+TIN_PRICE+")":"1 (free)"):t+" ("+t+" x EGP "+TIN_PRICE+")");
+                  return<div style={{marginTop:8}}>
+                    <div style={{display:"flex",alignItems:"center",gap:8,fontSize:13,color:"var(--ink3)",flexWrap:"wrap"}}>
+                      <ZoomThumb src={g?IMGS.pack_tin_copper:IMGS.pack_tin} alt={tinName(kind)} size={36}/>
+                      <span><strong style={{fontWeight:500,color:"var(--ink)"}}>{tinName(kind)}s:</strong> {sum}{g&&t===0&&tin.freeUnused?" - first one FREE":""}</span>
+                      <span className="qty-ctrl"><button className="qty-btn" onClick={()=>onTins(i,t-1)}>-</button><span className="qty-num">{t}</span><button className="qty-btn" disabled={t>=item.qty} onClick={()=>onTins(i,t+1)}>+</button></span>
+                    </div>
+                    {g&&nGift>1&&!holder&&!tin.freeUnused&&<button type="button" onClick={()=>onUseFree(item.uid)} style={{background:"none",border:"none",padding:"6px 0 0",fontSize:13,color:"var(--gold)",textDecoration:"underline",cursor:"pointer"}}>Use my free tin here</button>}
+                  </div>;
+                })()}
               </div>
             </div>
           ))}
-          {tin.free>0&&<div className="cart-item" style={{alignItems:"center"}}>
-            <div className="cart-item-img" style={{background:"var(--cr2)"}}><ZoomThumb src={IMGS.pack_tin_copper} alt="Large copper-coloured Dorra tin" fill/></div>
-            <div className="cart-item-info">
-              <div className="cart-item-name">1 Large copper-coloured tin, free</div>
-              <div style={{fontSize:13,color:"var(--ink3)",marginTop:4,display:"flex",alignItems:"center",gap:6,flexWrap:"wrap"}}>
-                <span>{tin.selected>0?"Which piece is your free tin for?":"Free with your bracelet or necklace. Choose which:"}</span>
-                <select value={tin.uid||""} onChange={e=>onFreeTin(e.target.value)} style={{fontSize:13,padding:"4px 6px",border:"1px solid rgba(26,18,10,.2)",background:"var(--cr)",color:"var(--ink)",maxWidth:"100%"}}>
-                  {cart.filter((it,ix)=>isTinGift(it)&&(tin.selected===0||(it.tins||0)>0)).map(it=><option key={it.uid} value={it.uid}>{it.product.name}{it.size?" - "+it.size:""}</option>)}
-                </select>
-              </div>
-            </div>
+          {kit.auto&&<div className="cart-item" style={{alignItems:"center"}}>
+            <div className="cart-item-img">{IMGS.care_kit&&<img src={IMGS.care_kit} alt="Copper Care Kit" style={{width:"100%",height:"100%",objectFit:"cover"}}/>}</div>
+            <div className="cart-item-info"><div className="cart-item-name">Copper Care Kit: FREE</div><div style={{fontSize:13,color:"var(--ink3)"}}>Added free with your order over EGP {KIT_FREE_OVER}</div></div>
           </div>}
         </div>
         <div className="cart-foot">
+          {!kit.eligible&&kit.jewelry>0&&<div style={{fontSize:14,color:"var(--gold)",marginBottom:10,lineHeight:1.5}}>Add EGP {kit.toGo} more for a free care kit</div>}
           {promos.length<MAX_PROMOS&&<div style={{display:"flex",gap:6,marginBottom:12}}>
             <input value={promoInput} onChange={e=>setPromoInput(e.target.value)} placeholder="Promo code" style={{flex:1,padding:"9px 10px",fontSize:14,border:"1px solid rgba(26,18,10,.15)",background:"var(--cr)",color:"var(--ink)"}}/>
             <button type="button" className="btn btn-dark" style={{padding:"9px 16px",fontSize:13}} onClick={tryApply}>Apply</button>
@@ -2657,7 +2722,8 @@ function CartDrawer({cart,onClose,onQty,onTins,freeTin,onFreeTin,onPkg,onCk,prom
           {promos.length>0&&<div className="cart-total-row"><span className="cart-total-label">Discount</span><span className="cart-total-val" style={{color:"var(--gold)"}}>-{fmt(discount)}</span></div>}
           {gifts>0&&<div className="cart-total-row"><span className="cart-total-label">Mystery gift x{gifts}</span><span className="cart-total-val" style={{color:"var(--gold)"}}>FREE</span></div>}
           <div className="cart-total-row"><span className="cart-total-label">Total</span><span className="cart-total-val">{fmt(finalTotal)}</span></div>
-          <button className="btn btn-gold btn-full" style={{padding:"15px",fontSize:13,letterSpacing:".02em",marginTop:12}} onClick={onCk}>Proceed to Checkout</button>
+          <p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.5,margin:"10px 0 0",textAlign:"center"}}>{DELIVERY_NOTE}</p>
+          <button className="btn btn-gold btn-full" style={{padding:"15px",fontSize:13,letterSpacing:".02em",marginTop:10}} onClick={onCk}>Proceed to Checkout</button>
         </div>
       </div>
     </div>
@@ -2690,7 +2756,7 @@ function Checkout({cart,freeTin,onClose,onOk,setLastOrder,promos,onAddCart,custo
     const inCartIds=new Set(cart.map(i=>i.product&&i.product.id).filter(Boolean));
     const cartTypes=new Set(cart.map(i=>i.product&&i.product.type).filter(Boolean));
     const cartStones=new Set(cart.flatMap(i=>(i.product&&i.product.stones)||[]));
-    const pool=VISIBLE_CATALOG.filter(p=>p.type!=="Care"&&!inCartIds.has(p.id));
+    const pool=VISIBLE_CATALOG.filter(p=>p.type!=="Care"&&!p.oldWirePhoto&&!inCartIds.has(p.id));
     const scored=pool.map(p=>{
       const sharesType=cartTypes.has(p.type);
       const sharesStone=(p.stones||[]).some(s=>cartStones.has(s));
@@ -2709,10 +2775,12 @@ function Checkout({cart,freeTin,onClose,onOk,setLastOrder,promos,onAddCart,custo
   const[phone,setPhone]=useState(()=>customer?customer.phone:"");
   const[email,setEmail]=useState(()=>customer?customer.email:"");
   const[address,setAddress]=useState(()=>customer?customer.address:"");
-  const[city,setCity]=useState(()=>customer&&customer.city?customer.city:"Cairo");
+  const[area,setArea]=useState("");
+  const[areaOther,setAreaOther]=useState("");
+  const[pickFor,setPickFor]=useState(null);
   const[notes,setNotes]=useState("");
   const[pkg,setPkg]=useState("standard");
-  const[pay,setPay]=useState(()=>cart.some(i=>i.product&&i.product.isFromScratch)?"instapay":"full_cod");
+  const[pay,setPay]=useState(()=>cart.some(isDepLine)?"instapay":"full_cod");
   const[instRef,setInstRef]=useState("");
   const[instScreenshot,setInstScreenshot]=useState("");
   const[cardN,setCardN]=useState("");
@@ -2720,12 +2788,14 @@ function Checkout({cart,freeTin,onClose,onOk,setLastOrder,promos,onAddCart,custo
   const[cardC,setCardC]=useState("");
   const ref=useRef("DRR-"+Math.random().toString(36).slice(2,8).toUpperCase()).current;
 
-  const ship=city==="10th of Ramadan City"?50:70;
+  const ship=shippingFor(area);
+  const areaLabel=area===OTHER_AREA?(OTHER_AREA+": "+areaOther.trim()):area;
+  const kit=kitCalc(cart);
   const boxFee=0;
-  const customItems=cart.filter(i=>i.product&&i.product.isFromScratch);
-  const standardItems=cart.filter(i=>!i.product||!i.product.isFromScratch);
+  const customItems=cart.filter(isDepLine);
+  const standardItems=cart.filter(i=>!isDepLine(i));
   const customSub=customItems.reduce((s,i)=>s+i.price*i.qty,0);
-  const standardSub=standardItems.reduce((s,i)=>s+i.price*i.qty,0);
+  const standardSub=standardItems.reduce((s,i)=>s+i.price*i.qty,0)-kit.deduct;
   const sub=customSub+standardSub;
   const promoPercent=(()=>{
     // Normal codes apply their percent to the whole cart. "groupOf3" codes (like TRIO20)
@@ -2751,7 +2821,7 @@ function Checkout({cart,freeTin,onClose,onOk,setLastOrder,promos,onAddCart,custo
   // Dorra tins are not discounted and do not count toward the free care kit. Tins on a bespoke piece
   // join that piece's 40% deposit; tins on ready-made pieces are paid in full with the rest.
   const tin=tinCalc(cart,freeTin);
-  const tinCustom=cart.reduce((n,i,ix)=>n+((i.product&&i.product.isFromScratch)?tin.lines[ix].paid*TIN_PRICE:0),0);
+  const tinCustom=cart.reduce((n,i,ix)=>n+(isDepLine(i)?tin.lines[ix].paid*TIN_PRICE:0),0);
   const tinStandard=tin.fee-tinCustom;
   const discountedCustomSub=dCustom0+tinCustom;
   const discountedStandardSub=dStandard0+tinStandard;
@@ -2759,16 +2829,16 @@ function Checkout({cart,freeTin,onClose,onOk,setLastOrder,promos,onAddCart,custo
   const customDep=Math.round(discountedCustomSub*0.4);
   const customBal=discountedCustomSub-customDep;
   const hasFromScratch=customItems.length>0;
+  const hasBespoke=customItems.some(i=>i.product.isFromScratch);
   const isCOD=pay==="full_cod";
   const isFullOnline=pay.endsWith("_full")||pay==="full_instapay"||pay==="full_card"||pay==="full_apple";
-  const dueNow=isCOD?customDep:(isFullOnline?tot:(customDep+discountedStandardSub+ship));
-  const dueOnDelivery=isCOD?(discountedStandardSub+customBal+ship):(isFullOnline?0:customBal);
+  const dueNow=isCOD?customDep:(isFullOnline?tot:(hasBespoke?(customDep+discountedStandardSub+ship):customDep));
+  const dueOnDelivery=isCOD?(discountedStandardSub+customBal+ship):(isFullOnline?0:(hasBespoke?customBal:(tot-customDep)));
   const amountDue=dueNow;
   const ok1=!!(name&&phone&&email&&email.includes("@")&&email.includes(".")&&address&&address.length>5);
   const needRef=pay.includes("instapay")||pay==="full_instapay";
   const needCard=(pay==="card"||pay==="card_full"||pay==="full_card");
   const ok2=pay==="full_cod"||(needRef&&instScreenshot.length>0)||pay==="apple"||pay==="full_apple"||pay==="apple_full";
-  const cities=["Cairo","Giza","Alexandria","Al Sharkia","10th of Ramadan City","Luxor","Aswan","Hurghada","Other"];
   const payOptions=hasFromScratch
     ?[{id:"instapay",label:"Instapay",sub:"40% Deposit "+fmt(customDep)+" now  "+fmt(dueOnDelivery)+" on delivery",group:"deposit"},{id:"instapay_full",label:"Instapay",sub:"Pay full "+fmt(tot)+" now",group:"full"}]
     :[{id:"full_instapay",label:"Instapay",sub:"Pay "+fmt(tot)+" now"},{id:"full_cod",label:"Cash on Delivery",sub:"Pay on delivery"}]
@@ -2780,14 +2850,24 @@ function Checkout({cart,freeTin,onClose,onOk,setLastOrder,promos,onAddCart,custo
     if(!ok2){setFieldErr(needRef?"Please upload your Instapay screenshot before confirming.":"Please select a payment method.");return;}
     setFieldErr("");
     setSubmitting(true);
+    const mkItem=(i,ix)=>({oldWire:!!i.product.oldWirePhoto,type:i.product.type||"",tins:tin.lines[ix].tins,freeTin:tin.lines[ix].free,tinKind:tin.lines[ix].kind,name:i.product.name,stone:uniqList(i.swapStone).join(", "),qty:i.qty,price:i.price,size:i.size||"",wireColor:i.product.wireColor||"",isCustom:!!i.product.isFromScratch,swapDeposit:(i.swapN||0)>0&&!i.product.isFromScratch,stones:i.product.stones||[],customNote:i.product.desc||"",decoWires:i.product.decoWires||[],inspoImg:i.product.inspoImg||""});
+    const payloadItems=[];
+    cart.forEach((i,ix)=>{
+      const base=mkItem(i,ix);
+      if(kit.eligible&&ix===kit.kitIdx){
+        payloadItems.push({...base,qty:1,price:0,freeKit:true});
+        if(i.qty>1)payloadItems.push({...base,qty:i.qty-1});
+      }else payloadItems.push(base);
+    });
+    if(kit.auto){const kp=CATALOG.find(x=>x.type==="Care");payloadItems.push({name:kp?kp.name:"Copper Care Kit",type:"Care",qty:1,price:0,freeKit:true,stone:"",stones:[],size:"",wireColor:"",isCustom:false,customNote:"",decoWires:[],inspoImg:"",tins:0,freeTin:0});}
     const order={ref,date:new Date().toISOString(),status:"pending",
-      customer:{name,phone,email,address,city,notes},
-      items:cart.map((i,ix)=>({oldWire:!!i.product.oldWirePhoto,type:i.product.type||"",tins:tin.lines[ix].tins,freeTin:tin.lines[ix].free,tinKind:tin.lines[ix].kind,name:i.product.name,stone:Array.isArray(i.swapStone)?i.swapStone.join(", "):i.swapStone,qty:i.qty,price:i.price,size:i.size||"",wireColor:i.product.wireColor||"",isCustom:!!i.product.isFromScratch,stones:i.product.stones||[],customNote:i.product.desc||"",decoWires:i.product.decoWires||[],inspoImg:i.product.inspoImg||""})),
+      customer:{name,phone,email,address,city:areaLabel,area,areaOther:area===OTHER_AREA?areaOther.trim():"",notes},
+      items:payloadItems,
       packaging:pkg,shipping:ship,subtotal:sub,tinCount:tin.total,tinFree:tin.free,tinFee:tin.fee,total:tot,
       promoCode:promos.map(p=>p.code).join(", "),discount:discount,
       bfDiscount:bf.value,bfFreeCount:bf.freeCount,mysteryGifts:gifts,
       payment:pay,instapayRef:needRef?instRef:"",instapayScreenshot:needRef?instScreenshot:"",
-      isCustom:hasFromScratch,deposit:customDep,balance:customBal,dueNow,dueOnDelivery,
+      isCustom:hasBespoke,swapDeposit:hasFromScratch&&!hasBespoke,deposit:customDep,balance:customBal,dueNow,dueOnDelivery,
       adminStatus:"new",createdAt:new Date().toISOString()};
     // Wait for real backend confirmation before showing success - a Render free-tier
     // cold start can take 50+ seconds, and previously we showed "Order Confirmed"
@@ -2795,6 +2875,8 @@ function Checkout({cart,freeTin,onClose,onOk,setLastOrder,promos,onAddCart,custo
     // customers could see a false confirmation while nothing was saved or emailed.
     const result = await apiPost("/api/orders", order);
     setSubmitting(false);
+    if(result&&result.code==="DEPOSIT_REQUIRED"){setFieldErr(result.error);setStep(2);return;}
+    if(result&&result.code==="AREA_NOT_ALLOWED"){setFieldErr(result.error||DELIVERY_NOTE);setStep(1);return;}
     if(!result || result.error || result.success===false){
       setFieldErr("We couldn't confirm your order - the server may be waking up, please wait a moment and press the button again. If this keeps happening, contact us directly on Instagram @dorrastones so we don't miss your order.");
       return;
@@ -2814,8 +2896,9 @@ function Checkout({cart,freeTin,onClose,onOk,setLastOrder,promos,onAddCart,custo
   const Summary=()=>(
     <div className="order-summary">
       <div className="order-summary-title">Order Summary</div>
-      {standardItems.map((i,idx2)=><div key={"s"+idx2} className="order-row"><span>{i.product.name}{i.size?" - "+i.size:""} x{i.qty}</span><span>{fmt(i.price*i.qty)}</span></div>)}
-      {customItems.map((i,idx2)=><div key={"c"+idx2} className="order-row"><span style={{color:"var(--gold)"}}>{i.product.name} x{i.qty} <span style={{fontSize:13,opacity:.7}}>(bespoke)</span></span><span>{fmt(i.price*i.qty)}</span></div>)}
+      {standardItems.map((i,idx2)=>{const care=i.product.type==="Care";const lt=i.price*i.qty-((care&&kit.eligible)?i.price:0);return<div key={"s"+idx2} className="order-row" style={{alignItems:"flex-start"}}><span>{i.product.name}{care&&kit.eligible?(i.qty>1?" x"+i.qty+" (1 free)":": FREE"):" x"+i.qty}{lineInfo(i).length>0&&<span style={{display:"block",fontSize:13,color:"var(--ink3)",marginTop:2}}>{lineInfo(i).join(" · ")}</span>}</span><span>{lt===0?"FREE":fmt(lt)}</span></div>;})}
+      {kit.auto&&<div className="order-row"><span>Copper Care Kit: FREE</span><span>FREE</span></div>}
+      {customItems.map((i,idx2)=><div key={"c"+idx2} className="order-row"><span style={{color:"var(--gold)"}}>{i.product.name} x{i.qty} <span style={{fontSize:13,opacity:.7}}>{i.product.isFromScratch?"(bespoke)":"(swapped stones, 40% deposit)"}</span>{lineInfo(i).length>0&&<span style={{display:"block",fontSize:13,opacity:.8}}>{lineInfo(i).join(" · ")}</span>}</span><span>{fmt(i.price*i.qty)}</span></div>)}
       {cart.map((i,ix)=>{const l=tin.lines[ix];if(!l.tins)return null;return<div key={"t"+ix} className="order-row"><span>{tinName(l.kind)}{l.tins>1?" x"+l.tins:""}{l.free?(l.paid>0?" (1 free)":" (free)"):""} - for {i.product.name}</span><span>{l.paid>0?fmt(l.paid*TIN_PRICE):"Free"}</span></div>;})}
       <div className="order-row"><span>Shipping</span><span>EGP {ship}</span></div>
       {bf.value>0&&<div className="order-row"><span style={{color:"var(--gold)"}}>Black Friday - {bf.freeCount>1?bf.freeCount+" pieces":"1 piece"} on us</span><span style={{color:"var(--gold)"}}>-{fmt(bf.value)}</span></div>}
@@ -2824,9 +2907,9 @@ function Checkout({cart,freeTin,onClose,onOk,setLastOrder,promos,onAddCart,custo
       <div className="order-total-row"><span className="order-total-label">Total</span><span className="order-total-val">{fmt(tot)}</span></div>
       {hasFromScratch&&customSub>0&&!isFullOnline&&<div style={{marginTop:10,padding:"11px 13px",background:"rgba(184,145,60,.07)",borderLeft:"2px solid rgba(184,145,60,.28)"}}>
         <div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--ink3)",marginBottom:8}}>Payment Breakdown - what's due now, itemized</div>
-        <div style={{display:"flex",justifyContent:"space-between",fontSize:14,marginBottom:4}}><span style={{color:"var(--ink3)"}}>Bespoke deposit - 40% of {fmt(discountedCustomSub)}</span><span>{fmt(customDep)}</span></div>
-        {!isCOD&&standardSub>0&&<div style={{display:"flex",justifyContent:"space-between",fontSize:14,marginBottom:4}}><span style={{color:"var(--ink3)"}}>Standard items - paid in full now</span><span>{fmt(discountedStandardSub)}</span></div>}
-        {!isCOD&&<div style={{display:"flex",justifyContent:"space-between",fontSize:14,marginBottom:4}}><span style={{color:"var(--ink3)"}}>Shipping - paid now</span><span>{fmt(ship)}</span></div>}
+        <div style={{display:"flex",justifyContent:"space-between",fontSize:14,marginBottom:4}}><span style={{color:"var(--ink3)"}}>{hasBespoke?"Bespoke deposit":"Deposit"} - 40% of {fmt(discountedCustomSub)}</span><span>{fmt(customDep)}</span></div>
+        {!isCOD&&hasBespoke&&standardSub>0&&<div style={{display:"flex",justifyContent:"space-between",fontSize:14,marginBottom:4}}><span style={{color:"var(--ink3)"}}>Standard items - paid in full now</span><span>{fmt(discountedStandardSub)}</span></div>}
+        {!isCOD&&hasBespoke&&<div style={{display:"flex",justifyContent:"space-between",fontSize:14,marginBottom:4}}><span style={{color:"var(--ink3)"}}>Shipping - paid now</span><span>{fmt(ship)}</span></div>}
         <div style={{display:"flex",justifyContent:"space-between",paddingTop:7,borderTop:"1px solid rgba(26,18,10,.09)",fontWeight:500}}><span style={{fontSize:14,color:"var(--ink)"}}>Due now (total of the above)</span><span style={{fontFamily:"var(--serif)",fontSize:18}}>{fmt(dueNow)}</span></div>
         {dueOnDelivery>0&&<div style={{display:"flex",justifyContent:"space-between",fontSize:14,marginTop:4}}><span style={{color:"var(--ink3)"}}>Due on delivery</span><span style={{color:"var(--ink3)"}}>{fmt(dueOnDelivery)}</span></div>}
       </div>}
@@ -2876,8 +2959,13 @@ function Checkout({cart,freeTin,onClose,onOk,setLastOrder,promos,onAddCart,custo
             <div className="field"><label className="field-label">Email *</label><input className="field-input" type="email" name="email" autoComplete="email" id="checkout-email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck="false" placeholder="your@email.com" value={email} style={{borderColor:fieldErr&&!email.includes("@")?"#c0392b":undefined}} onChange={e=>{setEmail(e.target.value);if(fieldErr)setFieldErr("");}}/></div>
             <div className="field"><label className="field-label">Delivery Address *</label><input className="field-input" type="text" name="street-address" autoComplete="street-address" id="checkout-address" autoCapitalize="words" placeholder="Street, building, apartment" value={address} style={{borderColor:fieldErr&&!address.trim()?"#c0392b":undefined}} onChange={e=>{setAddress(e.target.value);if(fieldErr)setFieldErr("");}}/></div>
             <div className="field">
-              <label className="field-label">City</label>
-              <select className="field-select" name="address-level2" autoComplete="address-level2" value={city} onChange={e=>setCity(e.target.value)}>{cities.map(ct=><option key={ct}>{ct}</option>)}</select>
+              <label className="field-label">Area *</label>
+              <p style={{fontSize:14,color:"var(--ink3)",margin:"0 0 8px",lineHeight:1.5}}>{DELIVERY_NOTE}</p>
+              <select className="field-select" name="delivery-area" id="checkout-area" value={area} style={{borderColor:fieldErr&&!area?"#c0392b":undefined}} onChange={e=>{setArea(e.target.value);if(fieldErr)setFieldErr("");}}>
+                <option value="">Choose your area</option>
+                {DELIVERY_AREAS.map(ct=><option key={ct} value={ct}>{ct}</option>)}
+              </select>
+              {area===OTHER_AREA&&<input className="field-input" type="text" id="checkout-area-other" placeholder="Type your area in Cairo" value={areaOther} style={{marginTop:8,borderColor:fieldErr&&!areaOther.trim()?"#c0392b":undefined}} onChange={e=>{setAreaOther(e.target.value);if(fieldErr)setFieldErr("");}}/>}
               <div className="field-note">Shipping: EGP {ship}</div>
             </div>
             <div className="field"><label className="field-label">Notes</label><textarea className="field-textarea" style={{minHeight:52}} placeholder="Special instructions..." value={notes} onChange={e=>setNotes(e.target.value)}/></div>
@@ -2894,12 +2982,18 @@ function Checkout({cart,freeTin,onClose,onOk,setLastOrder,promos,onAddCart,custo
                         <div style={{padding:"7px 8px"}}>
                           <div style={{fontFamily:"var(--serif)",fontSize:13,color:"var(--ink)",marginBottom:2,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.name}</div>
                           <div style={{fontSize:13,color:"var(--ink3)",marginBottom:6}}>{fmt(p.price)}</div>
-                          <button type="button" onClick={()=>onAddCart&&onAddCart({...p,wireColor:"gold"},p.stones,p.price,p.sizes&&p.sizes.length?p.sizes[Math.floor(p.sizes.length/2)]:"")}
+                          <button type="button" onClick={()=>{if(!onAddCart)return;if(p.sizes&&p.sizes.length){setPickFor(pickFor&&pickFor.id===p.id?null:p);}else onAddCart({...p,wireColor:"gold"},p.stones,p.price,"");}}
                             style={{width:"100%",padding:"6px",fontSize:12,letterSpacing:".06em",textTransform:"uppercase",background:"var(--g)",color:"var(--cr)",border:"none",cursor:"pointer"}}>+ Add</button>
                         </div>
                       </div>
                     ))}
                   </div>
+                  {pickFor&&<div style={{marginTop:10,padding:"12px 14px",background:"var(--cr2)",border:"1px solid rgba(184,145,60,.35)"}}>
+                    <div style={{fontSize:14,color:"var(--ink)",marginBottom:8}}>Choose a size for {pickFor.name}</div>
+                    {pickFor.type==="Ring"&&<div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:8}}>{RING_NUM_SIZES.map(n=><button key={n} type="button" className="btn btn-dark" style={{padding:"8px 12px",fontSize:14,minWidth:42}} onClick={()=>{onAddCart({...pickFor,wireColor:"gold"},pickFor.stones,pickFor.price,"US "+n);setPickFor(null);}}>{n}</button>)}</div>}
+                    <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>{pickFor.sizes.map(sz=><button key={sz} type="button" className="btn btn-outline" style={{padding:"8px 12px",fontSize:13}} onClick={()=>{onAddCart({...pickFor,wireColor:"gold"},pickFor.stones,pickFor.price,sz);setPickFor(null);}}>{sz}</button>)}</div>
+                    <button type="button" onClick={()=>setPickFor(null)} style={{background:"none",border:"none",marginTop:8,fontSize:13,color:"var(--ink3)",textDecoration:"underline",cursor:"pointer"}}>Cancel</button>
+                  </div>}
                 </div>
               );
             })()}
@@ -2908,6 +3002,8 @@ function Checkout({cart,freeTin,onClose,onOk,setLastOrder,promos,onAddCart,custo
               if(!phone.trim()){setFieldErr("Please enter your phone number.");return;}
               if(!email.includes("@")){setFieldErr("Please enter a valid email address.");return;}
               if(!address.trim()){setFieldErr("Please enter your delivery address.");return;}
+              if(!area||!DELIVERY_AREAS.includes(area)){setFieldErr("Please choose your delivery area.");return;}
+              if(area===OTHER_AREA&&!areaOther.trim()){setFieldErr("Please type your area in Cairo.");return;}
               setFieldErr("");setStep(2);
             }}>Continue to Payment</button>
             </form>
@@ -2919,8 +3015,9 @@ function Checkout({cart,freeTin,onClose,onOk,setLastOrder,promos,onAddCart,custo
             <div className="field">
               <label className="field-label">Payment Method</label>
               {hasFromScratch&&<p style={{fontSize:13,letterSpacing:".14em",textTransform:"uppercase",color:"var(--ink3)",marginBottom:7,marginTop:4}}>Deposit Options (40% now)</p>}
+              {hasFromScratch&&!hasBespoke&&<p style={{fontSize:14,color:"var(--ink)",margin:"0 0 10px",lineHeight:1.6}}>{SWAP_DEPOSIT_NOTE}</p>}
               {hasFromScratch?<>{payOptions.filter(o=>o.group==="deposit").map(opt=><PayOpt key={opt.id} opt={opt}/>)}<p style={{fontSize:13,letterSpacing:".14em",textTransform:"uppercase",color:"var(--ink3)",marginBottom:7,marginTop:10}}>Pay Full Now</p>{payOptions.filter(o=>o.group==="full").map(opt=><PayOpt key={opt.id} opt={opt}/>)}</>:payOptions.map(opt=><PayOpt key={opt.id} opt={opt}/>)}
-              {hasFromScratch&&<p style={{fontSize:13,color:"var(--ink3)",marginTop:8,lineHeight:1.7}}>Bespoke pieces are made to order, so Cash on Delivery isn't available  a deposit or full payment is required upfront to begin crafting.</p>}
+              {hasFromScratch&&<p style={{fontSize:13,color:"var(--ink3)",marginTop:8,lineHeight:1.7}}>{hasBespoke?"Bespoke pieces are made to order, so Cash on Delivery isn't available  a deposit or full payment is required upfront to begin crafting.":"Pieces with swapped stones are made to order, so Cash on Delivery isn't available. Pay the 40% deposit now, or pay in full."}</p>}
             </div>
             {needRef&&<div className="pay-box">
               <div style={{background:"var(--cr)",padding:"13px 15px",borderLeft:"2px solid var(--gold)",marginBottom:11}}>
@@ -2957,7 +3054,7 @@ function Checkout({cart,freeTin,onClose,onOk,setLastOrder,promos,onAddCart,custo
             <Summary/>
             <div className="confirm-section">
               <div className="confirm-section-title">Delivery Details</div>
-              {[["Name",name],["Phone",phone],["Email",email],["Address",address+", "+city],["Packaging","Standard Box"]].map(([k,v])=>(
+              {[["Name",name],["Phone",phone],["Email",email],["Address",address+", "+areaLabel],["Packaging","Standard Box"]].map(([k,v])=>(
                 <div key={k} className="confirm-row"><span className="confirm-key">{k}</span><span className="confirm-val">{v}</span></div>
               ))}
             </div>
@@ -3350,15 +3447,16 @@ function AdminPanel({secret}){
                     <div style={{fontSize:13,color:G.ink,marginBottom:2}}>{o.customer&&o.customer.name}  {o.customer&&o.customer.phone}</div>
                     <div style={{fontSize:15,color:G.faint,marginBottom:2}}>{o.customer&&o.customer.email}</div>
                     <div style={{fontSize:15,color:G.faint,marginBottom:6}}>{o.customer&&o.customer.address}</div>
+                    {o.customer&&(o.customer.area||o.customer.city)&&<div style={{fontSize:15,color:G.gold,marginBottom:6}}>Delivery area: {o.customer.area||o.customer.city}{o.customer.areaOther?": "+o.customer.areaOther:""}</div>}
                     <div style={{fontSize:13,color:G.gold,fontFamily:"Georgia,serif"}}>{fmt2(o.total)}</div>
                     {o.tinCount>0&&<div style={{fontSize:14,color:G.gold,marginTop:2}}>Dorra tins to pack: {o.tinCount} ({o.tinFee>0?"EGP "+o.tinFee+" charged":"free"})</div>}
                     {o.items&&o.items.map((item,i)=>(
                       <div key={i} style={{marginTop:6}}>
                         <div style={{fontSize:14,color:item.isCustom?G.gold:G.faint}}>
-                          {item.isCustom?"[BESPOKE] ":""}{item.name}{item.size?" ("+item.size+")":""} x{item.qty}  EGP {item.price}
+                          {item.isCustom?"[BESPOKE] ":""}{item.name}{item.size?" ("+item.size+")":""} x{item.qty}  {item.price===0?"FREE":"EGP "+item.price}
                         </div>
                         {item.tins>0&&<div style={{fontSize:14,color:G.gold,marginLeft:8}}>{tinName(item.tinKind||tinKindForType(item.type))} x{item.tins}{item.freeTin?" ("+(item.tins-item.freeTin>0?"1 free, "+(item.tins-item.freeTin)+" paid":"free")+")":" (paid)"}</div>}
-                        {item.stones&&item.stones.length>0&&<div style={{fontSize:14,color:G.faint,marginLeft:8}}>Stones: {dn(item.stones.join(", "))}</div>}
+                        {item.stones&&item.stones.length>0&&<div style={{fontSize:14,color:G.faint,marginLeft:8}}>Stones: {dn(uniqList(item.stone?String(item.stone).split(","):item.stones).join(", "))}</div>}
                         {item.wireColor&&<div style={{fontSize:14,color:G.faint,marginLeft:8}}>Wire finish: {item.wireColor==="gold"?"Gold-toned":item.wireColor==="silver"?"Silver-toned":item.wireColor}</div>}
                         {item.isCustom&&item.customNote&&<div style={{fontSize:14,color:G.gold,marginLeft:8,fontStyle:"italic"}}>{item.customNote}</div>}
                         {item.isCustom&&<div style={{fontSize:14,color:G.faint,marginLeft:8,marginTop:4}}>Inspiration photo: {item.inspoImg?<a href={item.inspoImg} target="_blank" rel="noopener noreferrer" style={{color:G.gold}}>YES - tap to view<br/><img src={item.inspoImg} alt="Inspiration" style={{width:110,height:110,objectFit:"cover",border:"1px solid rgba(184,145,60,.3)",marginTop:4}}/></a>:"None"}</div>}
@@ -3648,8 +3746,9 @@ export default function App(){
   const[page,setPage]=useState(()=>routeFromLocation().page);
   const[detail,setDetail]=useState(()=>routeFromLocation().detail);
   const[detailStone,setDetailStone]=useState(()=>{const r=routeFromLocation();return r.detail?(r.detail.stones[0]||""):"";});
-  const[cart,setCart]=useState([]);
-  const[freeTin,setFreeTin]=useState(null);
+  const[cartInit]=useState(()=>loadCartLS());
+  const[cart,setCart]=useState(cartInit.cart);
+  const[freeTin,setFreeTin]=useState(cartInit.freeTin);
   const[cO,setCO]=useState(false);
   const[ck,setCk]=useState(false);
   const[promos,setPromos]=useState([]);
@@ -3720,17 +3819,27 @@ export default function App(){
   const addCart=(product,swapStone,price,size,tins)=>{
     const sw=Array.isArray(swapStone)?swapStone:(swapStone?[swapStone]:[product.stones[0]||""]);
     const pr=price||product.price;
+    const wire=product.wireColor||"";
+    const swapN=(product.stones||[]).filter((st,ix)=>baseStone(sw[ix]||st)!==st).length;
     setCart(prev=>{
-      const existIdx=prev.findIndex(i=>i.product.id===product.id&&JSON.stringify(Array.isArray(i.swapStone)?i.swapStone:[i.swapStone])===JSON.stringify(sw));
-      const addTin=(tins&&product.type!=="Care")?1:0;
+      const sig=JSON.stringify(sw);
+      const existIdx=prev.findIndex(i=>i.product.id===product.id&&(i.product.wireColor||"")===wire&&(i.size||"")===(size||"")&&JSON.stringify(Array.isArray(i.swapStone)?i.swapStone:[i.swapStone])===sig);
+      const gift=/bracelet|necklace/i.test(product.type||"");
+      const freeUnused=!prev.some(i=>isTinGift(i)&&(i.tins||0)>0);
+      // from a card (no choice made) a bracelet/necklace takes the free tin if it is still unused
+      const addTin=product.type==="Care"?0:(tins===undefined?((gift&&freeUnused)?1:0):(tins?1:0));
       if(existIdx>=0){const updated=[...prev];const ex=updated[existIdx];const nq=ex.qty+1;updated[existIdx]={...ex,qty:nq,tins:Math.min((ex.tins||0)+addTin,nq)};return updated;}
-      return [...prev,{uid:"u"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),product,swapStone:sw,price:pr,qty:1,pkg:"standard",size:size||"",tins:addTin}];
+      return [...prev,{uid:"u"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),product,swapStone:sw,price:pr,qty:1,pkg:"standard",size:size||"",tins:addTin,swapN}];
     });
     showT(product.name+" added to cart");
   };
   const updPkg=(i,pkg)=>setCart(prev=>prev.map((item,idx)=>idx===i?{...item,pkg}:item));
   const upQ=(i,q)=>{if(q<=0)setCart(p=>p.filter((_,idx)=>idx!==i));else setCart(p=>p.map((item,idx)=>idx===i?{...item,qty:q,tins:Math.min(item.tins||0,q)}:item));};
-  const upTins=(i,n)=>setCart(p=>p.map((item,idx)=>idx===i?{...item,tins:Math.max(0,Math.min(n,item.qty))}:item));
+  const upTins=(i,n)=>setCart(p=>p.map((item,idx)=>idx===i?{...item,tins:Math.max(0,Math.min(Math.floor(n)||0,item.qty))}:item));
+  // "Use my free tin here": make this piece hold the free tin (it gets a tin if it had none)
+  const useFreeTin=uid=>{setFreeTin(uid);setCart(p=>p.map(item=>item.uid===uid?{...item,tins:Math.max(1,item.tins||0)}:item));};
+  useEffect(()=>{saveCartLS(cart,freeTin);},[cart,freeTin]);
+  useEffect(()=>{const t=tinCalc(cart,freeTin);if(t.uid!==freeTin&&(t.uid||freeTin))setFreeTin(t.uid);},[cart]);
   const cc=cart.reduce((s,i)=>s+i.qty,0);
   useEffect(()=>{
     document.documentElement.scrollTop=0;document.body.scrollTop=0;
@@ -3754,13 +3863,13 @@ export default function App(){
     <Nav page={activePage} setPage={go} cc={cc} setCO={setCO} customer={customer} onOpenAccount={()=>{setAccountOpenMode("login");setAccountOpen(true);}}/>
     <div id="app-root" className="main-layout-wrapper" style={{position:"relative"}}>
       {activePage==="_detail"&&detail
-        ?<DetailPage product={detail} initStone={detailStone} onBack={()=>go({Bracelet:"bracelets",Necklace:"necklaces",Earring:"earrings",Ring:"rings"}[detail.type]||"all")} onA={addCart}/>
+        ?<DetailPage product={detail} initStone={detailStone} onBack={()=>go({Bracelet:"bracelets",Necklace:"necklaces",Earring:"earrings",Ring:"rings"}[detail.type]||"all")} onA={addCart} cart={cart} freeTin={freeTin}/>
         :<>
           {activePage==="home"&&<HomePage setPage={go} onV={showDetail} onA={addCart}/>}
-          {activePage==="bracelets"&&<TypePage type="Bracelet" title="Bracelets" sub="Hand-wound copper with real stones. Each piece is unique." onV={showDetail} onA={addCart}/>}
+          {activePage==="bracelets"&&<TypePage type="Bracelet" title="Bracelets" sub="Hand-wound copper with natural stones and decorative beads. Each piece is unique." onV={showDetail} onA={addCart}/>}
           {activePage==="necklaces"&&<TypePage type="Necklace" title="Necklaces" sub="Stone, copper & stainless steel chain." onV={showDetail} onA={addCart}/>}
           {activePage==="earrings"&&<TypePage type="Earring" title="Earrings" sub="Copper hook earrings with real stone drops." onV={showDetail} onA={addCart}/>}
-          {activePage==="rings"&&<TypePage type="Ring" title="Rings" sub="Hand-wound copper rings with real stones." onV={showDetail} onA={addCart}/>}
+          {activePage==="rings"&&<TypePage type="Ring" title="Rings" sub="Hand-wound copper rings with natural stones and decorative beads." onV={showDetail} onA={addCart}/>}
           {activePage==="mens"&&<ComingSoonPage title="Men's Collection"/>}
           {activePage==="all"&&<AllPage onP={showDetail} onA={addCart}/>}
           {activePage==="stones"&&<StonesPage onV={showDetail} onA={addCart}/>}
@@ -3775,7 +3884,7 @@ export default function App(){
         </>}
     </div>
     <Footer setPage={go}/>
-    {cO&&<CartDrawer cart={cart} onClose={()=>setCO(false)} onQty={upQ} onTins={upTins} freeTin={freeTin} onFreeTin={setFreeTin} onPkg={updPkg} onCk={()=>{setCO(false);setCk(true);}} promos={promos} onApplyPromo={p=>setPromos(prev=>[...prev,p])} onRemovePromo={code=>setPromos(prev=>prev.filter(p=>p.code!==code))} customer={customer}/>}
+    {cO&&<CartDrawer cart={cart} onClose={()=>setCO(false)} onQty={upQ} onTins={upTins} freeTin={freeTin} onUseFree={useFreeTin} onPkg={updPkg} onCk={()=>{setCO(false);setCk(true);}} promos={promos} onApplyPromo={p=>setPromos(prev=>[...prev,p])} onRemovePromo={code=>setPromos(prev=>prev.filter(p=>p.code!==code))} customer={customer}/>}
     {ck&&<Checkout cart={cart} freeTin={freeTin} onClose={()=>setCk(false)} onOk={()=>{setCk(false);setCart([]);setPromos([]);setFreeTin(null);}} setLastOrder={setLastOrder} promos={promos} onAddCart={addCart} customer={customer} authToken={authToken}/>}
     {lastOrder&&<OrderConfirm order={lastOrder} onClose={()=>{setLastOrder(null);if(window.__dorraGo)window.__dorraGo("home");}}/>}
     {toast&&<div className="toast"><span className="toast-dot"/>{toast}</div>}
