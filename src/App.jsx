@@ -202,7 +202,7 @@ const VISIBLE_CATALOG=CATALOG.filter(p=>!p.hidden);
 const SITE_URL="https://dorrastone.shop";
 const slugify=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g,"and").replace(/['\u2019]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
 CATALOG.forEach(p=>{p.slug=slugify(p.name);});
-const PAGE_PATHS={home:"/",all:"/collection",rings:"/rings",necklaces:"/necklaces",bracelets:"/bracelets",earrings:"/earrings",mens:"/mens",stones:"/stones",care:"/care",story:"/our-story",contact:"/contact",returns:"/returns",exchanges:"/exchanges",reviews:"/reviews",customize:"/customize",set:"/set"};
+const PAGE_PATHS={home:"/",all:"/collection",rings:"/rings",necklaces:"/necklaces",bracelets:"/bracelets",earrings:"/earrings",mens:"/mens",stones:"/stones",care:"/care",story:"/our-story",contact:"/contact",returns:"/returns",howto:"/how-to-order",exchanges:"/exchanges",reviews:"/reviews",customize:"/customize",set:"/set"};
 const PATH_PAGES=Object.fromEntries(Object.entries(PAGE_PATHS).map(([k,v])=>[v,k]));
 // PAGE_META is read by scripts/seo.mjs at build time too - keep it a plain literal.
 const PAGE_META={
@@ -217,6 +217,7 @@ const PAGE_META={
   care:["Copper Care | Dorra","How to care for your handmade copper jewelry, and the Dorra Copper Care Kit."],
   story:["Our Story | Dorra","Dorra means pearl in Arabic. Read how every piece is chosen, shaped and finished by hand in Egypt."],
   contact:["Contact | Dorra","Get in touch with Dorra - questions, custom pieces and orders."],
+  howto:["How to Order | Dorra","How to order from Dorra: pick your piece, swap stones, pay by InstaPay or cash on delivery. Delivered in Cairo and 10th of Ramadan City."],
   returns:["Returns | Dorra","Dorra's returns policy, and how to request a return."],
   exchanges:["Exchanges | Dorra","How to exchange a Dorra piece."],
   reviews:["Reviews | Dorra","Read and leave reviews for Dorra jewelry."]
@@ -579,6 +580,7 @@ const CSS_LINES=[
   "body{overflow-x:hidden;width:100%;font-family:var(--sans);font-weight:400;font-size:15px;}",
   "html,body{overflow-x:hidden;max-width:100%;}",
   "body{font-family:var(--sans);background:var(--cr);color:var(--ink);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden;}",
+  "body,#app-root,.main-layout-wrapper{overflow-x:clip;}",
   "img{display:block;max-width:100%;}",
   "::-webkit-scrollbar{width:2px;}",
   "::-webkit-scrollbar-thumb{background:var(--gold);}",
@@ -754,6 +756,7 @@ const CSS_LINES=[
   ".detail-layout{display:grid;grid-template-columns:1fr 1fr;overflow:visible;}",
   ".detail-media{background:var(--cr2);position:relative;overflow:hidden;min-height:400px;}",
   ".detail-img-wrap{width:100%;height:100%;min-height:480px;position:relative;}",
+  "@media(min-width:681px){.detail-media{align-self:start;position:sticky;top:calc(112px + var(--bf));height:min(calc(100vh - 130px),760px);min-height:440px;}.detail-media .detail-img-wrap{min-height:0;}}",
   ".detail-type{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block;}",
   ".detail-care{background:var(--cr2);padding:14px 16px;border-top:1px solid rgba(26,18,10,.08);margin-top:auto;}",
   ".size-btn{padding:8px 20px;font-family:var(--sans);font-size:13px;letter-spacing:.14em;text-transform:uppercase;background:transparent;border:1px solid rgba(26,18,10,.2);cursor:pointer;color:var(--ink3);transition:all .2s;}",
@@ -1027,7 +1030,7 @@ function Nav({page,setPage,cc,setCO,customer,onOpenAccount}){
   const go=id=>{setCO(false);setPage(id);window.__dorraGo=go;setMob(false);setSs(false);setQ("");window.scrollTo(0,0);document.documentElement.scrollTop=0;
   };
   window.__dorraGo=go;
-  const links=[{id:"home",l:"Home"},{id:"all",l:"The Collection"},{id:"rings",l:"Rings"},{id:"necklaces",l:"Necklaces"},{id:"bracelets",l:"Bracelets"},{id:"mens",l:"Men"},{id:"stones",l:"Stones"},{id:"care",l:"Care"},{id:"reviews",l:"Reviews"},{id:"returns",l:"Returns"},{id:"exchanges",l:"Exchanges"},{id:"story",l:"Our Story"},{id:"contact",l:"Contact"}];
+  const links=[{id:"home",l:"Home"},{id:"all",l:"The Collection"},{id:"rings",l:"Rings"},{id:"necklaces",l:"Necklaces"},{id:"bracelets",l:"Bracelets"},{id:"mens",l:"Men"},{id:"stones",l:"Stones"},{id:"care",l:"Care"},{id:"reviews",l:"Reviews"},{id:"howto",l:"How to Order"},{id:"returns",l:"Returns"},{id:"exchanges",l:"Exchanges"},{id:"story",l:"Our Story"},{id:"contact",l:"Contact"}];
   const results=q.length>1?VISIBLE_CATALOG.filter(p=>p.type!=="Care"&&(p.name.toLowerCase().includes(q.toLowerCase())||p.stones.some(s=>dn(s).toLowerCase().includes(q.toLowerCase()))||(p.stoneLabel||"").toLowerCase().includes(q.toLowerCase()))):[];
   useEffect(()=>{
     if(!ss)return;
@@ -2021,6 +2024,7 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
   const dragRef=useRef({startX:0,startY:0,dragging:false,moved:false,lock:null,width:400});
   const wrapRef=useRef(null);
   const[lightbox,setLightbox]=useState(false);
+  const[sizeGuide,setSizeGuide]=useState(false);
   const[selSize,setSelSize]=useState("");const[sizeErr,setSizeErr]=useState(false);
   const isGift=/bracelet|necklace/i.test(product.type||"");
   const freeUnused=!(cart||[]).some(i=>isTinGift(i)&&(i.tins||0)>0);
@@ -2108,6 +2112,7 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
           {imgs.length>1&&<div className="detail-dots">{imgs.map((_,i)=><button key={i} onClick={e=>{e.stopPropagation();setIdx(i);}} className={"detail-dot"+(i===idx?" on":"")}/>)}</div>}
         </div>
 
+        {sizeGuide&&<RingSizeGuide onClose={()=>setSizeGuide(false)}/>}
         {lightbox&&<div style={{position:"fixed",inset:0,zIndex:9999,background:"rgba(6,35,24,.97)",display:"flex",alignItems:"center",justifyContent:"center"}}
           onClick={()=>setLightbox(false)}
           onTouchStart={dTouchStart}
@@ -2185,7 +2190,7 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
           {product.sizes&&product.sizes.length>0&&<div style={{marginBottom:16}}>
             <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",marginBottom:8}}>Size</div>
             {product.type==="Ring"&&<>
-              <div style={{fontSize:13,color:"var(--ink3)",marginBottom:6}}>Ring size (US)</div>
+              <div style={{fontSize:13,color:"var(--ink3)",marginBottom:6,display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><span>Ring size (US)</span><button type="button" onClick={()=>setSizeGuide(true)} style={{background:"none",border:"none",padding:0,fontSize:14,color:"var(--gold)",textDecoration:"underline",cursor:"pointer"}}>How to measure</button></div>
               <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:10}}>
                 {RING_NUM_SIZES.map(n=>{const v="US "+n;return(
                   <button key={n} onClick={()=>{setSelSize(v);setSizeErr(false);}} style={{minWidth:44,padding:"8px 10px",fontSize:15,background:selSize===v?"var(--g)":"transparent",color:selSize===v?"var(--cr)":"var(--ink3)",border:"1px solid",borderColor:selSize===v?"var(--g)":"rgba(26,18,10,.15)",cursor:"pointer"}}>{n}</button>);})}
@@ -2218,6 +2223,7 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
             onMouseLeave={e=>{e.currentTarget.style.background="var(--g)";e.currentTarget.style.color="var(--gold)";}}>
             Add to Cart &nbsp; {fmt(price+tinCost)}
           </button>
+          {product.type!=="Care"&&<p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.6,margin:"0 0 14px"}}>14 days to request a return on ready-made pieces. Swapped and custom pieces can't be returned unless faulty or damaged.</p>}
           {product.type!=="Care"&&<HowItArrives variant={tinKindForType(product.type)==="copper"?"gift":"ring"}/>}
 
           {product.care&&<div style={{borderTop:"1px solid rgba(26,18,10,.08)",paddingTop:14}}>
@@ -2733,6 +2739,7 @@ function CartDrawer({cart,onClose,onQty,onTins,freeTin,onUseFree,onPkg,onCk,prom
           {gifts>0&&<div className="cart-total-row"><span className="cart-total-label">Mystery gift x{gifts}</span><span className="cart-total-val" style={{color:"var(--gold)"}}>FREE</span></div>}
           <div className="cart-total-row"><span className="cart-total-label">Total</span><span className="cart-total-val">{fmt(finalTotal)}</span></div>
           <p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.5,margin:"10px 0 0",textAlign:"center"}}>{DELIVERY_NOTE}</p>
+          <button type="button" onClick={()=>{if(window.__dorraGo)window.__dorraGo("howto");}} style={{display:"block",margin:"6px auto 0",background:"none",border:"none",fontSize:14,color:"var(--gold)",textDecoration:"underline",cursor:"pointer"}}>How to order</button>
           <button className="btn btn-gold btn-full" style={{padding:"15px",fontSize:13,letterSpacing:".02em",marginTop:10}} onClick={onCk}>Proceed to Checkout</button>
         </div>
       </div>
@@ -3159,6 +3166,73 @@ function AllPage({onP,onA}){
   </div>);
 }
 
+const HOWTO_STEPS=["Pick your piece, wire finish and size.","Swap the stones if you like.","Pay by InstaPay or cash on delivery. Swapped stones need a 40% deposit by InstaPay.","Handmade in 2-4 days.","Delivered in Cairo and 10th of Ramadan City."];
+const HOWTO_FAQ=[
+  ["Payment",[
+    ["How can I pay?","Ready-made pieces: pay by InstaPay or cash on delivery."],
+    ["When is a deposit needed?","Pieces with swapped stones need a 40% deposit by InstaPay, worked out on that piece and its paid tin, after any promo code. The rest is paid on delivery. Cash on delivery is not available for these pieces, but you can also pay in full by InstaPay."],
+    ["Can I get my deposit back?","Before we start making your piece, yes. Once we have started, a deposit is non-refundable."]]],
+  ["Stone swaps",[
+    ["How do swaps work?","Open Swap Stones and Beads on the piece and choose another stone. Each swapped stone adds 8% to the price of the piece. The price updates as you choose."],
+    ["What is not a swap?","Changing the shade of a decorative crystal is free. Luxor comes with Rose Quartz or Agate at the same price. Size and wire finish are never swaps."]]],
+  ["Returns",[
+    ["Can I return a piece?","You have 14 days from delivery to request a return on ready-made pieces. Dorra arranges the collection. The collection fee is paid by you and is taken off your refund."],
+    ["What can't be returned?","Pieces with swapped stones and custom pieces can't be returned unless they arrive faulty or damaged."]]],
+  ["Delivery",[
+    ["Where do you deliver?","We currently deliver in Cairo and 10th of Ramadan City only. Pick your area at checkout."],
+    ["How much is shipping?","EGP 70 to every area in Cairo, and EGP 50 to 10th of Ramadan City."],
+    ["How long does it take?","Every piece is handmade in 2-4 days."]]],
+  ["Tins and care kit",[
+    ["How does my piece arrive?","Rings arrive in a Dorra dust bag. Bracelets and necklaces arrive in a Dorra tin."],
+    ["What do tins cost?","Rings can have a small black tin for EGP 75. Bracelets and necklaces come in a large copper-coloured tin, and one tin per order is free. Extra tins are EGP 75."],
+    ["Is there a free care kit?","Yes. When the jewelry in your order is over EGP 700, a Copper Care Kit is added free. Otherwise it is EGP 150."]]]
+];
+function HowToOrderPage({setPage}){
+  useRv();
+  return(<div style={{paddingTop:64}}>
+    <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(64px + var(--bf))",zIndex:500}}>
+      <button onClick={()=>{if(window.__dorraGo)window.__dorraGo("home");}} style={{background:"none",border:"none",cursor:"pointer",fontSize:15,color:"var(--ink3)",letterSpacing:".07em",textTransform:"uppercase",display:"flex",alignItems:"center",gap:6,padding:"6px 0"}}>&#8592; Home</button>
+    </div>
+    <div className="page-header"><span className="page-header-tag" data-rv>Ordering</span><h1 className="page-header-title" data-rv data-d="1">How to order</h1></div>
+    <div className="section-cream" style={{maxWidth:640,margin:"0 auto"}}>
+      <ol style={{listStyle:"none",padding:0,margin:"0 0 36px"}}>
+        {HOWTO_STEPS.map((t,i)=><li key={i} style={{display:"flex",gap:14,alignItems:"flex-start",marginBottom:16}}>
+          <span style={{fontFamily:"var(--serif)",fontSize:22,color:"var(--gold)",minWidth:28,lineHeight:1.2}}>{i+1}</span>
+          <span style={{fontSize:16,color:"var(--ink)",lineHeight:1.65}}>{t}</span>
+        </li>)}
+      </ol>
+      {HOWTO_FAQ.map(([title,qs])=><div key={title} style={{marginBottom:26}}>
+        <h2 style={{fontFamily:"var(--serif)",fontSize:22,fontWeight:300,color:"var(--ink)",margin:"0 0 10px"}}>{title}</h2>
+        {qs.map(([q,a])=><div key={q} style={{marginBottom:12}}>
+          <div style={{fontSize:15,fontWeight:500,color:"var(--ink)",marginBottom:2}}>{q}</div>
+          <div style={{fontSize:15,color:"var(--ink3)",lineHeight:1.7}}>{a}</div>
+        </div>)}
+      </div>)}
+      <button className="btn btn-dark" onClick={()=>setPage("all")}>Shop the collection</button>
+    </div>
+  </div>);
+}
+function RingSizeGuide({onClose}){
+  const rows=[["5","49.3"],["6","51.9"],["7","54.4"],["8","57.0"],["9","59.5"],["10","62.1"]];
+  return(<div onClick={onClose} style={{position:"fixed",inset:0,zIndex:9998,background:"rgba(6,35,24,.72)",display:"flex",alignItems:"center",justifyContent:"center",padding:16}}>
+    <div onClick={e=>e.stopPropagation()} role="dialog" aria-label="How to measure your ring size" style={{background:"var(--cr)",maxWidth:380,width:"100%",maxHeight:"88vh",overflowY:"auto",padding:"22px 20px"}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}}>
+        <div style={{fontFamily:"var(--serif)",fontSize:22,color:"var(--ink)"}}>How to measure</div>
+        <button onClick={onClose} aria-label="Close" style={{background:"none",border:"none",fontSize:20,cursor:"pointer",color:"var(--ink3)"}}>x</button>
+      </div>
+      <ol style={{margin:"0 0 14px",paddingLeft:20,fontSize:15,color:"var(--ink)",lineHeight:1.7}}>
+        <li>Wrap a string around your finger.</li>
+        <li>Mark where it meets.</li>
+        <li>Measure the string in mm.</li>
+      </ol>
+      <table style={{width:"100%",borderCollapse:"collapse",fontSize:15,marginBottom:12}}>
+        <thead><tr><th style={{textAlign:"left",padding:"6px 0",color:"var(--gold)",fontWeight:400,fontSize:13,letterSpacing:".06em",textTransform:"uppercase"}}>US size</th><th style={{textAlign:"right",padding:"6px 0",color:"var(--gold)",fontWeight:400,fontSize:13,letterSpacing:".06em",textTransform:"uppercase"}}>Finger (mm)</th></tr></thead>
+        <tbody>{rows.map(([a,b])=><tr key={a} style={{borderTop:"1px solid rgba(26,18,10,.1)"}}><td style={{padding:"7px 0",color:"var(--ink)"}}>US {a}</td><td style={{padding:"7px 0",textAlign:"right",color:"var(--ink)"}}>{b}</td></tr>)}</tbody>
+      </table>
+      <p style={{fontSize:15,color:"var(--ink)",margin:0,lineHeight:1.6}}>Between two sizes, take the bigger one.</p>
+    </div>
+  </div>);
+}
 function ReturnsPage({setPage}){
   const[form,setForm]=useState({code:"",name:"",address:"",reason:""});
   const[sent,setSent]=useState(false);
@@ -3725,7 +3799,7 @@ function Footer({setPage}){
           <div>
             {col("Dorra")}
             <div style={{display:"flex",flexDirection:"column",gap:12}}>
-              {[...(SHOW_BESPOKE?[["customize","Design a Piece"]]:[]),["care","Copper Care"],["story","Our Story"],["contact","Contact"],["returns","Returns"],["exchanges","Exchanges"],["reviews","Leave a Review"]].map(([p,t])=>(
+              {[...(SHOW_BESPOKE?[["customize","Design a Piece"]]:[]),["howto","How to Order"],["care","Copper Care"],["story","Our Story"],["contact","Contact"],["returns","Returns"],["exchanges","Exchanges"],["reviews","Leave a Review"]].map(([p,t])=>(
                 <button key={p} style={lnk} onClick={()=>setPage(p)} onMouseEnter={h} onMouseLeave={l}>{t}</button>
               ))}
             </div>
@@ -3886,6 +3960,7 @@ export default function App(){
           {activePage==="care"&&<CarePage setPage={go} onA={addCart}/>}
           {activePage==="story"&&<StoryPage/>}
           {activePage==="contact"&&<ContactPage/>}
+          {activePage==="howto"&&<HowToOrderPage setPage={go}/>}
           {activePage==="returns"&&<ReturnsPage setPage={go}/>}
           {activePage==="exchanges"&&<ExchangesPage setPage={go}/>}
           {activePage==="reviews"&&<ReviewsPage/>}
