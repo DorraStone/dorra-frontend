@@ -440,7 +440,7 @@ function useBodyLock(on){
     return()=>{_lockN=Math.max(0,_lockN-1);if(_lockN===0){b.style.position="";b.style.top="";b.style.left="";b.style.right="";b.style.width="";if(!(window.__dorraNavAt&&Date.now()-window.__dorraNavAt<700))window.scrollTo(0,_lockY);}};
   },[on]);
 }
-const SOCIAL={instagram:"https://www.instagram.com/dorrastones/",tiktok:"https://www.tiktok.com/@dorrastones",whatsapp:"https://wa.me/201020624266"};
+const SOCIAL={instagram:"https://www.instagram.com/dorrastones/",tiktok:"https://www.tiktok.com/@dorrastone",whatsapp:"https://wa.me/201020624266"};
 const CART_KEY="dorra_cart_v2";
 function saveCartLS(cart,freeTin){
   try{
@@ -521,7 +521,7 @@ const STONE_LORE={
 };
 
 
-const fmt=p=>p==null?"Price coming soon":"EGP "+Number(p).toLocaleString();
+const fmt=p=>p==null?"Price coming soon":"EGP\u00a0"+Number(p).toLocaleString("en-US");
 
 
 function SwapPanel({stones,swaps,setSwaps,price,currentPrice,shades,setShades,freeSwap,isRing,lockedStone,allowedSwaps,shadeOptions,stoneChoices}){
@@ -538,13 +538,13 @@ function SwapPanel({stones,swaps,setSwaps,price,currentPrice,shades,setShades,fr
         onMouseEnter={e=>e.currentTarget.style.borderColor="var(--gold)"}
         onMouseLeave={e=>e.currentTarget.style.borderColor=isSwapped?"var(--gold)":"rgba(26,18,10,.12)"}>
         <div style={{display:"flex",alignItems:"center",gap:10}}>
-          <span style={{fontFamily:"var(--serif)",fontSize:16,color:"var(--gold)",lineHeight:1}}>*</span>
+          <span style={{fontFamily:"var(--sans)",fontSize:16,color:"var(--gold-t)",lineHeight:1}}>*</span>
           <span style={{fontFamily:"var(--sans)",fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:isSwapped?"var(--gold)":"var(--ink)"}}>
             {lockedStone?"Choose Your Shade":(isSwapped?"Stones Customised":"Swap Stones and Beads")}
           </span>
         </div>
         <div style={{display:"flex",alignItems:"center",gap:8}}>
-          {isSwapped&&diff>0&&<span style={{fontSize:14,color:"var(--gold)",fontFamily:"var(--serif)"}}>+{fmt(diff)}</span>}
+          {isSwapped&&diff>0&&<span style={{fontSize:14,color:"var(--gold-t)",fontFamily:"var(--sans)"}}>+{fmt(diff)}</span>}
           <span style={{fontSize:15,color:"var(--ink3)",transition:"transform .3s",display:"inline-block",transform:open?"rotate(180deg)":"rotate(0deg)"}}>v</span>
         </div>
       </button>
@@ -572,7 +572,7 @@ function SwapPanel({stones,swaps,setSwaps,price,currentPrice,shades,setShades,fr
                 <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:4}}>
                   <div style={{width:7,height:7,borderRadius:"50%",background:changed?"var(--gold)":"transparent",border:"1.5px solid",borderColor:changed?"var(--gold)":"rgba(26,18,10,.25)",flexShrink:0,transition:"all .2s"}}/>
                   <span style={{fontSize:13,letterSpacing:".1em",textTransform:"uppercase",color:changed?"var(--gold)":"var(--ink3)"}}>Stone {i+1}: <em style={{fontStyle:"italic",letterSpacing:0,textTransform:"none"}}>{dn(orig)}</em></span>
-                  {changed&&<span style={{fontSize:13,color:"var(--gold)",marginLeft:"auto",letterSpacing:".08em",textTransform:"uppercase"}}>Changed</span>}
+                  {changed&&<span style={{fontSize:13,color:"var(--gold-t)",marginLeft:"auto",letterSpacing:".08em",textTransform:"uppercase"}}>Changed</span>}
                 </div>
                 <select value={cur} onChange={e=>{const n=[...swaps];n[i]=e.target.value;setSwaps(n);}}
                   style={{width:"100%",fontFamily:"var(--sans)",fontSize:15,background:"var(--cr)",border:"1px solid rgba(26,18,10,.15)",color:"var(--ink)",padding:"7px 10px",outline:"none",cursor:"pointer",WebkitAppearance:"menulist",appearance:"menulist",display:"block",boxSizing:"border-box"}}>
@@ -607,7 +607,6 @@ function SwapPanel({stones,swaps,setSwaps,price,currentPrice,shades,setShades,fr
 
 
 const CSS_LINES=[
-  "@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap');",
   "*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}",
   ":root{",
   "--g:#062318;",
@@ -619,11 +618,12 @@ const CSS_LINES=[
   "--gold:#b8913c;",
   "--gold2:#d4aa58;",
   "--serif:'Cormorant Garamond',Georgia,serif;",
-  "--sans:'Cormorant Garamond',Georgia,serif;",
+  "--sans:'Jost',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;",
+  "--bronze:#7A5A1E;--emerald:#1F4A3A;--cream-t:#f7f1e4;--gold-t:#7A5A1E;--edge:20px;--sect:72px;",
   "--ease:cubic-bezier(.16,1,.3,1);",
   "--ink:#0d2116;",
   "--ink2:#1a3328;",
-  "--ink3:#4a7a63;",
+  "--ink3:#1F4A3A;",
   "}",
   "html{scroll-behavior:auto;overflow-x:hidden;max-width:100vw;overflow-y:auto;}",
   "#app-root,.main-layout-wrapper{overflow-x:hidden;overflow-y:visible;position:relative;}",
@@ -633,7 +633,7 @@ const CSS_LINES=[
   "*{box-sizing:border-box;max-width:100%;}",
   "body{overflow-x:hidden;width:100%;font-family:var(--sans);font-weight:400;font-size:15px;}",
   "html,body{overflow-x:hidden;max-width:100%;}",
-  "body{font-family:var(--sans);background:var(--cr);color:var(--ink);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden;}",
+  "body{font-family:var(--sans);background:var(--cr);color:var(--ink);font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden;}",
   "body,#app-root,.main-layout-wrapper{overflow-x:clip;}",
   "img{display:block;max-width:100%;}",
   "::-webkit-scrollbar{width:2px;}",
@@ -645,6 +645,17 @@ const CSS_LINES=[
   "[data-rv][data-d=\"3\"]{transition-delay:.3s;}",
   "[data-rv][data-d=\"4\"]{transition-delay:.4s;}",
   (TOP_BANNER?":root{--bf:34px;}":":root{--bf:0px;}"),
+  ":root{--navh:64px;}",
+  ".pg-top{padding-top:var(--navh);}",
+  ".fold{border-top:1px solid rgba(184,145,60,.35);}",
+  ".fold:last-of-type{border-bottom:1px solid rgba(184,145,60,.35);}",
+  ".fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-t,#7A5A1E);}",
+  ".fold summary::-webkit-details-marker{display:none;}",
+  ".fold-ic{position:relative;width:14px;height:14px;flex:none;}",
+  ".fold-ic::before,.fold-ic::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;}",
+  ".fold-ic::after{transform:rotate(90deg);transition:transform .2s;}",
+  ".fold[open] .fold-ic::after{transform:rotate(0deg);}",
+  ".fold-body{padding:0 0 16px;font-size:15px;line-height:1.6;color:var(--ink3);}",
   "body{padding-top:var(--bf);}",
   ".bf-banner{position:fixed;top:0;left:0;right:0;height:34px;z-index:9100;background:linear-gradient(90deg,#4a0b18,#6b1427 50%,#4a0b18);color:#f5efe3;overflow:hidden;display:flex;align-items:center;font-family:var(--serif);font-size:15px;letter-spacing:.12em;font-style:italic;border-bottom:1px solid rgba(184,145,60,.55);}",
   ".bf-track{display:flex;width:max-content;white-space:nowrap;animation:bf-scroll 34s linear infinite;will-change:transform;}",
@@ -656,18 +667,18 @@ const CSS_LINES=[
   ".nav.scrolled{background:rgba(6,35,24,.97);backdrop-filter:blur(16px);box-shadow:0 1px 32px rgba(0,0,0,.3);}",
   ".nav-logo{border:none;background:transparent !important;cursor:pointer;padding:0;line-height:0;pointer-events:all;z-index:10;-webkit-tap-highlight-color:transparent;user-select:none;}",
   ".nav-logo img{height:48px;width:auto;object-fit:contain;}",
-  ".nav-logo-text{font-family:var(--serif);font-size:26px;color:var(--gold);font-weight:300;font-style:italic;letter-spacing:.04em;}",
+  ".nav-logo-text{font-family:var(--serif);font-size:26px;color:var(--gold-t);font-weight:400;font-style:italic;letter-spacing:.04em;}",
   ".nav-links{display:none;align-items:center;gap:2px;}",
-  ".nl{font-family:var(--sans);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,239,227,.5);background:none;border:none;cursor:pointer;padding:8px 13px;transition:color .25s;white-space:nowrap;position:relative;}",
+  ".nl{font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-t);background:none;border:none;cursor:pointer;padding:8px 13px;transition:color .25s;white-space:nowrap;position:relative;}",
   ".nl::after{content:'';position:absolute;bottom:4px;left:13px;right:13px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease);}",
-  ".nl:hover,.nl.on{color:rgba(245,239,227,.9);}",
+  ".nl:hover,.nl.on{color:var(--cream-t);}",
   ".nl:hover::after,.nl.on::after{transform:scaleX(1);}",
-  ".nl-cta{font-family:var(--sans);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);background:none;border:1px solid rgba(184,145,60,.3);cursor:pointer;padding:8px 16px;transition:all .25s;margin-left:8px;white-space:nowrap;}",
+  ".nl-cta{font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-t);background:none;border:1px solid rgba(184,145,60,.3);cursor:pointer;padding:8px 16px;transition:all .25s;margin-left:8px;white-space:nowrap;}",
   ".nl-cta:hover{background:var(--gold);color:var(--g);}",
   ".nav-right{display:flex;align-items:center;gap:8px;}",
-  ".nav-icon{background:none;border:none;color:rgba(245,239,227,.55);cursor:pointer;width:42px;height:42px;display:flex;align-items:center;justify-content:center;transition:color .2s;}",
-  ".nav-icon:hover{color:var(--gold);}",
-  ".nav-cart{background:none;border:1px solid rgba(184,145,60,.3);color:rgba(245,239,227,.9);cursor:pointer;padding:8px 14px;font-family:var(--sans);font-size:8.5px;letter-spacing:.15em;text-transform:uppercase;transition:all .22s;display:flex;align-items:center;gap:6px;white-space:nowrap;}",
+  ".nav-icon{background:none;border:none;color:var(--cream-t);cursor:pointer;width:42px;height:42px;display:flex;align-items:center;justify-content:center;transition:color .2s;}",
+  ".nav-icon:hover{color:var(--gold-t);}",
+  ".nav-cart{background:none;border:1px solid rgba(184,145,60,.3);color:var(--cream-t);cursor:pointer;padding:8px 14px;font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;transition:all .22s;display:flex;align-items:center;gap:6px;white-space:nowrap;}",
   ".nav-cart:hover{border-color:var(--gold);color:var(--cr);}",
   ".cart-ct{background:var(--gold);color:var(--g);width:15px;height:15px;border-radius:50%;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:500;}",
   ".ham{display:flex;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px;align-items:flex-start;}",
@@ -678,28 +689,28 @@ const CSS_LINES=[
   ".ham.o span:nth-child(1){transform:rotate(45deg) translate(4px,4px);}",
   ".ham.o span:nth-child(2){opacity:0;}",
   ".ham.o span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px);}",
-  ".mob-menu{position:fixed;top:calc(64px + var(--bf));left:0;right:0;bottom:0;z-index:8999;background:var(--g);display:flex;flex-direction:column;padding:32px 28px 48px;overflow-y:auto;animation:slide-in .32s var(--ease);}",
+  ".mob-menu{position:fixed;top:calc(var(--navh) + var(--bf));left:0;right:0;bottom:0;z-index:8999;background:var(--g);display:flex;flex-direction:column;padding:32px 28px 48px;overflow-y:auto;animation:slide-in .32s var(--ease);}",
   "@keyframes slide-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}",
-  ".mob-search{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(184,145,60,.18);color:var(--cr);font-family:var(--sans);font-size:16px;font-weight:300;padding:10px 0;outline:none;margin-bottom:26px;letter-spacing:.02em;}",
-  ".mob-search::placeholder{color:rgba(245,239,227,.22);}",
-  ".mob-link{font-family:var(--sans);font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:rgba(245,239,227,.52);background:none;border:none;cursor:pointer;padding:15px 0;border-bottom:1px solid rgba(184,145,60,.06);text-align:left;transition:color .2s;width:100%;}",
-  ".mob-link:hover,.mob-link.on{color:var(--gold);}",
-  ".mob-cta{margin-top:28px;background:var(--gold);color:var(--g);padding:14px;font-family:var(--sans);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;border:none;cursor:pointer;width:100%;font-weight:500;}",
-  ".search-drop{position:fixed;top:calc(64px + var(--bf));left:0;right:0;z-index:8998;background:var(--g);border-bottom:1px solid rgba(184,145,60,.1);padding:14px 52px;animation:slide-in .2s var(--ease);}",
-  ".search-input{width:100%;background:none;border:none;border-bottom:1px solid rgba(184,145,60,.2);color:var(--cr);font-family:var(--sans);font-size:16px;font-weight:300;padding:8px 0;outline:none;letter-spacing:.02em;}",
-  ".search-input::placeholder{color:rgba(245,239,227,.2);}",
+  ".mob-search{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(184,145,60,.18);color:var(--cr);font-family:var(--sans);font-size:16px;font-weight:400;padding:10px 0;outline:none;margin-bottom:26px;letter-spacing:.02em;}",
+  ".mob-search::placeholder{color:var(--cream-t);}",
+  ".mob-link{font-family:var(--sans);font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--cream-t);background:none;border:none;cursor:pointer;padding:15px 0;border-bottom:1px solid rgba(184,145,60,.06);text-align:left;transition:color .2s;width:100%;}",
+  ".mob-link:hover,.mob-link.on{color:var(--gold-t);}",
+  ".mob-cta{margin-top:28px;background:var(--gold);color:var(--g);padding:14px;font-family:var(--sans);font-size:12px;letter-spacing:.22em;text-transform:uppercase;border:none;cursor:pointer;width:100%;font-weight:500;}",
+  ".search-drop{position:fixed;top:calc(var(--navh) + var(--bf));left:0;right:0;z-index:8998;background:var(--g);border-bottom:1px solid rgba(184,145,60,.1);padding:14px 52px;animation:slide-in .2s var(--ease);}",
+  ".search-input{width:100%;background:none;border:none;border-bottom:1px solid rgba(184,145,60,.2);color:var(--cr);font-family:var(--sans);font-size:16px;font-weight:400;padding:8px 0;outline:none;letter-spacing:.02em;}",
+  ".search-input::placeholder{color:var(--cream-t);}",
   ".search-results{max-height:48vh;overflow-y:auto;margin-top:10px;}",
   ".search-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:none;border:none;border-bottom:1px solid rgba(184,145,60,.06);width:100%;text-align:left;cursor:pointer;transition:background .15s;}",
   ".search-row:hover{background:rgba(184,145,60,.06);}",
   ".search-thumb{width:38px;height:38px;object-fit:cover;flex-shrink:0;}",
-  ".search-name{font-family:var(--serif);font-size:14px;color:var(--cr);display:block;}",
-  ".search-meta{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);display:block;opacity:.8;margin-top:1px;}",
+  ".search-name{font-family:var(--sans);font-size:14px;color:var(--cr);display:block;}",
+  ".search-meta{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-t);display:block;opacity:.8;margin-top:1px;}",
   ".hero{height:100vh;min-height:580px;background:var(--g);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;}",
   ".hero-l{display:flex;flex-direction:column;justify-content:center;padding:0 72px;z-index:2;align-items:flex-start;}",
-  ".hero-tag{font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;opacity:0;animation:fade-up .9s .3s forwards;}",
+  ".hero-tag{font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-t);margin-bottom:20px;opacity:0;animation:fade-up .9s .3s forwards;}",
   "@keyframes fade-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}",
-  ".hero-title{font-family:var(--serif);font-size:clamp(26px,3.5vw,38px);font-weight:300;line-height:.92;color:var(--cr);margin-bottom:22px;letter-spacing:-.01em;}",
-  ".hero-title em{font-style:italic;color:var(--gold);}",
+  ".hero-title{font-family:var(--serif);font-size:clamp(26px,3.5vw,38px);font-weight:400;line-height:.92;color:var(--cr);margin-bottom:22px;letter-spacing:-.01em;}",
+  ".hero-title em{font-style:italic;color:var(--gold-t);}",
   ".hero-line{display:block;overflow:hidden;}",
   ".hero-line span{display:block;animation:line-up 1.1s var(--ease) both;}",
   ".hero-line:nth-child(1) span{animation-delay:.3s;}",
@@ -707,7 +718,7 @@ const CSS_LINES=[
   ".hero-line:nth-child(3) span{animation-delay:.62s;}",
   "@keyframes line-up{from{transform:translateY(105%)}to{transform:none}}",
   ".hero-rule{width:32px;height:1px;background:var(--gold);margin-bottom:18px;opacity:0;animation:fade-up .8s .78s forwards;}",
-  ".hero-sub{font-size:15px;line-height:2.0;color:rgba(245,239,227,.55);max-width:320px;margin-bottom:36px;opacity:0;animation:fade-up .8s .88s forwards;font-weight:300;}",
+  ".hero-sub{font-size:15px;line-height:2.0;color:var(--cream-t);max-width:320px;margin-bottom:36px;opacity:0;animation:fade-up .8s .88s forwards;font-weight:400;}",
   ".hero-btns{display:flex;gap:10px;flex-wrap:wrap;opacity:0;animation:fade-up .8s 1s forwards;}",
   ".hero-img{display:block;overflow:hidden;position:relative;height:100%;}",
   ".hero-img img{width:100%;height:100%;object-fit:cover;object-position:center center;}",
@@ -715,11 +726,11 @@ const CSS_LINES=[
   ".btn{font-family:var(--sans);font-size:14px;letter-spacing:.02em;text-transform:none;border:none;cursor:pointer;transition:all .28s var(--ease);display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;font-weight:400;}",
   ".btn-gold{background:var(--gold);color:var(--g);padding:12px 26px;}",
   ".btn-gold:hover{background:var(--gold2);box-shadow:0 4px 16px rgba(184,145,60,.2);}",
-  ".btn-ghost{background:transparent;color:rgba(245,239,227,.8);border:1px solid rgba(184,145,60,.25);padding:11px 24px;}",
+  ".btn-ghost{background:transparent;color:var(--cream-t);border:1px solid rgba(184,145,60,.25);padding:11px 24px;}",
   ".btn-ghost:hover{border-color:var(--gold);color:var(--cr);}",
   ".btn-dark{background:var(--g);color:var(--cr);padding:11px 24px;}",
   ".btn-dark:hover{background:var(--g2);}",
-  ".btn-outline-gold{background:none;border:1px solid rgba(184,145,60,.4);color:var(--cr);transition:all .25s;}", ".btn-outline{background:transparent;border:1px solid rgba(184,145,60,.25);color:var(--gold);padding:7px 14px;font-size:13px;}",
+  ".btn-outline-gold{background:none;border:1px solid rgba(184,145,60,.4);color:var(--cr);transition:all .25s;}", ".btn-outline{background:transparent;border:1px solid rgba(184,145,60,.25);color:var(--gold-t);padding:7px 14px;font-size:13px;}",
   ".btn-outline:hover{background:var(--gold);color:var(--g);}",
   ".btn-full{width:100%;justify-content:center;}",
   ".btn:disabled{opacity:.22;pointer-events:none;}",
@@ -727,9 +738,9 @@ const CSS_LINES=[
   "@keyframes page-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}",
   ".page-header{background:var(--g);padding:72px 72px 44px;position:relative;overflow:hidden;}",
   ".page-header::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(184,145,60,.04),transparent 60%);pointer-events:none;}",
-  ".page-header-tag{font-size:12px;letter-spacing:.44em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px;}",
-  ".page-header-title{font-family:var(--serif);font-size:clamp(18px,2.8vw,26px);font-weight:300;color:var(--cr);line-height:1.03;}",
-  ".page-header-sub{font-size:16px;color:rgba(245,239,227,.44);line-height:1.8;margin-top:10px;max-width:440px;font-weight:300;}",
+  ".page-header-tag{font-size:12px;letter-spacing:.44em;text-transform:uppercase;color:var(--gold-t);display:block;margin-bottom:10px;}",
+  ".page-header-title{font-family:var(--serif);font-size:clamp(18px,2.8vw,26px);font-weight:400;color:var(--cr);line-height:1.03;}",
+  ".page-header-sub{font-size:16px;color:var(--cream-t);line-height:1.8;margin-top:10px;max-width:440px;font-weight:400;}",
   ".section{padding:72px 72px;}",
   ".arr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}",
   "@media(max-width:680px){.arr-grid{grid-template-columns:1fr;gap:16px;}.arr-grid .arr-card{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:center;}.arr-grid .arr-cap{margin:0!important;font-size:15px!important;}}",
@@ -740,13 +751,13 @@ const CSS_LINES=[
   ".section-emerald{padding:72px 72px;background:#062318;color:var(--cr);}",
   ".section-dark2{padding:72px 72px;background:var(--g2);}",
   ".sec-label{font-size:13px;letter-spacing:.44em;text-transform:uppercase;display:block;margin-bottom:9px;}",
-  ".sec-label-dark{color:var(--gold);}",
-  ".sec-label-light{color:var(--gold);opacity:1;}",
-  ".sec-title{font-family:var(--serif);font-size:clamp(16px,2.2vw,22px);font-weight:300;line-height:1.06;}",
+  ".sec-label-dark{color:var(--gold-t);}",
+  ".sec-label-light{color:var(--gold-t);opacity:1;}",
+  ".sec-title{font-family:var(--serif);font-size:clamp(16px,2.2vw,22px);font-weight:400;line-height:1.06;}",
   ".sec-title-dark{color:var(--cr);}",
   ".sec-title-light{color:var(--ink);}",
   ".sec-rule{display:none;}",
-  ".stick-tabs{position:sticky;top:calc(64px + var(--bf));z-index:100;}",
+  ".stick-tabs{position:sticky;top:calc(var(--navh) + var(--bf));z-index:100;}",
   ".sec-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px;}",
   ".bespoke-panel{position:relative;max-width:820px;margin:0 auto;padding:76px 64px;overflow:hidden;border:1px solid rgba(184,145,60,.28);background:var(--g);text-align:center;}",
   ".bespoke-corner{position:absolute;width:20px;height:20px;border:1px solid var(--gold);opacity:.6;}",
@@ -761,7 +772,7 @@ const CSS_LINES=[
   ".pc:hover{box-shadow:0 12px 40px rgba(6,35,24,.1);}",
   ".pc-img{aspect-ratio:1/0.78;overflow:hidden;position:relative;background:var(--cr2);flex-shrink:0;}",
   ".pc-img img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;transition:transform .6s cubic-bezier(.16,1,.3,1);}",".pc:hover .pc-img img{transform:scale(1.04);}",
-  ".pc-badge{position:absolute;top:11px;left:11px;z-index:3;font-size:7.5px;letter-spacing:.18em;text-transform:uppercase;padding:3px 9px;}",
+  ".pc-badge{position:absolute;top:11px;left:11px;z-index:3;font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:3px 9px;}",
   ".badge-new{background:var(--gold);color:var(--g);}",
   ".pc-ov{position:absolute;inset:0;background:rgba(6,35,24,.44);opacity:0;transition:opacity .34s;display:flex;align-items:center;justify-content:center;}",
   ".pc-arrow{display:flex;position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(6,35,24,.55);border:none;color:#f5efe3;align-items:center;justify-content:center;cursor:pointer;font-size:14px;z-index:4;transition:opacity .2s,background .2s;}",
@@ -773,46 +784,46 @@ const CSS_LINES=[
   "@media(max-width:1023px){.pc-arrow{display:none!important;}}",
   ".pc:hover .pc-ov{opacity:1;}",
   ".pc-body{padding:16px 16px 16px;display:flex;flex-direction:column;flex:1;}",
-  ".pc-stones{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;display:block;}",
+  ".pc-stones{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-t);margin-bottom:5px;display:block;}",
   ".pc-name{font-family:var(--serif);font-size:19px;font-weight:400;color:var(--ink);margin-bottom:4px;line-height:1.2;}",
-  ".pc-price{font-family:var(--serif);font-size:16px;color:var(--ink2);margin-bottom:9px;}",
+  ".pc-price{font-family:var(--sans);font-size:16px;color:var(--ink2);margin-bottom:9px;}",
   ".pc-care{font-size:13px;color:var(--ink3);line-height:1.6;border-top:1px solid rgba(26,18,10,.08);padding-top:7px;margin-bottom:10px;}",
   ".pc-actions{display:flex;align-items:center;justify-content:space-between;gap:6px;}",
-  ".pc-add{font-family:var(--sans);font-size:12px;letter-spacing:.02em;text-transform:none;background:none;border:1px solid rgba(184,145,60,.24);color:var(--gold);padding:7px 12px;cursor:pointer;transition:all .22s;;margin-top:auto;}",
+  ".pc-add{font-family:var(--sans);font-size:12px;letter-spacing:.02em;text-transform:none;background:none;border:1px solid rgba(184,145,60,.24);color:var(--gold-t);padding:7px 12px;cursor:pointer;transition:all .22s;;margin-top:auto;}",
   ".pc-add:hover{background:var(--gold);color:var(--g);}",
   ".stone-swap-box{background:var(--cr);border:1px solid rgba(184,145,60,.16);padding:11px 13px;margin:10px 0;}",
-  ".stone-swap-label{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px;}",
+  ".stone-swap-label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-t);display:block;margin-bottom:6px;}",
   ".stone-swap-select{width:100%;background:var(--cr);border:none;border-bottom:1px solid rgba(184,145,60,.22);color:var(--ink);font-family:var(--sans);font-size:16px;padding:6px 0;outline:none;appearance:none;}",
   ".inspiration-note{font-size:13px;color:var(--ink3);font-style:italic;line-height:1.75;padding:9px 12px;border-left:2px solid rgba(184,145,60,.2);background:var(--cr);margin:8px 0;}",
   ".filter-bar{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:26px;padding-bottom:13px;border-bottom:1px solid rgba(26,18,10,.09);}",
   ".filter-chip{font-family:var(--sans);font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:transparent;border:1px solid rgba(26,18,10,.14);color:var(--ink3);padding:5px 12px;cursor:pointer;transition:all .18s;}",
-  ".filter-chip:hover{border-color:var(--gold);color:var(--gold);}",
+  ".filter-chip:hover{border-color:var(--gold);color:var(--gold-t);}",
   ".filter-chip.on{background:var(--gold);color:var(--g);border-color:var(--gold);}",
   ".how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;}",
   ".how-step{padding:26px 22px;border-top:1px solid rgba(184,145,60,.1);transition:border-top-color .28s;}",
   ".how-step:hover{border-top-color:var(--gold);}",
-  ".how-num{font-family:var(--serif);font-size:30px;color:rgba(184,145,60,.14);margin-bottom:11px;line-height:1;}",
-  ".how-title{font-family:var(--serif);font-size:14px;color:var(--cr);margin-bottom:6px;}",
-  ".how-desc{font-size:13px;color:rgba(245,239,227,.4);line-height:1.82;font-weight:300;}",
+  ".how-num{font-family:var(--serif);font-size:30px;color:var(--gold-t);margin-bottom:11px;line-height:1;}",
+  ".how-title{font-family:var(--sans);font-size:14px;color:var(--cr);margin-bottom:6px;}",
+  ".how-desc{font-size:13px;color:var(--cream-t);line-height:1.82;font-weight:400;}",
   ".promise-strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(26,18,10,.08);border-bottom:1px solid rgba(26,18,10,.08);}",
   ".promise-item{padding:22px 20px;border-right:1px solid rgba(26,18,10,.08);}",
   ".promise-item:last-child{border-right:none;}",
-  ".promise-title{font-family:var(--serif);font-size:14px;color:var(--ink);margin-bottom:4px;}",
-  ".promise-sub{font-size:14px;color:var(--ink3);line-height:1.65;font-weight:300;}",
+  ".promise-title{font-family:var(--sans);font-size:14px;color:var(--ink);margin-bottom:4px;}",
+  ".promise-sub{font-size:14px;color:var(--ink3);line-height:1.65;font-weight:400;}",
   ".stone-card{background:var(--cr2);padding:24px 22px;position:relative;max-width:275px;}",
   ".stone-card::before{content:'';position:absolute;top:-4px;left:-4px;right:4px;bottom:4px;border:1px solid rgba(184,145,60,.1);}",
   ".stone-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;padding-bottom:11px;border-bottom:1px solid rgba(26,18,10,.09);}",
-  ".stone-card-brand{font-family:var(--serif);font-size:14px;color:var(--ink);}",
-  ".stone-card-mark{font-size:13px;color:var(--gold);letter-spacing:.2em;}",
+  ".stone-card-brand{font-family:var(--sans);font-size:14px;color:var(--ink);}",
+  ".stone-card-mark{font-size:13px;color:var(--gold-t);letter-spacing:.2em;}",
   ".stone-card-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(26,18,10,.05);}",
-  ".stone-card-key{font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);}",
-  ".stone-card-val{font-size:14px;color:var(--ink);text-align:right;max-width:55%;font-weight:300;}",
-  ".stone-card-foot{margin-top:11px;padding-top:10px;font-family:var(--serif);font-style:italic;font-size:14px;color:var(--gold);text-align:center;opacity:.78;}",
+  ".stone-card-key{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);}",
+  ".stone-card-val{font-size:14px;color:var(--ink);text-align:right;max-width:55%;font-weight:400;}",
+  ".stone-card-foot{margin-top:11px;padding-top:10px;font-family:var(--serif);font-style:italic;font-size:14px;color:var(--gold-t);text-align:center;opacity:.78;}",
   ".detail-layout{display:grid;grid-template-columns:1fr 1fr;overflow:visible;}",
   ".detail-media{background:var(--cr2);position:relative;overflow:hidden;min-height:400px;}",
   ".detail-img-wrap{width:100%;height:100%;min-height:480px;position:relative;}",
   "@media(min-width:681px){.detail-media{align-self:start;position:sticky;top:calc(112px + var(--bf));height:min(calc(100vh - 130px),760px);min-height:440px;}.detail-media .detail-img-wrap{min-height:0;}}",
-  ".detail-type{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block;}",
+  ".detail-type{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-t);margin-bottom:10px;display:block;}",
   ".detail-care{background:var(--cr2);padding:14px 16px;border-top:1px solid rgba(26,18,10,.08);margin-top:auto;}",
   ".size-btn{padding:8px 20px;font-family:var(--sans);font-size:13px;letter-spacing:.14em;text-transform:uppercase;background:transparent;border:1px solid rgba(26,18,10,.2);cursor:pointer;color:var(--ink3);transition:all .2s;}",
   ".size-btn:hover,.size-btn.active{background:var(--g);color:var(--cr);border-color:var(--g);}",
@@ -820,31 +831,31 @@ const CSS_LINES=[
   ".detail-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:4;}",
   ".detail-dot{width:5px;height:5px;border-radius:50%;border:none;cursor:pointer;padding:0;transition:background .2s,transform .2s;}",
   ".detail-dot.on{background:var(--gold);width:14px;}",
-  ".detail-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(6,35,24,.45);backdrop-filter:blur(8px);color:var(--gold);border:none;cursor:pointer;width:34px;height:34px;font-size:16px;display:flex;align-items:center;justify-content:center;z-index:5;transition:background .2s;}",
+  ".detail-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(6,35,24,.45);backdrop-filter:blur(8px);color:var(--gold-t);border:none;cursor:pointer;width:34px;height:34px;font-size:16px;display:flex;align-items:center;justify-content:center;z-index:5;transition:background .2s;}",
   ".detail-arrow:hover{background:rgba(6,35,24,.78);}",
   ".detail-prev{left:11px;}",
   ".detail-next{right:11px;}",
   ".detail-info{padding:24px 32px 36px;display:flex;flex-direction:column;background:var(--cr);overflow:visible;}",
-  ".detail-tag{font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:9px;}",
-  ".detail-name{font-family:var(--serif);font-size:clamp(18px,2vw,26px);font-weight:300;line-height:1.05;margin-bottom:4px;color:var(--ink);}",
-  ".detail-price{font-family:var(--serif);font-size:16px;margin-bottom:14px;color:var(--ink);}",
-  ".detail-desc{font-size:16px;color:var(--ink2);line-height:1.8;margin-bottom:12px;font-weight:300;}",
+  ".detail-tag{font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-t);margin-bottom:9px;}",
+  ".detail-name{font-family:var(--serif);font-size:clamp(18px,2vw,26px);font-weight:400;line-height:1.05;margin-bottom:4px;color:var(--ink);}",
+  ".detail-price{font-family:var(--sans);font-size:16px;margin-bottom:14px;color:var(--ink);}",
+  ".detail-desc{font-size:16px;color:var(--ink2);line-height:1.8;margin-bottom:12px;font-weight:400;}",
   ".detail-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:11px;}",
   ".detail-tag-chip{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--cr2);padding:4px 10px;border:1px solid rgba(26,18,10,.1);}",
   ".detail-meta-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(26,18,10,.07);font-size:14px;}",
-  ".detail-meta-key{color:var(--ink3);font-weight:300;}",
+  ".detail-meta-key{color:var(--ink3);font-weight:400;}",
   ".detail-meta-val{color:var(--ink);}",
   ".detail-care-box{background:var(--cr2);padding:12px 14px;margin:12px 0;border-left:2px solid var(--gold);}",
-  ".detail-care-label{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}",
-  ".detail-care-text{font-size:14px;color:var(--ink3);line-height:1.82;font-weight:300;}",
+  ".detail-care-label{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-t);margin-bottom:4px;}",
+  ".detail-care-text{font-size:14px;color:var(--ink3);line-height:1.82;font-weight:400;}",
   ".detail-add{flex:1;padding:13px;font-family:var(--sans);font-size:13px;letter-spacing:.02em;text-transform:none;background:var(--g);color:var(--cr);border:none;cursor:pointer;transition:background .28s;}",
   ".detail-add:hover{background:var(--gold);color:var(--g);}",
-  ".cart-overlay{position:fixed;z-index:9400;top:calc(64px + var(--bf));left:0;right:0;bottom:0;background:rgba(3,15,9,.7);animation:fade-in .22s;}",
+  ".cart-overlay{position:fixed;z-index:9400;top:calc(var(--navh) + var(--bf));left:0;right:0;bottom:0;background:rgba(3,15,9,.7);animation:fade-in .22s;}",
   "@keyframes fade-in{from{opacity:0}to{opacity:1}}",
-  ".cart-drawer{position:fixed;z-index:9500;top:calc(64px + var(--bf));right:0;bottom:0;width:390px;background:var(--cr);overflow-y:auto;display:flex;flex-direction:column;animation:slide-right .38s var(--ease);box-shadow:-12px 0 40px rgba(6,35,24,.18);}",
+  ".cart-drawer{position:fixed;z-index:9500;top:calc(var(--navh) + var(--bf));right:0;bottom:0;width:390px;background:var(--cr);overflow-y:auto;display:flex;flex-direction:column;animation:slide-right .38s var(--ease);box-shadow:-12px 0 40px rgba(6,35,24,.18);}",
   "@keyframes slide-right{from{transform:translateX(100%)}to{transform:none}}",
   ".cart-head{padding:18px 26px 14px;border-bottom:1px solid rgba(26,18,10,.09);display:flex;align-items:center;justify-content:space-between;}",
-  ".cart-title{font-family:var(--serif);font-size:16px;font-weight:300;color:var(--ink);}",
+  ".cart-title{font-family:var(--serif);font-size:16px;font-weight:400;color:var(--ink);}",
   ".cart-close{background:none;border:none;color:var(--ink3);cursor:pointer;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:15px;transition:color .2s;;min-width:36px;min-height:36px;display:flex;align-items:center;justify-content:center;}",
   ".cart-close:hover{color:var(--ink);}",
   ".cart-items{flex:1;overflow-y:auto;padding:16px 26px;display:flex;flex-direction:column;gap:13px;}",
@@ -855,19 +866,19 @@ const CSS_LINES=[
   ".cart-item-img img{width:100%;height:100%;object-fit:cover;display:block;}",
   ".cart-item-info{flex:1;}",
   ".cart-item-name{font-family:var(--serif);font-size:clamp(14px,3.5vw,15px);color:var(--ink);margin-bottom:2px;}",
-  ".cart-item-stone{font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;opacity:.82;}",
+  ".cart-item-stone{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-t);margin-bottom:8px;opacity:.82;}",
   ".cart-item-foot{display:flex;align-items:center;justify-content:space-between;}",
-  ".cart-item-price{font-family:var(--serif);font-size:15px;color:var(--ink);}",
+  ".cart-item-price{font-family:var(--sans);font-size:15px;color:var(--ink);}",
   ".qty-ctrl{display:flex;align-items:center;gap:6px;}",
   ".qty-btn{width:20px;height:20px;border:1px solid rgba(26,18,10,.13);background:none;color:var(--ink3);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .18s;}",
-  ".qty-btn:hover{border-color:var(--gold);color:var(--gold);}",
+  ".qty-btn:hover{border-color:var(--gold);color:var(--gold-t);}",
   ".qty-num{font-size:14px;color:var(--ink);width:15px;text-align:center;}",
   ".cart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:140px;gap:9px;}",
   ".cart-footer{padding:12px 22px 20px;border-top:1px solid rgba(26,18,10,.08);}",
   ".cart-foot{padding:14px 26px 22px;border-top:1px solid rgba(26,18,10,.08);}",
   ".cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}",
   ".cart-total-label{font-size:15px;letter-spacing:.02em;color:var(--ink);font-weight:500;}",
-  ".cart-total-val{font-family:var(--serif);font-size:16px;color:var(--ink);}",
+  ".cart-total-val{font-family:var(--sans);font-size:16px;color:var(--ink);}",
   ".cart-note{font-size:13px;color:var(--ink3);margin-bottom:10px;line-height:1.7;}",
   ".cart-checkout-btn{width:100%;padding:13px;font-family:var(--sans);font-size:13px;letter-spacing:.02em;text-transform:none;uppercase;background:var(--g);color:var(--cr);border:none;cursor:pointer;transition:background .28s;}",
   ".cart-checkout-btn:hover{background:var(--gold);color:var(--g);}",
@@ -876,7 +887,7 @@ const CSS_LINES=[
   "@keyframes scale-in{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}",
   ".modal-sm{max-width:400px;}",
   ".modal-head{padding:20px 26px 16px;border-bottom:1px solid rgba(26,18,10,.09);display:flex;justify-content:space-between;align-items:flex-start;}",
-  ".modal-title{font-family:var(--serif);font-size:16px;font-weight:300;color:var(--ink);}",
+  ".modal-title{font-family:var(--serif);font-size:16px;font-weight:400;color:var(--ink);}",
   ".modal-close{background:none;border:none;color:var(--ink3);cursor:pointer;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:15px;}",
   ".modal-body{padding:20px 26px;}",
   ".order-summary{background:var(--cr2);padding:13px 15px;margin-bottom:15px;}",
@@ -884,10 +895,10 @@ const CSS_LINES=[
   ".order-row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px;color:var(--ink);}",
   ".order-total-row{display:flex;justify-content:space-between;padding-top:8px;margin-top:5px;border-top:1px solid rgba(26,18,10,.1);}",
   ".order-total-label{font-size:16px;font-weight:500;letter-spacing:.02em;color:var(--ink);}",
-  ".order-total-val{font-family:var(--serif);font-size:16px;color:var(--ink);}",
+  ".order-total-val{font-family:var(--sans);font-size:16px;color:var(--ink);}",
   ".field{margin-bottom:12px;}",
   ".field-label{font-size:12px;letter-spacing:.01em;text-transform:none;color:var(--ink3);display:block;margin-bottom:4px;}",
-  ".field-input,.field-select,.field-textarea{font-family:var(--sans);font-size:16px;font-weight:300;background:var(--cr2);border:none;border-bottom:1px solid rgba(26,18,10,.14);color:var(--ink);padding:8px 0;outline:none;width:100%;transition:border-color .2s;}",
+  ".field-input,.field-select,.field-textarea{font-family:var(--sans);font-size:16px;font-weight:400;background:var(--cr2);border:none;border-bottom:1px solid rgba(26,18,10,.14);color:var(--ink);padding:8px 0;outline:none;width:100%;transition:border-color .2s;}",
   ".field-input:focus,.field-select:focus,.field-textarea:focus{border-bottom-color:var(--gold);}",
   ".field-textarea{min-height:80px;resize:vertical;padding:8px;border:1px solid rgba(26,18,10,.12);background:var(--cr2);}",
   ".field-select{appearance:none;background:var(--cr2);padding:8px;}",
@@ -904,10 +915,10 @@ const CSS_LINES=[
   ".pay-tabs{display:flex;border:1px solid rgba(26,18,10,.12);margin-bottom:14px;}",
   ".pay-tab{flex:1;padding:10px 5px;font-family:var(--sans);font-size:12px;letter-spacing:.01em;text-transform:none;background:transparent;border:none;border-right:1px solid rgba(26,18,10,.1);cursor:pointer;transition:all .2s;color:var(--ink3);}",
   ".pay-tab:last-child{border-right:none;}",
-  ".pay-tab.on{background:var(--g);color:var(--gold);}",
+  ".pay-tab.on{background:var(--g);color:var(--gold-t);}",
   ".pay-box{background:var(--cr2);padding:13px 15px;margin-bottom:13px;}",
   ".pay-box p{font-size:14px;color:var(--ink3);line-height:1.78;}",
-  ".submit-btn{width:100%;padding:13px;font-family:var(--sans);font-size:8.5px;letter-spacing:.19em;text-transform:uppercase;background:var(--g);color:var(--cr);border:none;cursor:pointer;transition:background .28s;margin-top:5px;}",
+  ".submit-btn{width:100%;padding:13px;font-family:var(--sans);font-size:12px;letter-spacing:.19em;text-transform:uppercase;background:var(--g);color:var(--cr);border:none;cursor:pointer;transition:background .28s;margin-top:5px;}",
   ".submit-btn:hover{background:var(--gold);color:var(--g);}",
   ".confirm-logo{display:flex;justify-content:center;padding:22px 0 16px;border-bottom:1px solid rgba(26,18,10,.08);margin-bottom:16px;}",
   ".confirm-logo img{height:60px;width:auto;object-fit:contain;}",
@@ -915,23 +926,23 @@ const CSS_LINES=[
   ".confirm-ref-num{font-family:var(--serif);font-size:20px;color:var(--ink);letter-spacing:.05em;}",
   ".confirm-ref-label{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-top:3px;}",
   ".confirm-section{background:var(--cr2);padding:13px 15px;margin-bottom:10px;}",
-  ".confirm-section-title{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid rgba(26,18,10,.09);}",
+  ".confirm-section-title{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-t);margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid rgba(26,18,10,.09);}",
   ".confirm-row{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;border-bottom:1px solid rgba(26,18,10,.05);}",
   ".confirm-row:last-child{border-bottom:none;}",
-  ".confirm-key{color:var(--ink3);font-weight:300;}",
+  ".confirm-key{color:var(--ink3);font-weight:400;}",
   ".confirm-val{color:var(--ink);text-align:right;max-width:58%;}",
   ".confirm-total-block{background:var(--g);padding:12px 15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}",
-  ".confirm-total-label{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,239,227,.48);}",
-  ".confirm-total-val{font-family:var(--serif);font-size:24px;color:var(--gold);}",
+  ".confirm-total-label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-t);}",
+  ".confirm-total-val{font-family:var(--serif);font-size:24px;color:var(--gold-t);}",
   ".confirm-deposit-block{background:rgba(184,145,60,.08);border:1px solid rgba(184,145,60,.18);padding:12px 15px;margin-bottom:10px;}",
-  ".confirm-deposit-title{font-size:7.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}",
+  ".confirm-deposit-title{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-t);margin-bottom:8px;}",
   ".confirm-deposit-row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px;}",
   ".confirm-deposit-key{color:var(--ink3);}",
-  ".confirm-deposit-val{font-family:var(--serif);font-size:16px;color:var(--ink);}",
+  ".confirm-deposit-val{font-family:var(--sans);font-size:16px;color:var(--ink);}",
   ".pkg-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px;}",
   ".pkg-option{border:1px solid rgba(26,18,10,.12);background:var(--cr2);cursor:pointer;padding:12px;text-align:left;transition:border-color .2s;}",
   ".pkg-option.sel{border-color:var(--gold);}",
-  ".pkg-option-name{font-family:var(--serif);font-size:15px;color:var(--ink);display:block;margin-bottom:2px;}",
+  ".pkg-option-name{font-family:var(--sans);font-size:15px;color:var(--ink);display:block;margin-bottom:2px;}",
   ".pkg-option-note{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);}",
   ".toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--g);color:var(--cr);padding:11px 18px;z-index:9999;font-size:14px;letter-spacing:.08em;display:flex;align-items:center;gap:8px;box-shadow:0 6px 24px rgba(6,35,24,.22);animation:toast-up .28s var(--ease);}",
   "@keyframes toast-up{from{opacity:0;transform:translate(-50%,9px)}to{opacity:1;transform:translate(-50%,0)}}",
@@ -939,29 +950,29 @@ const CSS_LINES=[
   ".footer{background:var(--g);padding:52px 72px 26px;}",
   ".footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:36px;}",
   ".footer-brand-logo{height:30px;width:auto;object-fit:contain;filter:brightness(0) invert(1);opacity:.75;display:block;margin-bottom:11px;}",
-  ".footer-brand-text{font-size:15px;color:rgba(245,239,227,.42);line-height:1.9;max-width:185px;font-weight:300;}",
-  ".footer-col-title{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;opacity:1;}",
-  ".footer-link{display:block;font-size:clamp(13px,3.2vw,14px);color:rgba(245,239,227,.58);background:none;border:none;text-align:left;cursor:pointer;margin-bottom:9px;transition:color .2s;text-decoration:none;font-weight:300;}",
-  ".footer-link:hover{color:rgba(245,239,227,.9);}",
+  ".footer-brand-text{font-size:15px;color:var(--cream-t);line-height:1.9;max-width:185px;font-weight:400;}",
+  ".footer-col-title{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-t);margin-bottom:14px;opacity:1;}",
+  ".footer-link{display:block;font-size:clamp(13px,3.2vw,14px);color:var(--cream-t);background:none;border:none;text-align:left;cursor:pointer;margin-bottom:9px;transition:color .2s;text-decoration:none;font-weight:400;}",
+  ".footer-link:hover{color:var(--cream-t);}",
   ".footer-bottom{border-top:1px solid rgba(184,145,60,.07);padding-top:16px;display:flex;justify-content:space-between;align-items:center;}",
-  ".footer-copy{font-size:13px;color:rgba(245,239,227,.35);letter-spacing:.06em;}",
-  ".footer-tagline{font-size:13px;color:rgba(245,239,227,.3);font-family:var(--serif);font-style:italic;}",
+  ".footer-copy{font-size:13px;color:var(--cream-t);letter-spacing:.06em;}",
+  ".footer-tagline{font-size:13px;color:var(--cream-t);font-family:var(--serif);font-style:italic;}",
   ".story-split{background:var(--g);display:grid;grid-template-columns:1fr 1fr;min-height:80vh;}",
   ".story-left{padding:88px 72px;display:flex;flex-direction:column;justify-content:center;}",
   ".story-right{display:flex;align-items:center;justify-content:center;padding:52px;border-left:1px solid rgba(184,145,60,.07);}",
   ".timeline-row{display:grid;grid-template-columns:42px 1fr;gap:10px;padding:13px 0;border-bottom:1px solid rgba(184,145,60,.07);}",
-  ".timeline-num{font-family:var(--serif);font-size:30px;font-weight:300;color:rgba(184,145,60,.55);line-height:1;}",
-  ".timeline-title{font-family:var(--serif);font-size:16px;color:var(--cr);margin-bottom:3px;font-weight:400;}",
-  ".timeline-sub{font-size:14px;color:rgba(245,239,227,.62);line-height:1.82;font-weight:300;}",
+  ".timeline-num{font-family:var(--serif);font-size:30px;font-weight:400;color:var(--gold-t);line-height:1;}",
+  ".timeline-title{font-family:var(--sans);font-size:16px;color:var(--cr);margin-bottom:3px;font-weight:400;}",
+  ".timeline-sub{font-size:14px;color:var(--cream-t);line-height:1.82;font-weight:400;}",
   ".story-mid{display:grid;grid-template-columns:1fr 1fr;}",
   ".story-dark{background:var(--g);padding:68px 72px;display:flex;flex-direction:column;justify-content:center;}",
   ".story-light{background:var(--cr2);display:flex;align-items:center;justify-content:center;padding:52px;}",
-  ".blockquote{border-left:2px solid rgba(184,145,60,.3);padding-left:16px;font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.65;color:rgba(245,239,227,.8);margin-top:26px;}",
+  ".blockquote{border-left:2px solid rgba(184,145,60,.3);padding-left:16px;font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.65;color:var(--cream-t);margin-top:26px;}",
   ".contact-split{display:grid;grid-template-columns:1fr 1fr;}",
   ".contact-dark{background:var(--g);padding:76px 72px;display:flex;flex-direction:column;justify-content:center;}",
   ".contact-light{background:var(--cr2);padding:76px 72px;}",
-  ".contact-label{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;opacity:.82;}",
-  ".contact-val{font-size:16px;color:rgba(245,239,227,.9);margin-bottom:18px;font-weight:300;}",
+  ".contact-label{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-t);margin-bottom:3px;opacity:.82;}",
+  ".contact-val{font-size:16px;color:var(--cream-t);margin-bottom:18px;font-weight:400;}",
   ".contact-link{color:inherit;text-decoration:underline;text-decoration-color:rgba(184,145,60,.7);text-underline-offset:4px;display:inline-block;padding:6px 0;}",
   ".customize-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}",
   ".stone-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;}",
@@ -969,37 +980,38 @@ const CSS_LINES=[
   ".stone-pill:hover{border-color:rgba(184,145,60,.35);}",
   ".stone-pill.picked{background:var(--gold);border-color:var(--gold);}",
   ".stone-pill-name{font-size:13px;color:var(--ink3);}",
-  ".stone-pill.picked .stone-pill-name{color:var(--gold);}",
-  ".stone-pill-meaning{font-size:6.5px;color:var(--ink3);opacity:.6;}",
-  ".stone-pill.picked .stone-pill-meaning{color:rgba(184,145,60,.44);}",
+  ".stone-pill.picked .stone-pill-name{color:var(--gold-t);}",
+  ".stone-pill-meaning{font-size:12px;color:var(--ink3);opacity:.6;}",
+  ".stone-pill.picked .stone-pill-meaning{color:var(--gold-t);}",
   ".estimate-box{background:var(--g);padding:22px 20px;margin-bottom:14px;border-left:2px solid var(--gold);}",
   ".estimate-row{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid rgba(245,239,227,.08);}",
-  ".estimate-key{color:var(--ink3);font-weight:300;}",
+  ".estimate-key{color:var(--ink3);font-weight:400;}",
   ".estimate-val{color:var(--ink);}",
   ".estimate-total{display:flex;justify-content:space-between;align-items:center;margin-top:10px;}",
   ".estimate-total-val{font-family:var(--serif);font-size:24px;color:var(--ink);}",
   ".craft-note{background:var(--cr3);padding:10px 12px;margin-top:10px;}",
-  ".craft-note p{font-size:14px;color:var(--ink3);line-height:1.82;font-weight:300;}",
+  ".craft-note p{font-size:14px;color:var(--ink3);line-height:1.82;font-weight:400;}",
   ".success-block{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44vh;gap:14px;text-align:center;padding:40px;}",
-  ".success-icon{font-family:var(--serif);font-size:40px;color:var(--gold);}",
-  ".success-title{font-family:var(--serif);font-size:26px;font-weight:300;color:var(--ink);}",
+  ".success-icon{font-family:var(--serif);font-size:40px;color:var(--gold-t);}",
+  ".success-title{font-family:var(--serif);font-size:26px;font-weight:400;color:var(--ink);}",
   ".care-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch;}",
   ".care-step{background:#062318;padding:22px 18px;border-top:2px solid rgba(184,145,60,.3);display:flex;flex-direction:column;transition:border-top-color .28s,transform .35s var(--ease);}",
   ".care-step:hover{border-top-color:var(--gold);background:#041a0f;}",
-  ".care-step-icon{font-family:var(--serif);font-size:15px;color:var(--gold);margin-bottom:9px;opacity:.6;}",
+  ".care-step-icon{font-family:var(--sans);font-size:15px;color:var(--gold-t);margin-bottom:9px;opacity:.6;}",
   ".care-step-title{font-family:var(--serif);font-size:19px;color:#f5efe3;margin-bottom:6px;}",
-  ".care-step-text{font-size:15px;color:rgba(245,239,227,.82);line-height:1.75;font-weight:300;}",
+  ".care-step-text{font-size:15px;color:var(--cream-t);line-height:1.75;font-weight:400;}",
   "@media(max-width:1024px){",
   ".nav-links{display:none!important;}",
   
+  ":root{--navh:56px;}",
   ".nav{padding:0 12px;height:56px;}",
   ".nav-logo-img{height:34px !important;max-width:110px !important;}",
   ".nav-icon{width:36px;height:36px;}",
-  ".nav-cart{padding:7px 10px;font-size:10px;letter-spacing:.1em;}",
-  ".search-drop{top:calc(56px + var(--bf));}",
-  ".mob-menu{top:calc(56px + var(--bf));}",
-  ".cart-overlay,.cart-drawer{top:calc(56px + var(--bf));}",
-  ".stick-tabs{position:sticky;top:calc(56px + var(--bf));z-index:100;}",
+  ".nav-cart{padding:7px 10px;font-size:12px;letter-spacing:.1em;}",
+  ".search-drop{top:calc(var(--navh) + var(--bf));}",
+  ".mob-menu{top:calc(var(--navh) + var(--bf));}",
+  ".cart-overlay,.cart-drawer{top:calc(var(--navh) + var(--bf));}",
+  ".stick-tabs{position:sticky;top:calc(var(--navh) + var(--bf));z-index:100;}",
   ".hero{grid-template-columns:1fr;height:auto;min-height:0;}",
   ".hero-l{padding:76px 16px 28px;}",
   ".hero-img{display:block;overflow:hidden;position:relative;height:64vw;min-height:320px;max-height:460px;}",
@@ -1025,9 +1037,9 @@ const CSS_LINES=[
   /*  MOBILE TEXT SIZES  */
   ".hero-title{font-size:clamp(38px,10vw,62px);}",
   ".hero-tag{font-size:12px;letter-spacing:.28em;margin-bottom:22px;}",
-  ".hero-sub{font-size:15px;line-height:1.85;color:rgba(245,239,227,.6);max-width:360px;}",
+  ".hero-sub{font-size:15px;line-height:1.85;color:var(--cream-t);max-width:360px;}",
   ".page-header-title{font-size:clamp(26px,7vw,40px);}",
-  ".page-header-tag{font-size:11px;letter-spacing:.3em;}",
+  ".page-header-tag{font-size:12px;letter-spacing:.3em;}",
   ".page-header-sub{font-size:16px;line-height:1.8;}",
   ".pc-name{font-size:17px;}",
   ".pc-price{font-size:15px;}",
@@ -1036,9 +1048,49 @@ const CSS_LINES=[
   ".detail-desc{font-size:14px;}",
   ".field-label{font-size:12px;letter-spacing:.12em;}",
   ".field-input,.field-textarea,.field-select{font-size:16px;padding:11px 14px;}",
-  ".submit-btn{font-size:11px;padding:14px;letter-spacing:.18em;}",
+  ".submit-btn{font-size:12px;padding:14px;letter-spacing:.18em;}",
   ".cart-item-name{font-size:13px;}",
-  "input,textarea,select{font-size:16px !important;-webkit-text-size-adjust:100%;}"
+  "input,textarea,select{font-size:16px !important;-webkit-text-size-adjust:100%;}",
+  "}",
+  "/* ---- design layer: one set of shared styles ---- */",
+  "html{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1,'kern' 1;-webkit-text-size-adjust:100%;}",
+  "body{font-family:var(--sans);font-size:16px;line-height:1.6;font-weight:400;color:var(--ink);}",
+  "button,input,select,textarea,summary{font-family:var(--sans);font-feature-settings:'lnum' 1;font-variant-numeric:lining-nums;}",
+  "input,select,textarea{font-size:16px!important;}",
+  "input[type=checkbox],input[type=radio]{font-size:inherit!important;}",
+  "h1,h2,h3,.hero-title,.page-header-title,.sec-title,.pc-name,.detail-name,.cart-title,.modal-title,.cart-item-name{font-family:var(--serif);font-feature-settings:'lnum' 1;}",
+  ".pc-name,.cart-title,.modal-title,.cart-item-name{font-weight:500;}",
+  ".hero-title{font-size:40px;font-weight:400;line-height:1.05;}",
+  ".page-header-title{font-size:34px;font-weight:400;line-height:1.1;}",
+  ".sec-title{font-size:28px;font-weight:400;line-height:1.15;}",
+  ".pc-name{font-size:22px;line-height:1.2;}",
+  ".detail-name{font-size:32px;font-weight:400;line-height:1.1;}",
+  ".pc-price,.detail-price,.order-total-val{font-family:var(--sans);font-size:17px;font-weight:500;white-space:nowrap;}",
+  ".page-header-tag,.sec-label,.detail-tag,.hero-tag,.pc-stones,.field-label,.contact-label,.step-label{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.12em;}",
+  ".page-header-sub,.hero-sub{font-size:16px;line-height:1.6;}",
+  ".page-header,.section-cream,.section-dark,.section-dark2{padding-left:var(--edge);padding-right:var(--edge);}",
+  ".section-cream,.section-dark,.section-dark2{padding-top:var(--sect);padding-bottom:var(--sect);}",
+  ".page-header{padding-top:48px;padding-bottom:36px;}",
+  "p a,.fold-body a,.detail-desc a,.field-note a{color:var(--bronze);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--bronze);}",
+  ".pc-add,.btn-outline{color:var(--emerald);border:1px solid var(--emerald);background:transparent;font-weight:500;}",
+  ".pc-add:hover,.btn-outline:hover{background:var(--emerald);color:var(--cream-t);}",
+  ".btn-dark,.submit-btn,.detail-add,.cart-checkout-btn{background:var(--emerald);color:var(--cream-t);font-weight:500;}",
+  ".nav,.mob-menu,.search-drop,.hero,.page-header,.section-dark,.section-dark2,.bespoke-panel,.footer,footer,.story-split,.story-dark,.contact-dark,.bf-banner,.bf-box,.toast,.submit-btn,.detail-add,.cart-checkout-btn,.btn-dark,.estimate-box,.confirm-total-block,.pay-tab.on,.size-btn.active{--gold-t:#d4aa58;--ink3:var(--cream-t);}",
+  "button,summary,select,.btn{min-height:44px;}",
+  ".detail-dot{min-height:0;min-width:0;position:relative;}",
+  ".detail-dot::after{content:'';position:absolute;inset:-18px -6px;}",
+  ".ham,.nav-icon,.cart-close,.modal-close{min-width:44px;min-height:44px;}",
+  ".detail-media{background:#ece6d0;}",
+  ".detail-media img{object-fit:cover;object-position:center 40%;background:#ece6d0;}",
+  ".btn-gold{background:var(--emerald);color:var(--cream-t);font-weight:500;}",
+  ".btn-gold:hover{background:var(--g);box-shadow:none;}",
+  ".hero .btn-gold,.section-dark .btn-gold,.section-dark2 .btn-gold,.bespoke-panel .btn-gold,.story-dark .btn-gold,.contact-dark .btn-gold,.page-header .btn-gold,footer .btn-gold{background:var(--gold);color:var(--g);}",
+  ".qty-btn{width:44px;height:44px;font-size:20px;color:var(--emerald);border-color:var(--emerald);}",
+  ".qty-num{width:28px;font-size:16px;font-weight:500;}",
+  ".qty-ctrl{gap:4px;}",
+  "*{scrollbar-width:none;}",
+  "::-webkit-scrollbar{display:none;width:0;height:0;}",
+  "@media(min-width:1025px){:root{--edge:72px;--sect:120px;}.hero-title{font-size:72px;}.page-header-title{font-size:48px;}.sec-title{font-size:40px;}.pc-name{font-size:24px;}.detail-name{font-size:40px;}.page-header{padding-top:72px;padding-bottom:48px;}}",
 ];
 const CSS_TEXT=CSS_LINES.join("\n");
 function InjectCSS(){useEffect(()=>{const el=document.createElement("style");el.id="dorra-css";el.textContent=CSS_TEXT;document.head.appendChild(el);return()=>{const e=document.getElementById("dorra-css");if(e)e.remove();};},[]);return null;}
@@ -1206,12 +1258,12 @@ function PC({product,onV,onA}){
       <div className="pc-body">
         <div style={{minHeight:20}}>{(product.stones||[]).length>0&&<div className="pc-stones">{product.stoneLabel||[...new Set(product.stones)].slice(0,3).map(dn).join(" - ")}</div>}</div>
         <div className="pc-name">{product.name}</div>
-        {product.subtype&&<div style={{fontSize:11,color:"var(--ink3)",letterSpacing:".01em",textTransform:"none",marginBottom:2}}>{product.subtype}</div>}
+        {product.subtype&&<div style={{fontSize:12,color:"var(--ink3)",letterSpacing:".01em",textTransform:"none",marginBottom:2}}>{product.subtype}</div>}
         <div className="pc-price">{fmt(price)}</div>
-        {product.oldWirePhoto&&<div style={{fontSize:12,color:"var(--gold)",letterSpacing:".02em",marginBottom:6,lineHeight:1.4}}>Now made in our new wire</div>}
+        {product.oldWirePhoto&&<div style={{fontSize:12,color:"var(--gold-t)",letterSpacing:".02em",marginBottom:6,lineHeight:1.4}}>Now made in our new wire</div>}
         <div style={{display:"flex",gap:5,marginBottom:8,minHeight:26}}>
           {product.type!=="Ring"&&product.sizes&&product.sizes.length>0&&product.sizes.map(sz=>(
-            <button key={sz} onClick={()=>setSelSize(sz)} style={{flex:1,fontSize:11,letterSpacing:".08em",textTransform:"uppercase",padding:"4px 0",background:"transparent",color:selSize===sz?"var(--gold)":"var(--ink3)",border:"1px solid",borderColor:selSize===sz?"var(--gold)":"rgba(26,18,10,.15)",cursor:"pointer",transition:"all .15s"}}>
+            <button key={sz} onClick={()=>setSelSize(sz)} style={{flex:1,fontSize:12,letterSpacing:".08em",textTransform:"uppercase",padding:"4px 0",background:"transparent",color:selSize===sz?"var(--gold)":"var(--ink3)",border:"1px solid",borderColor:selSize===sz?"var(--gold)":"rgba(26,18,10,.15)",cursor:"pointer",transition:"all .15s"}}>
               {sz}
             </button>
           ))}
@@ -1365,10 +1417,10 @@ function HeroCarousel({onV,setPage}){
               background:"var(--g)",display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"flex-start",padding:"0 8% "
             }}>
               <div style={{background:"var(--gold)",color:"var(--g)",padding:"5px 16px",fontSize:13,letterSpacing:".08em",textTransform:"uppercase",fontWeight:600,marginBottom:18}}>20% Off</div>
-              <span style={{fontSize:13,letterSpacing:".36em",textTransform:"uppercase",color:"rgba(245,239,227,.85)",display:"block",marginBottom:10}}>The Set</span>
-              <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(30px,4.6vw,56px)",fontWeight:300,color:"#f5efe3",lineHeight:1.08,marginBottom:14,letterSpacing:".01em"}}>Three Pieces,<br/>One Discount</h2>
-              <p style={{fontFamily:"var(--serif)",fontSize:"clamp(15px,1.6vw,18px)",color:"rgba(245,239,227,.6)",fontStyle:"italic",marginBottom:20,maxWidth:420}}>Pick any 3 pieces - or design your own - and save 20% on the total.</p>
-              <span style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",borderBottom:"1px solid rgba(184,145,60,.5)",paddingBottom:4}}>Explore the Set</span>
+              <span style={{fontSize:13,letterSpacing:".36em",textTransform:"uppercase",color:"var(--cream-t)",display:"block",marginBottom:10}}>The Set</span>
+              <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(30px,4.6vw,56px)",fontWeight:400,color:"#f5efe3",lineHeight:1.08,marginBottom:14,letterSpacing:".01em"}}>Three Pieces,<br/>One Discount</h2>
+              <p style={{fontFamily:"var(--serif)",fontSize:"clamp(15px,1.6vw,18px)",color:"var(--cream-t)",fontStyle:"italic",marginBottom:20,maxWidth:420}}>Pick any 3 pieces - or design your own - and save 20% on the total.</p>
+              <span style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",borderBottom:"1px solid rgba(184,145,60,.5)",paddingBottom:4}}>Explore the Set</span>
             </div>
           );
         }
@@ -1382,10 +1434,10 @@ function HeroCarousel({onV,setPage}){
             {imgSrc&&<img src={imgSrc} alt={p.name} draggable="false" style={{width:"100%",height:"100%",objectFit:"cover",objectPosition:"center 30%",display:"block"}}/>}
             <div style={{position:"absolute",inset:0,background:"linear-gradient(to bottom,rgba(6,35,24,.05) 0%,rgba(6,35,24,.55) 100%)"}}/>
             <div style={{position:"absolute",bottom:"10%",left:"8%",right:"8%"}}>
-              <span style={{fontSize:13,letterSpacing:".36em",textTransform:"uppercase",color:"rgba(245,239,227,.85)",display:"block",marginBottom:10}}>{p.type}</span>
-              <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(32px,5vw,64px)",fontWeight:300,color:"#f5efe3",lineHeight:1.05,marginBottom:12,letterSpacing:".01em"}}>{p.name}</h2>
-              <p style={{fontFamily:"var(--serif)",fontSize:"clamp(16px,1.8vw,20px)",color:"rgba(245,239,227,.6)",fontStyle:"italic",marginBottom:20}}>{fmt(p.price)}</p>
-              <span style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"rgba(245,239,227,.5)",borderBottom:"1px solid rgba(184,145,60,.4)",paddingBottom:4}}>Discover the piece</span>
+              <span style={{fontSize:13,letterSpacing:".36em",textTransform:"uppercase",color:"var(--cream-t)",display:"block",marginBottom:10}}>{p.type}</span>
+              <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(28px,3.2vw,40px)",fontWeight:400,color:"#f5efe3",lineHeight:1.05,marginBottom:12,letterSpacing:".01em"}}>{p.name}</h2>
+              <p style={{fontFamily:"var(--sans)",fontSize:17,fontWeight:500,color:"var(--cream-t)",marginBottom:20,whiteSpace:"nowrap"}}>{fmt(p.price)}</p>
+              <span style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--cream-t)",borderBottom:"1px solid rgba(184,145,60,.4)",paddingBottom:4}}>Discover the piece</span>
             </div>
           </div>
         );
@@ -1438,10 +1490,10 @@ function HomePage({setPage,onV,onA}){
         <span className="bespoke-corner bespoke-corner-bl"/>
         <span className="bespoke-corner bespoke-corner-br"/>
         <div className="bespoke-content">
-          <span style={{fontSize:13,letterSpacing:".5em",textTransform:"uppercase",color:"var(--gold)",display:"block",marginBottom:18}}>Bespoke</span>
-          <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(28px,3.6vw,52px)",fontWeight:300,color:"var(--cr)",lineHeight:1.1,marginBottom:18}}>Nothing made only for you<br/>exists anywhere else.</h2>
+          <span style={{fontSize:13,letterSpacing:".5em",textTransform:"uppercase",color:"var(--gold-t)",display:"block",marginBottom:18}}>Bespoke</span>
+          <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(28px,3.6vw,52px)",fontWeight:400,color:"var(--cr)",lineHeight:1.1,marginBottom:18}}>Nothing made only for you<br/>exists anywhere else.</h2>
           <div style={{width:36,height:1,background:"var(--gold)",margin:"0 auto 20px",opacity:.6}}/>
-          <p style={{fontSize:14,color:"rgba(245,239,227,.55)",lineHeight:2.0,maxWidth:400,margin:"0 auto 30px",fontWeight:300}}>Your vision. Your stones. Your piece  crafted by hand in Egypt.</p>
+          <p style={{fontSize:14,color:"var(--cream-t)",lineHeight:2.0,maxWidth:400,margin:"0 auto 30px",fontWeight:400}}>Your vision. Your stones. Your piece  crafted by hand in Egypt.</p>
           <button className="btn btn-gold" style={{padding:"13px 30px",fontSize:12,letterSpacing:".04em"}} onClick={()=>setPage("customize")}>Design Your Dorra Piece</button>
         </div>
       </div>
@@ -1449,7 +1501,7 @@ function HomePage({setPage,onV,onA}){
         {/* Rings - swipeable carousel same card size (Earrings temporarily excluded while Onyx is hidden) */}
     <div style={{background:"var(--cr)",paddingTop:40,paddingBottom:40}}>
       <div style={{padding:"0 16px 16px"}}>
-        <span className="sec-label" style={{color:"var(--gold)"}}>Rings</span>
+        <span className="sec-label" style={{color:"var(--gold-t)"}}>Rings</span>
       </div>
       <div style={{
         overflowX:"auto",
@@ -1479,8 +1531,8 @@ function HomePage({setPage,onV,onA}){
       <div style={{textAlign:"center",padding:"0 0 52px",maxWidth:620,margin:"0 auto"}} data-rv>
         <div style={{background:"var(--g)",padding:"52px 64px",position:"relative"}}>
           <div style={{position:"absolute",top:16,left:16,right:16,bottom:16,border:"1px solid rgba(184,145,60,.2)",pointerEvents:"none"}}/>
-          <div style={{fontSize:32,color:"rgba(184,145,60,.25)",fontFamily:"var(--serif)",lineHeight:1,marginBottom:8}}>"</div>
-          <p style={{fontFamily:"var(--serif)",fontSize:"clamp(18px,2.2vw,26px)",fontWeight:300,color:"var(--cr)",lineHeight:1.72,fontStyle:"italic",letterSpacing:".01em",margin:0}}>Every stone carries an intention.<br/>Find the one that already knows you.</p>
+          <div style={{fontSize:32,color:"var(--gold-t)",fontFamily:"var(--serif)",lineHeight:1,marginBottom:8}}>"</div>
+          <p style={{fontFamily:"var(--serif)",fontSize:"clamp(18px,2.2vw,26px)",fontWeight:400,color:"var(--cr)",lineHeight:1.72,fontStyle:"italic",letterSpacing:".01em",margin:0}}>Every stone carries an intention.<br/>Find the one that already knows you.</p>
           <div style={{width:36,height:1,background:"rgba(184,145,60,.4)",margin:"20px auto 0"}}/>
         </div>
       </div>
@@ -1495,9 +1547,9 @@ function HomePage({setPage,onV,onA}){
     <div style={{background:"var(--g)",padding:"48px clamp(16px,5vw,72px)"}} data-rv>
       <div style={{maxWidth:680,margin:"0 auto",textAlign:"center"}}>
           {IMGS.care_kit&&<img src={IMGS.care_kit} alt="Dorra copper care kit: care tin, polishing cloth and care card" loading="lazy" style={{width:"min(280px,70%)",aspectRatio:"1 / 1",objectFit:"cover",display:"block",margin:"0 auto 20px"}}/>}
-          <span style={{fontSize:13,letterSpacing:".32em",textTransform:"uppercase",color:"rgba(184,145,60,.6)",display:"block",marginBottom:12}}>Care Kit</span>
-          <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(22px,3vw,32px)",fontWeight:300,color:"var(--cr)",marginBottom:12,lineHeight:1.3}}>Free with every order over EGP 700</h2>
-          <p style={{fontSize:14,color:"rgba(245,239,227,.5)",lineHeight:1.85,marginBottom:24,maxWidth:480,margin:"0 auto 24px"}}>A copper care tin, a soft polishing cloth and a care card. Works best on necklaces, and you can use it on your non-Dorra copper pieces too. Under EGP 700? Add one for EGP 150.</p>
+          <span style={{fontSize:13,letterSpacing:".32em",textTransform:"uppercase",color:"var(--gold-t)",display:"block",marginBottom:12}}>Care Kit</span>
+          <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(22px,3vw,32px)",fontWeight:400,color:"var(--cr)",marginBottom:12,lineHeight:1.3}}>Free with every order over EGP 700</h2>
+          <p style={{fontSize:14,color:"var(--cream-t)",lineHeight:1.85,marginBottom:24,maxWidth:480,margin:"0 auto 24px"}}>A copper care tin, a soft polishing cloth and a care card. Works best on necklaces, and you can use it on your non-Dorra copper pieces too. Under EGP 700? Add one for EGP 150.</p>
           <div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap",marginTop:8}}>
             <button className="btn btn-outline-gold" onClick={()=>setPage("care")} style={{fontSize:13,letterSpacing:".02em",padding:"13px 0",width:200,textAlign:"center",minHeight:42,boxSizing:"border-box"}}>Care Instructions</button>
             <button className="btn btn-gold" onClick={()=>onV(VISIBLE_CATALOG.find(p=>p.name==="Copper Care Kit"),[])} style={{fontSize:13,letterSpacing:".02em",padding:"13px 0",width:200,textAlign:"center",minHeight:42,boxSizing:"border-box"}}>Shop Care Kit  150 EGP</button>
@@ -1530,10 +1582,10 @@ function ComingSoonPage({title}){
   useRv();
   useEffect(()=>{document.documentElement.scrollTop=0;document.body.scrollTop=0;},[]);
   return(
-    <div style={{paddingTop:64,minHeight:"60vh",display:"flex",alignItems:"center",justifyContent:"center",textAlign:"center",padding:"120px 24px"}}>
+    <div style={{paddingTop:"var(--navh)",minHeight:"60vh",display:"flex",alignItems:"center",justifyContent:"center",textAlign:"center",padding:"120px 24px"}}>
       <div data-rv>
-        <span style={{fontSize:13,letterSpacing:".4em",textTransform:"uppercase",color:"var(--gold)",display:"block",marginBottom:18}}>Coming Soon</span>
-        <h1 style={{fontFamily:"var(--serif)",fontSize:"clamp(28px,4vw,44px)",fontWeight:300,color:"var(--ink)",marginBottom:16}}>{title}</h1>
+        <span style={{fontSize:13,letterSpacing:".4em",textTransform:"uppercase",color:"var(--gold-t)",display:"block",marginBottom:18}}>Coming Soon</span>
+        <h1 style={{fontFamily:"var(--serif)",fontSize:"clamp(28px,4vw,44px)",fontWeight:400,color:"var(--ink)",marginBottom:16}}>{title}</h1>
         <p style={{fontSize:15,color:"var(--ink3)",lineHeight:1.8,maxWidth:420,margin:"0 auto"}}>We're hand-crafting something new. Check back soon.</p>
       </div>
     </div>
@@ -1548,8 +1600,8 @@ function TypePage({type,title,sub,onV,onA,setPage,menOnly}){
   if(tpSort==="price_asc") products=[...products].sort((a,b)=>a.price-b.price);
   else if(tpSort==="price_desc") products=[...products].sort((a,b)=>b.price-a.price);
   return(
-    <div style={{paddingTop:64}}>
-      <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(64px + var(--bf))",zIndex:500}}>
+    <div className="pg-top">
+      <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(var(--navh) + var(--bf))",zIndex:500}}>
         <BackBtn label="Back to Home" onClick={()=>{if(window.__dorraGo)window.__dorraGo("home");}}/>
       </div>
       <div className="page-header">
@@ -1594,18 +1646,18 @@ function StonesPage({onV,onA}){
     const products=VISIBLE_CATALOG.filter(p=>p.type!=="Care"&&p.stones.includes(active));
     const lore=STONE_LORE[active];
     return(
-      <div style={{paddingTop:64}}>
-      <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(64px + var(--bf))",zIndex:500}}>
+      <div className="pg-top">
+      <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(var(--navh) + var(--bf))",zIndex:500}}>
         <button onClick={()=>{if(window.__dorraGo)window.__dorraGo("home");}} style={{background:"none",border:"none",cursor:"pointer",fontSize:15,color:"var(--ink3)",letterSpacing:".07em",textTransform:"uppercase",display:"flex",alignItems:"center",gap:6,padding:"6px 0"}}>&#8592; Home</button>
       </div>
       
         <div style={{background:"var(--g)",width:"100%"}}>
           <div style={{maxWidth:1200,margin:"0 auto",padding:"28px 52px 52px"}}>
-            <button onClick={()=>setActive(null)} style={{background:"none",border:"none",color:"rgba(245,239,227,.5)",fontSize:13,letterSpacing:".02em",textTransform:"uppercase",cursor:"pointer",marginBottom:24,display:"flex",alignItems:"center",gap:5}}>Back to Stones</button>
-            <span style={{fontSize:13,letterSpacing:".5em",textTransform:"uppercase",color:"var(--gold)",display:"block",marginBottom:14}}>{dn(active)}</span>
-            <h1 style={{fontFamily:"var(--serif)",fontSize:"clamp(36px,5vw,72px)",fontWeight:300,color:"var(--cr)",lineHeight:1.03,marginBottom:32}}>{dn(active)}</h1>
+            <button onClick={()=>setActive(null)} style={{background:"none",border:"none",color:"var(--cream-t)",fontSize:13,letterSpacing:".02em",textTransform:"uppercase",cursor:"pointer",marginBottom:24,display:"flex",alignItems:"center",gap:5}}>Back to Stones</button>
+            <span style={{fontSize:13,letterSpacing:".5em",textTransform:"uppercase",color:"var(--gold-t)",display:"block",marginBottom:14}}>{dn(active)}</span>
+            <h1 style={{fontFamily:"var(--serif)",fontSize:"clamp(36px,5vw,72px)",fontWeight:400,color:"var(--cr)",lineHeight:1.03,marginBottom:32}}>{dn(active)}</h1>
             {SWAP_DECORATIVE.includes(active)?(
-              <p style={{fontSize:15,color:"rgba(245,239,227,.55)",lineHeight:1.88,fontWeight:300,borderTop:"1px solid rgba(184,145,60,.1)",paddingTop:20}}>{DEC_NOTE}</p>
+              <p style={{fontSize:15,color:"var(--cream-t)",lineHeight:1.88,fontWeight:400,borderTop:"1px solid rgba(184,145,60,.1)",paddingTop:20}}>{DEC_NOTE}</p>
             ):lore?(
               <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(280px,1fr))",gap:0,width:"100%",borderTop:"1px solid rgba(184,145,60,.1)"}}>
                 {[
@@ -1615,20 +1667,20 @@ function StonesPage({onV,onA}){
                   {k:"Energy",v:lore.energy},
                 ].map(({k,v})=>(
                   <div key={k} style={{padding:"22px 24px",borderRight:"1px solid rgba(184,145,60,.08)"}}>
-                    <div style={{fontSize:13,letterSpacing:".28em",textTransform:"uppercase",color:"var(--gold)",marginBottom:8,opacity:.7}}>{k}</div>
-                    <p style={{fontSize:15,color:"rgba(245,239,227,.55)",lineHeight:1.88,fontWeight:300}}>{v}</p>
+                    <div style={{fontSize:13,letterSpacing:".28em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:8,opacity:.7}}>{k}</div>
+                    <p style={{fontSize:15,color:"var(--cream-t)",lineHeight:1.88,fontWeight:400}}>{v}</p>
                   </div>
                 ))}
               </div>
             ):(
-              <p style={{fontSize:13,color:"rgba(245,239,227,.4)",lineHeight:2,borderTop:"1px solid rgba(184,145,60,.1)",paddingTop:20}}>{STONE_CARE[active]||"Natural stone."}</p>
+              <p style={{fontSize:13,color:"var(--cream-t)",lineHeight:2,borderTop:"1px solid rgba(184,145,60,.1)",paddingTop:20}}>{STONE_CARE[active]||"Natural stone."}</p>
             )}
           </div>
         </div>
         <div style={{background:"var(--cr)",padding:"40px clamp(16px,5vw,72px)"}}>
           <div style={{marginBottom:24}} data-rv>
-            <span style={{fontSize:13,letterSpacing:".3em",textTransform:"uppercase",color:"var(--gold)",display:"block",marginBottom:6}}>{products.length} {products.length===1?"piece":"pieces"} featuring {dn(active)}</span>
-            <p style={{fontSize:15,color:"var(--ink3)",fontWeight:300}}>Each piece can be further customised with any stone of your choice.</p>
+            <span style={{fontSize:13,letterSpacing:".3em",textTransform:"uppercase",color:"var(--gold-t)",display:"block",marginBottom:6}}>{products.length} {products.length===1?"piece":"pieces"} featuring {dn(active)}</span>
+            <p style={{fontSize:15,color:"var(--ink3)",fontWeight:400}}>Each piece can be further customised with any stone of your choice.</p>
           </div>
           {products.length>0
             ?<div className="pgrid" data-rv>{products.map(p=><PC key={p.id} product={p} onV={onV} onA={onA}/>)}</div>
@@ -1642,7 +1694,7 @@ function StonesPage({onV,onA}){
   }
 
   return(
-    <div style={{paddingTop:64}}>
+    <div className="pg-top">
       <div className="page-header">
         <span className="page-header-tag" data-rv>Stones</span>
         <h1 className="page-header-title" data-rv data-d="1">Every stone carries a story</h1>
@@ -1658,15 +1710,15 @@ function StonesPage({onV,onA}){
                 onMouseEnter={e=>{e.currentTarget.style.background="var(--cr3)";e.currentTarget.style.borderTopColor="var(--gold)";}}
                 onMouseLeave={e=>{e.currentTarget.style.background="var(--cr2)";e.currentTarget.style.borderTopColor="transparent";}}>
                 <div style={{fontFamily:"var(--serif)",fontSize:19,color:"var(--ink)",marginBottom:4}}>{stone}</div>
-                {lore&&<p style={{fontSize:14,color:"var(--ink3)",marginBottom:8,lineHeight:1.6,fontWeight:300,fontStyle:"italic"}}>{lore.symbol.slice(0,60)}...</p>}
-                <span style={{fontSize:13,letterSpacing:".14em",textTransform:"uppercase",color:"var(--gold)"}}>{pcs.length} {pcs.length===1?"piece":"pieces"} - tap to explore</span>
+                {lore&&<p style={{fontSize:14,color:"var(--ink3)",marginBottom:8,lineHeight:1.6,fontWeight:400,fontStyle:"italic"}}>{lore.symbol.slice(0,60)}...</p>}
+                <span style={{fontSize:13,letterSpacing:".14em",textTransform:"uppercase",color:"var(--gold-t)"}}>{pcs.length} {pcs.length===1?"piece":"pieces"} - tap to explore</span>
               </button>
             );
           })}
         </div>
         {usedDec.length>0&&<div style={{marginTop:44}}>
-          <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(22px,2.6vw,30px)",fontWeight:300,color:"var(--ink)",margin:"0 0 6px"}} data-rv>Decorative crystal and glass</h2>
-          <p style={{fontSize:14,color:"var(--ink3)",fontWeight:300,margin:"0 0 16px"}} data-rv>Man-made, and used for colour.</p>
+          <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(22px,2.6vw,30px)",fontWeight:400,color:"var(--ink)",margin:"0 0 6px"}} data-rv>Decorative crystal and glass</h2>
+          <p style={{fontSize:14,color:"var(--ink3)",fontWeight:400,margin:"0 0 16px"}} data-rv>Man-made, and used for colour.</p>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(240px,1fr))",gap:1}} data-rv>
             {usedDec.map(stone=>{
               const pcs=VISIBLE_CATALOG.filter(p=>p.type!=="Care"&&p.stones.includes(stone));
@@ -1675,8 +1727,8 @@ function StonesPage({onV,onA}){
                   onMouseEnter={e=>{e.currentTarget.style.background="var(--cr3)";e.currentTarget.style.borderTopColor="var(--gold)";}}
                   onMouseLeave={e=>{e.currentTarget.style.background="var(--cr2)";e.currentTarget.style.borderTopColor="transparent";}}>
                   <div style={{fontFamily:"var(--serif)",fontSize:19,color:"var(--ink)",marginBottom:4}}>{dn(stone)}</div>
-                  <p style={{fontSize:14,color:"var(--ink3)",marginBottom:8,lineHeight:1.6,fontWeight:300,fontStyle:"italic"}}>{DEC_NOTE}</p>
-                  <span style={{fontSize:13,letterSpacing:".14em",textTransform:"uppercase",color:"var(--gold)"}}>{pcs.length} {pcs.length===1?"piece":"pieces"} - tap to explore</span>
+                  <p style={{fontSize:14,color:"var(--ink3)",marginBottom:8,lineHeight:1.6,fontWeight:400,fontStyle:"italic"}}>{DEC_NOTE}</p>
+                  <span style={{fontSize:13,letterSpacing:".14em",textTransform:"uppercase",color:"var(--gold-t)"}}>{pcs.length} {pcs.length===1?"piece":"pieces"} - tap to explore</span>
                 </button>
               );
             })}
@@ -1687,27 +1739,27 @@ function StonesPage({onV,onA}){
   );
 }
 
-function CarePage({setPage,onA}){useRv();return(<div style={{paddingTop:64}}>
-      <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(64px + var(--bf))",zIndex:500}}>
+function CarePage({setPage,onA}){useRv();return(<div className="pg-top">
+      <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(var(--navh) + var(--bf))",zIndex:500}}>
         <button onClick={()=>{if(window.__dorraGo)window.__dorraGo("home");}} style={{background:"none",border:"none",cursor:"pointer",fontSize:15,color:"var(--ink3)",letterSpacing:".07em",textTransform:"uppercase",display:"flex",alignItems:"center",gap:6,padding:"6px 0"}}>&#8592; Home</button>
       </div>
-      <div className="page-header"><span className="page-header-tag" data-rv>Care</span><h1 className="page-header-title" data-rv data-d="1">Keep your copper alive</h1><p className="page-header-sub" data-rv data-d="2">Orders over EGP 700 include a free copper care kit: a care tin, a soft polishing cloth and a care card. Or add one for EGP 150. Use it when your piece begins to darken.</p></div><div className="section-cream">{IMGS.care_kit&&<div data-rv style={{maxWidth:360,margin:"0 auto 32px"}}><img src={IMGS.care_kit} alt="Dorra copper care kit: care tin, polishing cloth and care card" loading="lazy" style={{width:"100%",aspectRatio:"1 / 1",objectFit:"cover",display:"block"}}/></div>}<div className="care-steps" data-rv>{[["Apply","Lightly apply to the copper, avoiding the stones."],["Wait","Let it sit for a little while."],["Wipe","Gently wipe with the cloth."]].map((s,i)=><div key={s[0]} className="care-step"><div className="care-step-icon">0{i+1}</div><div className="care-step-title">{s[0]}</div><p className="care-step-text">{s[1]}</p></div>)}</div><div style={{maxWidth:560,margin:"40px auto 0",textAlign:"center"}} data-rv data-d="2"><p style={{fontSize:13,color:"var(--ink3)",lineHeight:2.0,marginBottom:20,fontWeight:300}}>The darkening of copper is a natural process called a patina - it is not damage. Your care kit lets you choose when to restore.</p><p style={{fontSize:15,color:"var(--ink)",lineHeight:1.8,marginBottom:20}}>Works best on necklaces. You can use it on your non-Dorra copper pieces too.</p><button className="btn btn-dark" onClick={()=>{
+      <div className="page-header"><span className="page-header-tag" data-rv>Care</span><h1 className="page-header-title" data-rv data-d="1">Keep your copper alive</h1><p className="page-header-sub" data-rv data-d="2">Orders over EGP 700 include a free copper care kit: a care tin, a soft polishing cloth and a care card. Or add one for EGP 150. Use it when your piece begins to darken.</p></div><div className="section-cream">{IMGS.care_kit&&<div data-rv style={{maxWidth:360,margin:"0 auto 32px"}}><img src={IMGS.care_kit} alt="Dorra copper care kit: care tin, polishing cloth and care card" loading="lazy" style={{width:"100%",aspectRatio:"1 / 1",objectFit:"cover",display:"block"}}/></div>}<div className="care-steps" data-rv>{[["Apply","Lightly apply to the copper, avoiding the stones."],["Wait","Let it sit for a little while."],["Wipe","Gently wipe with the cloth."]].map((s,i)=><div key={s[0]} className="care-step"><div className="care-step-icon">0{i+1}</div><div className="care-step-title">{s[0]}</div><p className="care-step-text">{s[1]}</p></div>)}</div><div style={{maxWidth:560,margin:"40px auto 0",textAlign:"center"}} data-rv data-d="2"><p style={{fontSize:13,color:"var(--ink3)",lineHeight:2.0,marginBottom:20,fontWeight:400}}>The darkening of copper is a natural process called a patina - it is not damage. Your care kit lets you choose when to restore.</p><p style={{fontSize:15,color:"var(--ink)",lineHeight:1.8,marginBottom:20}}>Works best on necklaces. You can use it on your non-Dorra copper pieces too.</p><button className="btn btn-dark" onClick={()=>{
               const kit=VISIBLE_CATALOG.find(p=>p.type==="Care");
               if(kit&&onA){onA(kit,[],kit.price);}
             }}>Add Copper Care Kit, EGP 150</button></div></div></div>);}
 
-function StoryPage(){useRv();return(<div style={{paddingTop:64}}>
+function StoryPage(){useRv();return(<div className="pg-top">
   <div className="story-split">
     <div className="story-left">
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:24,marginBottom:20}} data-rv>
         <div>
           <span className="sec-label sec-label-dark" style={{marginBottom:9}}>The Name</span>
-          <div style={{fontFamily:"var(--serif)",fontSize:"clamp(42px,5.4vw,76px)",color:"var(--gold)",fontStyle:"italic",lineHeight:1,marginBottom:7}} data-d="1">Dorra</div>
-          <div style={{fontSize:14,letterSpacing:".36em",textTransform:"uppercase",color:"rgba(245,239,227,.6)"}} data-d="1">Pearl - Egypt</div>
+          <div style={{fontFamily:"var(--serif)",fontSize:"clamp(42px,5.4vw,76px)",color:"var(--gold-t)",fontStyle:"italic",lineHeight:1,marginBottom:7}} data-d="1">Dorra</div>
+          <div style={{fontSize:14,letterSpacing:".36em",textTransform:"uppercase",color:"var(--cream-t)"}} data-d="1">Pearl - Egypt</div>
         </div>
         {IMGS.logo_ar&&<img src={IMGS.logo_ar} alt="Dorra" style={{height:100,width:"auto",flexShrink:0}}/>}
       </div>
-      <p style={{fontSize:15,color:"rgba(245,239,227,.78)",lineHeight:2.0,maxWidth:380,marginBottom:24,fontWeight:300}} data-rv data-d="2">In Arabic, Dorra means pearl - not found in the earth, born from a living creature's patient response to discomfort. A grain of sand held for years, becoming luminous.</p>
+      <p style={{fontSize:15,color:"var(--cream-t)",lineHeight:2.0,maxWidth:380,marginBottom:24,fontWeight:400}} data-rv data-d="2">In Arabic, Dorra means pearl - not found in the earth, born from a living creature's patient response to discomfort. A grain of sand held for years, becoming luminous.</p>
       <div data-rv data-d="3">{[{n:"01",t:"The stone is chosen",tx:"Every piece begins with a stone selected for what it carries, not just how it looks."},{n:"02",t:"The copper is shaped",tx:"Raw copper wire, wound by hand over 2-4 days. No molds. No machines."},{n:"03",t:"The piece is finished",tx:"Polished, paired with its stone card, wrapped in a Dorra dust bag or tin."},{n:"04",t:"It finds its wearer",tx:"Every Dorra piece is made to order, for one person."}].map(item=><div key={item.n} className="timeline-row"><div className="timeline-num">{item.n}</div><div><div className="timeline-title">{item.t}</div><p className="timeline-sub">{item.tx}</p></div></div>)}</div>
     </div>
     <div className="story-right">{IMGS.logo_ar&&<img src={IMGS.logo_ar} alt="" style={{height:150,width:"auto"}}/>}</div>
@@ -1717,7 +1769,7 @@ function StoryPage(){useRv();return(<div style={{paddingTop:64}}>
       <span className="sec-label sec-label-dark" data-rv>Our Story</span>
       <h2 className="sec-title sec-title-dark" style={{marginBottom:10}} data-rv data-d="1">Nature is the original artisan. We are her hands.</h2>
       <div className="sec-rule"/>
-      <p style={{fontSize:15,color:"rgba(245,239,227,.78)",lineHeight:2.0,maxWidth:380,fontWeight:300}} data-rv data-d="2">Dorra was born from the belief that the earth holds more beauty than any factory could. Each piece carries a stone chosen for its meaning, set in copper shaped by hand.</p>
+      <p style={{fontSize:15,color:"var(--cream-t)",lineHeight:2.0,maxWidth:380,fontWeight:400}} data-rv data-d="2">Dorra was born from the belief that the earth holds more beauty than any factory could. Each piece carries a stone chosen for its meaning, set in copper shaped by hand.</p>
       <blockquote className="blockquote" data-rv data-d="3">"A pearl is not made by a jeweler. It is made by the sea."</blockquote>
     </div>
     <div className="story-light">
@@ -1729,17 +1781,17 @@ function StoryPage(){useRv();return(<div style={{paddingTop:64}}>
   </div>
   <div style={{background:"var(--cr)",padding:"56px clamp(16px,5vw,72px) 0",maxWidth:680,margin:"0 auto"}} data-rv>
     <span className="sec-label" style={{marginBottom:10}}>Our Story</span>
-    <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(24px,3vw,32px)",fontWeight:300,color:"var(--ink)",marginBottom:16}}>What's natural, and what isn't</h2>
-    <p style={{fontSize:15,color:"var(--ink3)",lineHeight:1.9,fontWeight:300}}>We work with natural stones. Sometimes we add glass or crystal for colour. When we do, we tell you, because you should know exactly what you're wearing.</p>
+    <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(24px,3vw,32px)",fontWeight:400,color:"var(--ink)",marginBottom:16}}>What's natural, and what isn't</h2>
+    <p style={{fontSize:15,color:"var(--ink3)",lineHeight:1.9,fontWeight:400}}>We work with natural stones. Sometimes we add glass or crystal for colour. When we do, we tell you, because you should know exactly what you're wearing.</p>
   </div>
   <div style={{background:"var(--cr)",padding:"56px clamp(16px,5vw,72px)",maxWidth:680,margin:"0 auto"}} data-rv>
     <span className="sec-label" style={{marginBottom:10}}>On Pricing</span>
-    <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(24px,3vw,32px)",fontWeight:300,color:"var(--ink)",marginBottom:16}}>Why two similar pieces can cost differently</h2>
-    <p style={{fontSize:15,color:"var(--ink3)",lineHeight:1.9,fontWeight:300}}>A piece's price isn't set by the value of its stones alone. It reflects the time and energy a piece asks of its maker - how intricate the winding, how many hours a design takes to shape by hand, how much care a particular technique demands. Two pieces with similar stones can carry different prices for this reason: the craft invested in each is rarely identical.</p>
+    <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(24px,3vw,32px)",fontWeight:400,color:"var(--ink)",marginBottom:16}}>Why two similar pieces can cost differently</h2>
+    <p style={{fontSize:15,color:"var(--ink3)",lineHeight:1.9,fontWeight:400}}>A piece's price isn't set by the value of its stones alone. It reflects the time and energy a piece asks of its maker - how intricate the winding, how many hours a design takes to shape by hand, how much care a particular technique demands. Two pieces with similar stones can carry different prices for this reason: the craft invested in each is rarely identical.</p>
   </div>
 </div>);}
 
-function ContactPage(){const[form,setForm]=useState({name:"",email:"",subject:"",message:""}),[sent,setSent]=useState(false);useRv();const send=()=>{if(!form.name||!form.email||!form.message)return;window.location.href="mailto:dorrastonejewelry@gmail.com?subject="+encodeURIComponent(form.subject||"Message from "+form.name)+"&body="+encodeURIComponent("Name: "+form.name+"\nEmail: "+form.email+"\n\n"+form.message);setSent(true);};return(<div style={{paddingTop:64}}><div className="contact-split"><div className="contact-dark"><span className="sec-label sec-label-dark" data-rv>Get in Touch</span><h1 className="sec-title sec-title-dark" data-rv data-d="1" style={{marginBottom:28}}>We would love to hear from you</h1><div className="sec-rule"/>{[{l:"Email",v:"dorrastonejewelry@gmail.com",h:"mailto:dorrastonejewelry@gmail.com"},{l:"Instagram",v:"@dorrastones",h:SOCIAL.instagram},{l:"Location",v:"Cairo"},{l:"WhatsApp",v:"+20 102 062 4266",h:SOCIAL.whatsapp}].map((d,i)=><div key={d.l} data-rv data-d={String(i+2)}><div className="contact-label">{d.l}</div><div className="contact-val">{d.h?<a className="contact-link" href={d.h} {...(d.h.startsWith("http")?{target:"_blank",rel:"noopener noreferrer"}:{})}>{d.v}</a>:d.v}</div></div>)}<blockquote className="blockquote" data-rv data-d="4">"The Luxury of Nature."</blockquote></div><div className="contact-light">{sent?<div className="success-block"><div className="success-icon">*</div><div className="success-title">Message Sent</div><p style={{fontSize:13,color:"var(--ink3)"}}>We reply within 24 hours.</p><button className="btn btn-dark" onClick={()=>setSent(false)}>Send Another</button></div>:<div data-rv><h2 style={{fontFamily:"var(--serif)",fontSize:23,fontWeight:300,color:"var(--ink)",marginBottom:20}}>Send a Message</h2><div className="field"><label className="field-label">Your Name</label><input className="field-input" placeholder="Full name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></div><div className="field"><label className="field-label">Email</label><input className="field-input" type="email" placeholder="your@email.com" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></div><div className="field"><label className="field-label">Subject</label><input className="field-input" placeholder="Subject" value={form.subject} onChange={e=>setForm({...form,subject:e.target.value})}/></div><div className="field"><label className="field-label">Message</label><textarea className="field-textarea" style={{minHeight:96}} placeholder="Your message..." value={form.message} onChange={e=>setForm({...form,message:e.target.value})}/></div><button className="btn btn-dark btn-full" style={{padding:"13px",marginTop:4}} onClick={send}>Send Message</button></div>}</div></div></div>);}
+function ContactPage(){const[form,setForm]=useState({name:"",email:"",subject:"",message:""}),[sent,setSent]=useState(false);useRv();const send=()=>{if(!form.name||!form.email||!form.message)return;window.location.href="mailto:dorrastonejewelry@gmail.com?subject="+encodeURIComponent(form.subject||"Message from "+form.name)+"&body="+encodeURIComponent("Name: "+form.name+"\nEmail: "+form.email+"\n\n"+form.message);setSent(true);};return(<div className="pg-top"><div className="contact-split"><div className="contact-dark"><span className="sec-label sec-label-dark" data-rv>Get in Touch</span><h1 className="sec-title sec-title-dark" data-rv data-d="1" style={{marginBottom:28}}>We would love to hear from you</h1><div className="sec-rule"/>{[{l:"Email",v:"dorrastonejewelry@gmail.com",h:"mailto:dorrastonejewelry@gmail.com"},{l:"Instagram",v:"@dorrastones",h:SOCIAL.instagram},{l:"Location",v:"Cairo"},{l:"WhatsApp",v:"+20 102 062 4266",h:SOCIAL.whatsapp}].map((d,i)=><div key={d.l} data-rv data-d={String(i+2)}><div className="contact-label">{d.l}</div><div className="contact-val">{d.h?<a className="contact-link" href={d.h} {...(d.h.startsWith("http")?{target:"_blank",rel:"noopener noreferrer"}:{})}>{d.v}</a>:d.v}</div></div>)}<blockquote className="blockquote" data-rv data-d="4">"The Luxury of Nature."</blockquote></div><div className="contact-light">{sent?<div className="success-block"><div className="success-icon">*</div><div className="success-title">Message Sent</div><p style={{fontSize:13,color:"var(--ink3)"}}>We reply within 24 hours.</p><button className="btn btn-dark" onClick={()=>setSent(false)}>Send Another</button></div>:<div data-rv><h2 style={{fontFamily:"var(--serif)",fontSize:23,fontWeight:400,color:"var(--ink)",marginBottom:20}}>Send a Message</h2><div className="field"><label className="field-label">Your Name</label><input className="field-input" placeholder="Full name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></div><div className="field"><label className="field-label">Email</label><input className="field-input" type="email" placeholder="your@email.com" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></div><div className="field"><label className="field-label">Subject</label><input className="field-input" placeholder="Subject" value={form.subject} onChange={e=>setForm({...form,subject:e.target.value})}/></div><div className="field"><label className="field-label">Message</label><textarea className="field-textarea" style={{minHeight:96}} placeholder="Your message..." value={form.message} onChange={e=>setForm({...form,message:e.target.value})}/></div><button className="btn btn-dark btn-full" style={{padding:"13px",marginTop:4}} onClick={send}>Send Message</button></div>}</div></div></div>);}
 
 function CustomizePage({onAddCart,onGoCart}){
   // Suggested 3-piece Set: always includes at least one Necklace or Bracelet (per business
@@ -1802,8 +1854,8 @@ function CustomizePage({onAddCart,onGoCart}){
     if(onAddCart)onAddCart(p,picked,est,needsSize?size:"");
   };
 
-  return(<div style={{paddingTop:64}}>
-    <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(64px + var(--bf))",zIndex:500}}>
+  return(<div className="pg-top">
+    <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(var(--navh) + var(--bf))",zIndex:500}}>
       <BackBtn label="Back to Home" onClick={()=>{if(window.__dorraGo)window.__dorraGo("home");}}/>
     </div>
     <div className="page-header" style={{textAlign:"center",padding:"48px 40px 32px"}}>
@@ -1817,7 +1869,7 @@ function CustomizePage({onAddCart,onGoCart}){
 
           {/* PIECE TYPE */}
           <div style={{marginBottom:28}}>
-            <span style={{fontSize:11,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",display:"block",marginBottom:10}}>Piece Type</span>
+            <span style={{fontSize:12,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",display:"block",marginBottom:10}}>Piece Type</span>
             <div className="sec-rule" style={{marginBottom:14}}/>
             <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
               {["Bracelet","Statement Bracelet","Necklace","Earring","Ring"].map(t=>(
@@ -1836,15 +1888,15 @@ function CustomizePage({onAddCart,onGoCart}){
           
           {/* BASE COLOR */}
           <div style={{marginBottom:24}}>
-            <span style={{fontSize:11,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",display:"block",marginBottom:8}}>Base Color</span>
+            <span style={{fontSize:12,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",display:"block",marginBottom:8}}>Base Color</span>
             <div className="sec-rule" style={{marginBottom:10}}/>
             <p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.7,marginBottom:12}}>The metal base of your piece  chain, hooks, or core wire.</p>
             <div style={{display:"flex",gap:8}}>
               {[{id:"gold",label:"Gold-Toned",sub:"Warm golden finish"},{id:"silver",label:"Silver-Toned",sub:"Cool silver finish"}].map(b=>(
                 <button key={b.id} onClick={()=>setBaseColor(b.id)}
                   style={{flex:1,padding:"12px 16px",textAlign:"left",background:baseColor===b.id?"var(--g)":"transparent",color:baseColor===b.id?"var(--cr)":"var(--ink)",border:"1px solid",borderColor:baseColor===b.id?"var(--g)":"rgba(26,18,10,.15)",cursor:"pointer",transition:"all .2s"}}>
-                  <div style={{fontSize:13,fontFamily:"var(--serif)",marginBottom:2}}>{b.label}</div>
-                  <div style={{fontSize:11,opacity:.6}}>{b.sub}</div>
+                  <div style={{fontSize:13,fontFamily:"var(--sans)",marginBottom:2}}>{b.label}</div>
+                  <div style={{fontSize:12,opacity:.6}}>{b.sub}</div>
                 </button>
               ))}
             </div>
@@ -1853,7 +1905,7 @@ function CustomizePage({onAddCart,onGoCart}){
           {/* DECORATIVE WIRE */}
           {pt!=="Earring"&&pt!=="Ring"&&(
             <div style={{marginBottom:24}}>
-              <span style={{fontSize:11,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",display:"block",marginBottom:8}}>Decorative Wire <span style={{fontSize:10,opacity:.55,textTransform:"none",letterSpacing:0,fontFamily:"var(--sans)"}}> up to 3</span></span>
+              <span style={{fontSize:12,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",display:"block",marginBottom:8}}>Decorative Wire <span style={{fontSize:12,opacity:.55,textTransform:"none",letterSpacing:0,fontFamily:"var(--sans)"}}> up to 3</span></span>
               <div className="sec-rule" style={{marginBottom:10}}/>
               <p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.7,marginBottom:12}}>Thin copper wire wound between stones. Mix finishes for a layered look.</p>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
@@ -1868,9 +1920,9 @@ function CustomizePage({onAddCart,onGoCart}){
                   return(
                     <button key={w.id} onClick={()=>toggleDecoWire(w.id)} disabled={disabled}
                       style={{padding:"12px 14px",textAlign:"left",background:sel?"var(--g)":"transparent",color:sel?"var(--cr)":"var(--ink)",border:"2px solid",borderColor:sel?"var(--g)":"rgba(26,18,10,.15)",cursor:disabled?"not-allowed":"pointer",transition:"all .2s",opacity:disabled?.35:1}}>
-                      <div style={{fontSize:13,fontFamily:"var(--serif)",marginBottom:2}}>{w.label}</div>
-                      <div style={{fontSize:11,opacity:.65}}>{w.sub}</div>
-                      {w.extra>0&&<div style={{fontSize:11,color:sel?"rgba(245,239,227,.6)":"var(--gold)",marginTop:3}}>+{w.extra} EGP</div>}
+                      <div style={{fontSize:13,fontFamily:"var(--sans)",marginBottom:2}}>{w.label}</div>
+                      <div style={{fontSize:12,opacity:.65}}>{w.sub}</div>
+                      {w.extra>0&&<div style={{fontSize:12,color:sel?"rgba(245,239,227,.6)":"var(--gold)",marginTop:3}}>+{w.extra} EGP</div>}
                     </button>
                   );
                 })}
@@ -1881,7 +1933,7 @@ function CustomizePage({onAddCart,onGoCart}){
 
           {/* STONES */}
           <div style={{marginBottom:28}}>
-            <span style={{fontSize:11,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",display:"block",marginBottom:4}}>Choose Your Stones</span>
+            <span style={{fontSize:12,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",display:"block",marginBottom:4}}>Choose Your Stones</span>
             <p style={{fontSize:15,color:"var(--ink3)",marginBottom:10}}>First 2 stones included. Each additional stone adds to total.</p>
             <div className="sec-rule" style={{marginBottom:14}}/>
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(clamp(120px,28vw,150px),1fr))",gap:8,marginBottom:8}}>
@@ -1895,7 +1947,7 @@ function CustomizePage({onAddCart,onGoCart}){
                     {sel&&<div style={{position:"absolute",top:6,right:6,width:22,height:22,borderRadius:"50%",background:isExtra?"var(--gold)":"var(--g)",color:"var(--cr)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:13,fontWeight:700,zIndex:2,boxShadow:"0 1px 3px rgba(0,0,0,.3)"}}>&#10003;</div>}
                     {SP[s]&&<div style={{height:72,overflow:"hidden"}}><img src={SP[s]} alt={dn(s)} style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}} onError={e=>e.currentTarget.style.display="none"}/></div>}
                     <div style={{padding:"8px 10px"}}>
-                      <div style={{fontFamily:"var(--serif)",fontSize:14,color:sel?"var(--g)":"var(--ink)",fontWeight:sel?600:400,marginBottom:2}}>{dn(s)}</div>
+                      <div style={{fontFamily:"var(--sans)",fontSize:14,color:sel?"var(--g)":"var(--ink)",fontWeight:sel?600:400,marginBottom:2}}>{dn(s)}</div>
                       {rarity&&<div style={{fontSize:12,color:RARITY_COLOR[rarity],letterSpacing:".1em",textTransform:"uppercase"}}>{rarity}</div>}
                     </div>
                   </button>
@@ -1930,7 +1982,7 @@ function CustomizePage({onAddCart,onGoCart}){
           {needsSize&&(
             <div style={{marginBottom:28}}>
               <div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",marginBottom:10}}>
-                <span style={{fontSize:11,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)"}}>Size</span>
+                <span style={{fontSize:12,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)"}}>Size</span>
                 <span style={{fontSize:15,color:"var(--ink3)",fontStyle:"italic"}}>{pt==="Ring"?"Ring sizing":"S: 5 cm \u2022 M: 5.5 cm \u2022 L: 6.5 cm (inner diameter)"}</span>
               </div>
               <div className="sec-rule" style={{marginBottom:14}}/>
@@ -1948,7 +2000,7 @@ function CustomizePage({onAddCart,onGoCart}){
           {/* RING SUBTYPE */}
           {pt==="Ring"&&(
             <div style={{marginBottom:28}}>
-              <span style={{fontSize:11,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",display:"block",marginBottom:10}}>Ring Style</span>
+              <span style={{fontSize:12,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",display:"block",marginBottom:10}}>Ring Style</span>
               <div className="sec-rule" style={{marginBottom:14}}/>
               <div style={{display:"flex",gap:8}}>
                 {[{id:"Standard",note:"Delicate, everyday"},{id:"Statement",note:"Bolder, eye-catching"}].map(opt=>(
@@ -1970,11 +2022,11 @@ function CustomizePage({onAddCart,onGoCart}){
 
           {/* INSPO PHOTO */}
           <div className="field">
-            <label className="field-label">Inspiration Photo <span style={{fontSize:15,color:"var(--ink3)",fontWeight:300,textTransform:"none",letterSpacing:0}}>(optional)</span></label>
+            <label className="field-label">Inspiration Photo <span style={{fontSize:15,color:"var(--ink3)",fontWeight:400,textTransform:"none",letterSpacing:0}}>(optional)</span></label>
             <p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.75,marginBottom:10}}>Share a reference image or mood board that captures the feeling you are after.</p>
             <input type="file" accept="image/*" onChange={handleInspo} style={{fontSize:13,color:"var(--ink3)"}}/>
             {inspoImg
-              ?<p style={{fontSize:15,color:"var(--gold)",marginTop:6}}>{inspoImg} uploaded</p>
+              ?<p style={{fontSize:15,color:"var(--gold-t)",marginTop:6}}>{inspoImg} uploaded</p>
               :<p style={{fontSize:15,color:"var(--ink3)",marginTop:6,fontStyle:"italic"}}>The image is not necessary  share only if it helps express your vision.</p>}
           </div>
 
@@ -1983,9 +2035,9 @@ function CustomizePage({onAddCart,onGoCart}){
         {/* ESTIMATE */}
         <div>
           <div className="estimate-box">
-            <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"rgba(184,145,60,.85)",marginBottom:12}}>Price Estimate</div>
+            <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:12}}>Price Estimate</div>
             {picked.length===0
-              ?<p style={{fontSize:14,color:"rgba(245,239,227,.4)",lineHeight:1.8}}>Select a piece type and at least one stone to see your estimated price.</p>
+              ?<p style={{fontSize:14,color:"var(--cream-t)",lineHeight:1.8}}>Select a piece type and at least one stone to see your estimated price.</p>
               :<div>
                 <div className="estimate-row"><span className="estimate-key">Type</span><span className="estimate-val">{pt}</span></div>
                 {pt==="Ring"&&<div className="estimate-row"><span className="estimate-key">Ring Style</span><span className="estimate-val">{ringSubtype}</span></div>}
@@ -1999,12 +2051,12 @@ function CustomizePage({onAddCart,onGoCart}){
                 {wireCost>0&&<div className="estimate-row"><span className="estimate-key">Wire add-ons</span><span className="estimate-val">+{wireCost} EGP</span></div>}
                 {extraStones>0&&<div className="estimate-row"><span className="estimate-key">Extra stones</span><span className="estimate-val">+{stoneExtra} EGP</span></div>}
                 <div style={{height:1,background:"rgba(184,145,60,.15)",margin:"12px 0"}}/>
-                <div style={{fontFamily:"var(--serif)",fontSize:28,color:"#f5efe3",fontWeight:300,marginBottom:4}}>{est} EGP</div>
-                <div style={{fontSize:15,color:"rgba(245,239,227,.4)",marginBottom:16}}>Final price confirmed after review.</div>
+                <div style={{fontFamily:"var(--serif)",fontSize:28,color:"#f5efe3",fontWeight:400,marginBottom:4}}>{est} EGP</div>
+                <div style={{fontSize:15,color:"var(--cream-t)",marginBottom:16}}>Final price confirmed after review.</div>
                 <div style={{paddingTop:14,borderTop:"1px solid rgba(184,145,60,.12)"}}>
-                  <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"rgba(184,145,60,.6)",marginBottom:4}}>40% Deposit to Begin</div>
-                  <div style={{fontFamily:"var(--serif)",fontSize:24,color:"var(--gold)"}}>{dep} EGP</div>
-                  <div style={{fontSize:14,color:"rgba(245,239,227,.3)",marginTop:4}}>Balance paid on delivery</div>
+                  <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:4}}>40% Deposit to Begin</div>
+                  <div style={{fontFamily:"var(--serif)",fontSize:24,color:"var(--gold-t)"}}>{dep} EGP</div>
+                  <div style={{fontSize:14,color:"var(--cream-t)",marginTop:4}}>Balance paid on delivery</div>
                 </div>
               </div>}
           </div>
@@ -2052,9 +2104,13 @@ function PackChoice({kind,on,onChange,thumb,label}){
   </div>);
 }
 // "How It Arrives". variant: "home" (all three), "ring" (bag + black tin), "gift" (copper tin only; bracelets and necklaces)
+// Folded section: closed by default, one thin line with a plus / minus
+function FoldSection({title,children}){
+  return<details className="fold"><summary>{title}<span className="fold-ic" aria-hidden="true"/></summary><div className="fold-body">{children}</div></details>;
+}
 function HowItArrives({variant}){
   const home=variant==="home";
-  const cap={fontSize:home?14:13,lineHeight:1.6,color:"var(--ink3)",margin:"8px 0 0",fontWeight:300};
+  const cap={fontSize:home?14:13,lineHeight:1.6,color:"var(--ink3)",margin:"8px 0 0",fontWeight:400};
   const card=(src,alt,line1,line2)=>(
     <div className="arr-card" style={{minWidth:0}}>
       <div className="arr-pic" style={{aspectRatio:"1 / 1",background:"var(--cr2)",overflow:"hidden"}}><ZoomThumb src={src} alt={alt} fill/></div>
@@ -2067,7 +2123,7 @@ function HowItArrives({variant}){
     <div data-rv={home?true:undefined} style={home?{maxWidth:900,margin:"0 auto",textAlign:"center"}:{margin:"6px 0 18px",paddingTop:16,borderTop:"1px solid rgba(26,18,10,.08)"}}>
       {home
         ?<><span className="sec-label" style={{display:"block",marginBottom:8}}>How It Arrives</span><h2 className="sec-title" style={{marginBottom:24}}>Wrapped before it reaches you</h2></>
-        :<div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",marginBottom:10}}>How It Arrives</div>}
+        :<div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:10}}>How It Arrives</div>}
       <div className={home?"arr-grid":undefined} style={home?{textAlign:"left"}:{display:"grid",gridTemplateColumns:variant==="ring"?"1fr 1fr":"minmax(0,260px)",gap:10}}>
         {(home||variant==="ring")&&bag}
         {(home||variant==="ring")&&black}
@@ -2139,8 +2195,8 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
   },[lightbox,imgs.length]);
 
   return(
-    <div style={{paddingTop:64,background:"var(--cr)"}}>
-      <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(64px + var(--bf))",zIndex:500,display:"flex",alignItems:"center",gap:16}}>
+    <div style={{paddingTop:"var(--navh)",background:"var(--cr)"}}>
+      <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(var(--navh) + var(--bf))",zIndex:500,display:"flex",alignItems:"center",gap:16}}>
         <button onClick={()=>{if(window.__dorraGo)window.__dorraGo("home");}} style={{background:"none",border:"none",cursor:"pointer",fontSize:14,color:"var(--ink3)",letterSpacing:".05em",textTransform:"none",display:"flex",alignItems:"center",gap:6,padding:"6px 0"}}>&#8592; Home</button>
         <span style={{color:"rgba(26,18,10,.2)"}}>|</span>
         <button onClick={onBack} style={{background:"none",border:"none",cursor:"pointer",fontSize:14,color:"var(--ink3)",letterSpacing:".05em",textTransform:"none",display:"flex",alignItems:"center",gap:6,padding:"6px 0"}}>&#8592; Collection</button>
@@ -2203,7 +2259,7 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
         {/* RIGHT - info */}
         <div className="detail-info">
           {product.oldWirePhoto&&<div style={{margin:"0 0 18px",padding:"14px 16px",background:"rgba(184,145,60,.09)",borderLeft:"3px solid var(--gold)"}}>
-            <div style={{fontSize:13,letterSpacing:".12em",textTransform:"uppercase",color:"var(--gold)",fontWeight:600,marginBottom:6}}>About this photo</div>
+            <div style={{fontSize:13,letterSpacing:".12em",textTransform:"uppercase",color:"var(--gold-t)",fontWeight:600,marginBottom:6}}>About this photo</div>
             <p style={{fontSize:15,color:"var(--ink)",lineHeight:1.7,margin:0}}>{OLD_WIRE_NOTE}</p>
           </div>}
           <span className="detail-tag">{product.type}</span>
@@ -2211,28 +2267,21 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
           <div className="detail-price">{fmt(price)}</div>
           {product.desc&&<p className="detail-desc">{product.desc}</p>}
           {NAME_STORIES[product.name]&&<div style={{margin:"0 0 16px",padding:"12px 14px",borderLeft:"2px solid var(--gold)",background:"rgba(184,145,60,.05)"}}>
-            <div style={{fontSize:12,letterSpacing:".22em",textTransform:"uppercase",color:"var(--gold)",marginBottom:4}}>The name</div>
+            <div style={{fontSize:12,letterSpacing:".22em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:4}}>The name</div>
             <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.75,margin:0,fontStyle:"italic"}}>{NAME_STORIES[product.name]}</p>
           </div>}
 
           {!(product.noCopper&&!(product.stones&&product.stones.length>0)&&!product.materialsText)&&<div style={{marginBottom:16,paddingBottom:14,borderBottom:"1px solid rgba(26,18,10,.08)"}}>
-            <div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",marginBottom:6}}>{product.chainLength?"Materials and measurements":"Materials"}</div>
-            <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,fontWeight:300}}>
+            <div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:6}}>{product.chainLength?"Materials and measurements":"Materials"}</div>
+            <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,fontWeight:400}}>
               {product.materialsText||(product.noCopper?(dn([...new Set(product.stones||[])].join(", "))+"."):<>Copper base{product.type==="Necklace"?", stainless steel chain":""}{product.stones&&product.stones.length>0?", "+dn([...new Set(product.stones)].join(", ")):""}.</>)}
             </p>
-            {product.chainLength&&<p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,fontWeight:300,margin:"4px 0 0"}}>Chain length: {product.chainLength}.</p>}
-            {(()=>{const cur=(swaps&&swaps.length?swaps:(product.stones||[]));const hasDec=!!product.glass||cur.includes("Crystal Quartz");if(!hasDec)return null;const hasNat=cur.some(s=>s!=="Crystal Quartz");return<p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.75,fontWeight:300,fontStyle:"italic",margin:"8px 0 0"}}>{hasNat&&!product.glass?"Decorative crystal and glass are man-made. We use them for colour, next to our natural stones.":"Decorative crystal and glass are man-made. We use them for colour."}</p>;})()}
+            {product.chainLength&&<p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,fontWeight:400,margin:"4px 0 0"}}>Chain length: {product.chainLength}.</p>}
+            {(()=>{const cur=(swaps&&swaps.length?swaps:(product.stones||[]));const hasDec=!!product.glass||cur.includes("Crystal Quartz");if(!hasDec)return null;const hasNat=cur.some(s=>s!=="Crystal Quartz");return<p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.75,fontWeight:400,fontStyle:"italic",margin:"8px 0 0"}}>{hasNat&&!product.glass?"Decorative crystal and glass are man-made. We use them for colour, next to our natural stones.":"Decorative crystal and glass are man-made. We use them for colour."}</p>;})()}
           </div>}
-          {product.variesPerOrder&&<div style={{marginBottom:16,padding:"14px 16px",background:"rgba(184,145,60,.06)",borderLeft:"2px solid var(--gold)"}}>
-            <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.8,fontStyle:"italic",margin:0}}>This piece is a variation on the design above, made from the same family of {product.famWord||"stones"}. As with all handmade jewelry, the exact arrangement is one of a kind - no two pieces are ever 100% alike.</p>
-          </div>}
-          <div style={{marginBottom:16,padding:"12px 14px",background:"rgba(184,145,60,.05)",borderLeft:"2px solid rgba(184,145,60,.3)"}}>
-            <p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.75,margin:0}}>{product.note||"This piece is entirely handmade - the one you receive may vary slightly from the photos shown, and no two pieces are ever perfectly identical. This page is a faithful reference, not an exact guarantee."}</p>
-          </div>
-
           {product.stones&&product.stones.length>0&&!product.noSwap&&<div style={{marginBottom:10}}>
             {product.stoneChoices&&<div style={{marginBottom:12}}>
-              <div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",marginBottom:8}}>Stone</div>
+              <div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:8}}>Stone</div>
               <div style={{display:"flex",gap:8}}>
                 {product.stoneChoices.map(sc=>{const on=(swaps[0]||product.stones[0])===sc;return<button key={sc} type="button" onClick={()=>setSwaps(sw=>{const n=[...sw];n[0]=sc;return n;})} style={{flex:1,padding:"11px 8px",fontFamily:"var(--sans)",fontSize:14,letterSpacing:".04em",border:"1px solid",borderColor:on?"var(--g)":"rgba(26,18,10,.2)",background:on?"var(--g)":"transparent",color:on?"var(--gold)":"var(--ink)",cursor:"pointer"}}>{sc}</button>;})}
               </div>
@@ -2241,7 +2290,7 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
           </div>}
 
           {!product.noCopper&&<div style={{marginBottom:16}}>
-              <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",marginBottom:8}}>Wire Finish</div>
+              <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:8}}>Wire Finish</div>
               <div style={{display:"flex",gap:8}}>
                 {[{id:"gold",label:"Gold-Toned"},{id:"silver",label:"Silver-Toned"}].map(b=>(
                   <button key={b.id} onClick={()=>setBaseMetal(b.id)}
@@ -2253,9 +2302,9 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
               {baseMetal!==photoFin&&!finKey&&<p style={{fontSize:14,color:"var(--ink3)",margin:"6px 0 0",lineHeight:1.5}}>Shown in {photoFin}</p>}
             </div>}
           {product.sizes&&product.sizes.length>0&&<div style={{marginBottom:16}}>
-            <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",marginBottom:8,display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><span>Size</span>{product.measureWrist&&<button type="button" onClick={()=>setSizeGuide(true)} style={{background:"none",border:"none",padding:0,fontSize:14,color:"var(--gold)",textDecoration:"underline",cursor:"pointer",textTransform:"none",letterSpacing:0}}>How to measure</button>}</div>
+            <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:8,display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><span>Size</span>{product.measureWrist&&<button type="button" onClick={()=>setSizeGuide(true)} style={{background:"none",border:"none",padding:0,fontSize:14,color:"var(--gold-t)",textDecoration:"underline",cursor:"pointer",textTransform:"none",letterSpacing:0}}>How to measure</button>}</div>
             {product.type==="Ring"&&<>
-              <div style={{fontSize:13,color:"var(--ink3)",marginBottom:6,display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><span>Ring size (US)</span><button type="button" onClick={()=>setSizeGuide(true)} style={{background:"none",border:"none",padding:0,fontSize:14,color:"var(--gold)",textDecoration:"underline",cursor:"pointer"}}>How to measure</button></div>
+              <div style={{fontSize:13,color:"var(--ink3)",marginBottom:6,display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><span>Ring size (US)</span><button type="button" onClick={()=>setSizeGuide(true)} style={{background:"none",border:"none",padding:0,fontSize:14,color:"var(--gold-t)",textDecoration:"underline",cursor:"pointer"}}>How to measure</button></div>
               <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:10}}>
                 {RING_NUM_SIZES.map(n=>{const v="US "+n;return(
                   <button key={n} onClick={()=>{setSelSize(v);setSizeErr(false);}} style={{minWidth:44,padding:"8px 10px",fontSize:15,background:selSize===v?"var(--g)":"transparent",color:selSize===v?"var(--cr)":"var(--ink3)",border:"1px solid",borderColor:selSize===v?"var(--g)":"rgba(26,18,10,.15)",cursor:"pointer"}}>{n}</button>);})}
@@ -2272,7 +2321,7 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
             {sizeErr&&<p style={{fontSize:13,color:"#c0392b",marginTop:8}}>Please choose a size first.</p>}
           </div>}
           {product.type!=="Care"&&<div style={{marginBottom:14}}>
-            <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",marginBottom:8}}>Packaging</div>
+            <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:8}}>Packaging</div>
             <PackChoice kind={tinKindForType(product.type)} on={tinOn} onChange={setTinOn} thumb={48} label={isGift?(freeUnused?"FREE":"+EGP "+TIN_PRICE):undefined}/>
             {isGift&&<p style={{fontSize:13,color:"var(--ink3)",margin:"6px 0 0",lineHeight:1.6,fontStyle:"italic"}}>{freeUnused?"One tin is free with any bracelet or necklace order.":"Your free tin is already in your cart. Add another for EGP "+TIN_PRICE+"."}</p>}
           </div>}
@@ -2286,7 +2335,7 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
             onA({...product,wireColor:product.noCopper?"":baseMetal},annotatedSwaps,price,selSize,tinOn?1:0);
             setTinOn(false);
           }}
-            style={{width:"100%",padding:"14px",fontFamily:"var(--sans)",fontSize:13,letterSpacing:".02em",textTransform:"uppercase",background:"var(--g)",color:"var(--gold)",border:"none",cursor:"pointer",transition:"all .25s",marginBottom:10}}
+            style={{width:"100%",padding:"14px",fontFamily:"var(--sans)",fontSize:13,letterSpacing:".02em",textTransform:"uppercase",background:"var(--g)",color:"var(--gold-t)",border:"none",cursor:"pointer",transition:"all .25s",marginBottom:10}}
             onMouseEnter={e=>{e.currentTarget.style.background="var(--gold)";e.currentTarget.style.color="var(--g)";}}
             onMouseLeave={e=>{e.currentTarget.style.background="var(--g)";e.currentTarget.style.color="var(--gold)";}}>
             {product.price==null?"Price coming soon":<>Add to Cart &nbsp; {fmt(price+tinCost)}</>}
@@ -2294,11 +2343,14 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
           {product.noSwap&&<p style={{fontSize:14,color:"var(--ink)",lineHeight:1.6,margin:"0 0 12px"}}>Want different stones or separators? DM us on Instagram.</p>}
           {product.type!=="Care"&&<p style={{fontSize:14,color:"var(--ink)",lineHeight:1.6,margin:"0 0 8px"}}>Made for you in 2-4 days, then delivered.</p>}
           {product.type!=="Care"&&<p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.6,margin:"0 0 14px"}}>Pieces in their original design can be returned within 14 days of delivery. Custom pieces and pieces with swapped stones can't be returned unless they arrive faulty or damaged.</p>}
+          <FoldSection title="Handmade">
+            {product.note||(product.variesPerOrder?"Each one is handmade from the same family of "+(product.famWord||"stones")+", so yours will look a little different from the photos.":"Each piece is handmade, so yours may differ slightly from the photos.")}
+          </FoldSection>
           {product.type!=="Care"&&<HowItArrives variant={tinKindForType(product.type)==="copper"?"gift":"ring"}/>}
 
           {product.care&&<div style={{borderTop:"1px solid rgba(26,18,10,.08)",paddingTop:14}}>
-            <div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",marginBottom:6}}>Care</div>
-            <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,fontWeight:300}}>{product.care}</p>
+            <div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:6}}>Care</div>
+            <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,fontWeight:400}}>{product.care}</p>
           </div>}
 
         </div>
@@ -2319,24 +2371,24 @@ function WelcomePopup({onClose,onCreateAccount}){
   return(
     <div style={{position:"fixed",inset:0,zIndex:9997,background:"rgba(6,35,24,.6)",display:"flex",alignItems:"center",justifyContent:"center",padding:16}} onClick={onClose}>
       <div style={{background:"var(--g)",maxWidth:420,width:"100%",padding:0,position:"relative",textAlign:"center",border:"1px solid rgba(184,145,60,.3)",overflow:"hidden"}} onClick={e=>e.stopPropagation()}>
-        <button onClick={onClose} style={{position:"absolute",top:14,right:14,background:"rgba(245,239,227,.08)",border:"none",borderRadius:"50%",width:28,height:28,fontSize:16,color:"rgba(245,239,227,.7)",cursor:"pointer",zIndex:2}}>&times;</button>
+        <button onClick={onClose} style={{position:"absolute",top:14,right:14,background:"rgba(245,239,227,.08)",border:"none",borderRadius:"50%",width:28,height:28,fontSize:16,color:"var(--cream-t)",cursor:"pointer",zIndex:2}}>&times;</button>
         <div style={{padding:"14px 0",background:"rgba(184,145,60,.1)",borderBottom:"1px solid rgba(184,145,60,.2)"}}>
-          <span style={{fontSize:13,letterSpacing:".28em",textTransform:"uppercase",color:"var(--gold)"}}>Welcome to Dorra</span>
+          <span style={{fontSize:13,letterSpacing:".28em",textTransform:"uppercase",color:"var(--gold-t)"}}>Welcome to Dorra</span>
         </div>
         <div style={{padding:"32px 28px 28px"}}>
-          <span style={{fontFamily:"var(--serif)",fontSize:15,fontStyle:"italic",color:"rgba(245,239,227,.5)",display:"block",marginBottom:6}}>A gift, just for joining</span>
-          <h2 style={{fontFamily:"var(--serif)",fontSize:30,fontWeight:300,color:"#f5efe3",margin:"0 0 16px",lineHeight:1.25}}>Get 5% off<br/>your first order</h2>
-          <p style={{fontSize:14,color:"rgba(245,239,227,.55)",lineHeight:1.8,marginBottom:24,maxWidth:320,marginLeft:"auto",marginRight:"auto"}}>Create a free account and this code is yours - plus faster checkout and every order saved to your profile, ready whenever you're back.</p>
+          <span style={{fontFamily:"var(--serif)",fontSize:15,fontStyle:"italic",color:"var(--cream-t)",display:"block",marginBottom:6}}>A gift, just for joining</span>
+          <h2 style={{fontFamily:"var(--serif)",fontSize:30,fontWeight:400,color:"#f5efe3",margin:"0 0 16px",lineHeight:1.25}}>Get 5% off<br/>your first order</h2>
+          <p style={{fontSize:14,color:"var(--cream-t)",lineHeight:1.8,marginBottom:24,maxWidth:320,marginLeft:"auto",marginRight:"auto"}}>Create a free account and this code is yours - plus faster checkout and every order saved to your profile, ready whenever you're back.</p>
 
           <div onClick={copyCode} style={{cursor:"pointer",background:"rgba(245,239,227,.06)",border:"1px dashed rgba(184,145,60,.5)",padding:"14px 18px",marginBottom:22,display:"flex",alignItems:"center",justifyContent:"space-between",gap:12}}>
-            <span style={{fontFamily:"var(--serif)",fontSize:20,color:"var(--gold)",letterSpacing:".1em"}}>JOIN5</span>
+            <span style={{fontFamily:"var(--serif)",fontSize:20,color:"var(--gold-t)",letterSpacing:".1em"}}>JOIN5</span>
             <span style={{fontSize:13,letterSpacing:".04em",textTransform:"uppercase",color:copied?"var(--gold)":"rgba(245,239,227,.5)",display:"flex",alignItems:"center",gap:5,whiteSpace:"nowrap"}}>
               {copied?"Copied":"Tap to copy"}
             </span>
           </div>
 
           <button type="button" onClick={onCreateAccount} className="btn btn-gold btn-full" style={{padding:"14px",fontSize:14,letterSpacing:".04em",marginBottom:12}}>Create My Account</button>
-          <button onClick={onClose} style={{background:"none",border:"none",color:"rgba(245,239,227,.45)",fontSize:14,textDecoration:"underline",cursor:"pointer",padding:0}}>Maybe later</button>
+          <button onClick={onClose} style={{background:"none",border:"none",color:"var(--cream-t)",fontSize:14,textDecoration:"underline",cursor:"pointer",padding:0}}>Maybe later</button>
         </div>
       </div>
     </div>
@@ -2386,22 +2438,22 @@ function AccountModal({customer,authToken,onClose,onLoggedIn,onLogout,initialMod
         {customer?(
           <>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:20}}>
-              <h2 style={{fontFamily:"var(--serif)",fontSize:24,fontWeight:300,color:"var(--ink)",margin:0}}>My Account</h2>
+              <h2 style={{fontFamily:"var(--serif)",fontSize:24,fontWeight:400,color:"var(--ink)",margin:0}}>My Account</h2>
               <button onClick={onClose} style={{background:"none",border:"none",fontSize:22,color:"var(--ink3)",cursor:"pointer"}}>&times;</button>
             </div>
             <div style={{marginBottom:20,padding:"12px 14px",background:"var(--cr2)"}}>
-              <div style={{fontFamily:"var(--serif)",fontSize:17,color:"var(--ink)"}}>{customer.name}</div>
+              <div style={{fontFamily:"var(--sans)",fontSize:17,color:"var(--ink)"}}>{customer.name}</div>
               <div style={{fontSize:14,color:"var(--ink3)"}}>{customer.email}</div>
               {customer.phone&&<div style={{fontSize:14,color:"var(--ink3)"}}>{customer.phone}</div>}
             </div>
             {justSignedUp&&<div style={{marginBottom:20,padding:"14px",background:"rgba(184,145,60,.08)",border:"1px dashed var(--gold)",textAlign:"center"}}>
               <p style={{fontSize:14,color:"var(--ink3)",marginBottom:8}}>Welcome! Your 5% off code is ready to use:</p>
               <div onClick={()=>{try{navigator.clipboard.writeText("JOIN5");}catch(e){}}} style={{cursor:"pointer",display:"inline-flex",alignItems:"center",gap:10}}>
-                <span style={{fontFamily:"var(--serif)",fontSize:19,color:"var(--gold)",letterSpacing:".08em"}}>JOIN5</span>
+                <span style={{fontFamily:"var(--serif)",fontSize:19,color:"var(--gold-t)",letterSpacing:".08em"}}>JOIN5</span>
                 <span style={{fontSize:13,color:"var(--ink3)",textDecoration:"underline"}}>Tap to copy</span>
               </div>
             </div>}
-            <div style={{fontSize:13,letterSpacing:".08em",textTransform:"uppercase",color:"var(--gold)",marginBottom:10}}>Order History</div>
+            <div style={{fontSize:13,letterSpacing:".08em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:10}}>Order History</div>
             {orders===null&&<p style={{fontSize:14,color:"var(--ink3)"}}>Loading your orders...</p>}
             {orders&&orders.length===0&&<p style={{fontSize:14,color:"var(--ink3)"}}>No orders yet - your first piece is waiting.</p>}
             {orders&&orders.map(o=>(
@@ -2411,7 +2463,7 @@ function AccountModal({customer,authToken,onClose,onLoggedIn,onLogout,initialMod
                   <span style={{color:"var(--ink3)"}}>{fmt(o.total)}</span>
                 </div>
                 <div style={{fontSize:13,color:"var(--ink3)",marginTop:2}}>{(o.items||[]).map(i=>i.name).join(", ")}</div>
-                <div style={{fontSize:13,color:"var(--gold)",marginTop:2,textTransform:"capitalize"}}>{o.status}</div>
+                <div style={{fontSize:13,color:"var(--gold-t)",marginTop:2,textTransform:"capitalize"}}>{o.status}</div>
               </div>
             ))}
             <button onClick={onLogout} style={{marginTop:16,background:"none",border:"none",color:"var(--ink3)",fontSize:14,textDecoration:"underline",cursor:"pointer",padding:0}}>Log Out</button>
@@ -2419,7 +2471,7 @@ function AccountModal({customer,authToken,onClose,onLoggedIn,onLogout,initialMod
         ):(
           <>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:20}}>
-              <h2 style={{fontFamily:"var(--serif)",fontSize:24,fontWeight:300,color:"var(--ink)",margin:0}}>{mode==="login"?"Log In":"Create Account"}</h2>
+              <h2 style={{fontFamily:"var(--serif)",fontSize:24,fontWeight:400,color:"var(--ink)",margin:0}}>{mode==="login"?"Log In":"Create Account"}</h2>
               <button onClick={onClose} style={{background:"none",border:"none",fontSize:22,color:"var(--ink3)",cursor:"pointer"}}>&times;</button>
             </div>
             <p style={{fontSize:14,color:"var(--ink3)",marginBottom:16,lineHeight:1.7}}>{mode==="login"?"Log in to see your past orders and skip re-entering your details at checkout.":"Create an account once, and future checkouts remember your details automatically."}</p>
@@ -2434,7 +2486,7 @@ function AccountModal({customer,authToken,onClose,onLoggedIn,onLogout,initialMod
             <button type="button" className="submit-btn" style={{width:"100%",marginTop:6}} disabled={busy} onClick={submit}>{busy?"Please wait...":(mode==="login"?"Log In":"Create Account")}</button>
             <p style={{fontSize:14,color:"var(--ink3)",marginTop:14,textAlign:"center"}}>
               {mode==="login"?"New here? ":"Already have an account? "}
-              <button onClick={()=>{setMode(mode==="login"?"signup":"login");setErr("");}} style={{background:"none",border:"none",color:"var(--gold)",textDecoration:"underline",cursor:"pointer",padding:0,fontSize:14}}>{mode==="login"?"Create an account":"Log in"}</button>
+              <button onClick={()=>{setMode(mode==="login"?"signup":"login");setErr("");}} style={{background:"none",border:"none",color:"var(--gold-t)",textDecoration:"underline",cursor:"pointer",padding:0,fontSize:14}}>{mode==="login"?"Create an account":"Log in"}</button>
             </p>
           </>
         )}
@@ -2483,8 +2535,8 @@ function SetPage({onAddCart,onGoCart,onApplyPromo,setPage}){
   };
   const setCustomStone=(id,stone)=>setCustomSetPicks(prev=>prev.map(x=>x.id===id?{...x,stone}:x));
 
-  return(<div style={{paddingTop:64}}>
-    <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(64px + var(--bf))",zIndex:500}}>
+  return(<div className="pg-top">
+    <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(var(--navh) + var(--bf))",zIndex:500}}>
       <BackBtn label="Back to Home" onClick={()=>setPage&&setPage("home")}/>
     </div>
     <div className="page-header" style={{textAlign:"center",padding:"32px 20px 8px"}}>
@@ -2496,25 +2548,25 @@ function SetPage({onAddCart,onGoCart,onApplyPromo,setPage}){
     {bundleSet.length===3&&<div style={{maxWidth:720,margin:"0 auto 32px",padding:"0 20px"}}>
       <div style={{background:"var(--g)",padding:"32px 28px",position:"relative",overflow:"hidden"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:6}}>
-          <div style={{fontSize:13,letterSpacing:".12em",textTransform:"uppercase",color:"var(--gold)"}}>Suggested for You</div>
+          <div style={{fontSize:13,letterSpacing:".12em",textTransform:"uppercase",color:"var(--gold-t)"}}>Suggested for You</div>
           <div style={{background:"var(--gold)",color:"var(--g)",padding:"5px 14px",fontSize:13,letterSpacing:".08em",textTransform:"uppercase",fontWeight:600,flexShrink:0}}>20% Off</div>
         </div>
-        <h3 style={{fontFamily:"var(--serif)",fontSize:24,fontWeight:300,color:"#f5efe3",margin:"0 0 22px"}}>Three Pieces, One Discount</h3>
+        <h3 style={{fontFamily:"var(--serif)",fontSize:24,fontWeight:400,color:"#f5efe3",margin:"0 0 22px"}}>Three Pieces, One Discount</h3>
         <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:14,marginBottom:22}}>
           {bundleSet.map(p=>(
             <div key={p.id} style={{textAlign:"center"}}>
               {IMGS[p.img]&&<div style={{width:"100%",aspectRatio:"1/1",overflow:"hidden",marginBottom:8,border:"1px solid rgba(184,145,60,.25)"}}><img src={IMGS[p.img]} alt={p.name} style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/></div>}
-              <div style={{fontFamily:"var(--serif)",fontSize:14,color:"#f5efe3",lineHeight:1.3}}>{p.name}</div>
-              <div style={{fontSize:13,color:"rgba(245,239,227,.5)"}}>{p.type}</div>
+              <div style={{fontFamily:"var(--sans)",fontSize:14,color:"#f5efe3",lineHeight:1.3}}>{p.name}</div>
+              <div style={{fontSize:13,color:"var(--cream-t)"}}>{p.type}</div>
             </div>
           ))}
         </div>
         <div style={{display:"flex",alignItems:"baseline",justifyContent:"center",gap:12,marginBottom:18}}>
-          <span style={{fontSize:16,color:"rgba(245,239,227,.4)",textDecoration:"line-through"}}>{fmt(bundleTotal)}</span>
-          <span style={{fontFamily:"var(--serif)",fontSize:30,color:"var(--gold)"}}>{fmt(bundleDiscounted)}</span>
+          <span style={{fontSize:16,color:"var(--cream-t)",textDecoration:"line-through"}}>{fmt(bundleTotal)}</span>
+          <span style={{fontFamily:"var(--serif)",fontSize:30,color:"var(--gold-t)"}}>{fmt(bundleDiscounted)}</span>
         </div>
         <button type="button" onClick={addSetToCart} className="btn btn-gold btn-full" style={{padding:"14px",fontSize:14,letterSpacing:".04em",maxWidth:320,margin:"0 auto",display:"block"}}>Add Set to Cart - Save {fmt(bundleTotal-bundleDiscounted)}</button>
-        <p style={{fontSize:13,color:"rgba(245,239,227,.4)",textAlign:"center",marginTop:10,marginBottom:0}}>Discount applied automatically at checkout.</p>
+        <p style={{fontSize:13,color:"var(--cream-t)",textAlign:"center",marginTop:10,marginBottom:0}}>Discount applied automatically at checkout.</p>
       </div>
     </div>}
 
@@ -2573,14 +2625,14 @@ function SetBuilder({onAddCart,onApplyPromo,onGoCart}){
 
   return(
     <div style={{background:"var(--cr2)",border:"1px solid rgba(26,18,10,.1)",padding:"32px 28px"}}>
-      <div style={{fontSize:13,letterSpacing:".12em",textTransform:"uppercase",color:"var(--gold)",marginBottom:6}}>Design Your Own</div>
-      <h3 style={{fontFamily:"var(--serif)",fontSize:24,fontWeight:300,color:"var(--ink)",margin:"0 0 8px"}}>Choose or Design 3 Pieces</h3>
+      <div style={{fontSize:13,letterSpacing:".12em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:6}}>Design Your Own</div>
+      <h3 style={{fontFamily:"var(--serif)",fontSize:24,fontWeight:400,color:"var(--ink)",margin:"0 0 8px"}}>Choose or Design 3 Pieces</h3>
       <p style={{fontSize:14,color:"var(--ink3)",marginBottom:20,lineHeight:1.7}}>Pick from the collection with full control over every stone, or design a piece from scratch - any mix of the two. ({slots.length}/3 selected)</p>
 
       {slots.map((slot,i)=>(
         <div key={i} style={{marginBottom:14,padding:"16px 16px",background:"var(--cr)",border:"1px solid rgba(26,18,10,.1)"}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
-            <span style={{fontFamily:"var(--serif)",fontSize:16,color:"var(--ink)"}}>{slot.mode==="catalog"?slot.product.name:"Bespoke "+slot.type}</span>
+            <span style={{fontFamily:"var(--sans)",fontSize:16,color:"var(--ink)"}}>{slot.mode==="catalog"?slot.product.name:"Bespoke "+slot.type}</span>
             <button type="button" onClick={()=>removeSlot(i)} style={{background:"none",border:"none",color:"var(--ink3)",fontSize:13,textDecoration:"underline",cursor:"pointer"}}>Remove</button>
           </div>
 
@@ -2633,7 +2685,7 @@ function SetBuilder({onAddCart,onApplyPromo,onGoCart}){
                 style={{flex:1,padding:"7px",fontSize:12,background:slot.metal===b.id?"var(--g)":"transparent",color:slot.metal===b.id?"var(--cr)":"var(--ink3)",border:"1px solid",borderColor:slot.metal===b.id?"var(--g)":"rgba(26,18,10,.15)",cursor:"pointer"}}>{b.label}</button>
             ))}
           </div>
-          <div style={{textAlign:"right",marginTop:10,fontSize:14,color:"var(--gold)",fontFamily:"var(--serif)"}}>{fmt(slotPrice(slot))}</div>
+          <div style={{textAlign:"right",marginTop:10,fontSize:14,color:"var(--gold-t)",fontFamily:"var(--sans)"}}>{fmt(slotPrice(slot))}</div>
         </div>
       ))}
 
@@ -2663,7 +2715,7 @@ function SetBuilder({onAddCart,onApplyPromo,onGoCart}){
         <div style={{textAlign:"center",paddingTop:16,marginTop:8,borderTop:"1px solid rgba(26,18,10,.08)"}}>
           <div style={{display:"flex",alignItems:"baseline",justifyContent:"center",gap:12,marginBottom:14}}>
             <span style={{fontSize:15,color:"var(--ink3)",textDecoration:"line-through"}}>{fmt(total)}</span>
-            <span style={{fontFamily:"var(--serif)",fontSize:26,color:"var(--gold)"}}>{fmt(discounted)}</span>
+            <span style={{fontFamily:"var(--serif)",fontSize:26,color:"var(--gold-t)"}}>{fmt(discounted)}</span>
           </div>
           <button type="button" onClick={addToCart} className="btn btn-gold btn-full" style={{padding:"14px",fontSize:14,letterSpacing:".04em",maxWidth:320,margin:"0 auto",display:"block"}}>Add My Set to Cart</button>
         </div>
@@ -2725,11 +2777,11 @@ function CartDrawer({notice,onDismissNotice,cart,onClose,onQty,onTins,freeTin,on
         <div className="cart-head">
           <button onClick={onClose} style={{background:"none",border:"none",cursor:"pointer",fontSize:15,color:"var(--ink3)",letterSpacing:".07em",textTransform:"uppercase",display:"flex",alignItems:"center",gap:6,padding:"6px 0"}}>&#8592; Shop</button>
           <span className="cart-title">Cart</span>
-          <button className="cart-close" onClick={onClose} style={{fontSize:20,fontWeight:300,lineHeight:1}}>&#x2715;</button>
+          <button className="cart-close" onClick={onClose} style={{fontSize:20,fontWeight:400,lineHeight:1}}>&#x2715;</button>
         </div>
         <div style={{padding:"12px 20px 0"}}><CartNotice notice={notice} onDismiss={onDismissNotice}/></div>
         <div style={{padding:"40px 24px",textAlign:"center"}}>
-          <p style={{fontFamily:"var(--serif)",fontSize:22,fontWeight:300,color:"var(--ink)",marginBottom:8}}>Your cart is empty.</p>
+          <p style={{fontFamily:"var(--serif)",fontSize:22,fontWeight:400,color:"var(--ink)",marginBottom:8}}>Your cart is empty.</p>
           <p style={{fontSize:15,color:"var(--ink3)"}}>Add a piece to begin.</p>
         </div>
       </div>
@@ -2747,7 +2799,7 @@ function CartDrawer({notice,onDismissNotice,cart,onClose,onQty,onTins,freeTin,on
               <div className="cart-item-info">
                 <div className="cart-item-name">{item.product.name}{item.product.type==="Care"&&kit.eligible&&item.qty>1?" (1 free)":""}</div>
                 {lineInfo(item).length>0&&<div style={{fontSize:13,color:"var(--ink3)",lineHeight:1.5,marginBottom:4}}>{lineInfo(item).join(" · ")}</div>}
-                {item.product.isFromScratch&&<span style={{fontSize:13,color:"var(--gold)",letterSpacing:".1em",textTransform:"uppercase"}}>Bespoke</span>}
+                {item.product.isFromScratch&&<span style={{fontSize:13,color:"var(--gold-t)",letterSpacing:".1em",textTransform:"uppercase"}}>Bespoke</span>}
                 {item.product.oldWirePhoto&&<div style={{fontSize:13,color:"var(--ink3)",lineHeight:1.5,marginTop:4,fontStyle:"italic"}}>{OLD_WIRE_CART}</div>}
                 <div className="cart-item-foot">
                   <span className="cart-item-price">{(()=>{const lt=item.price*item.qty-((item.product.type==="Care"&&kit.eligible)?item.price:0);return lt===0?"FREE":fmt(lt);})()}</span>
@@ -2765,7 +2817,7 @@ function CartDrawer({notice,onDismissNotice,cart,onClose,onQty,onTins,freeTin,on
                     const lab=g?((item.tins||0)>0?(holder?"FREE":"+EGP "+TIN_PRICE):(tin.freeUnused?"FREE":"+EGP "+TIN_PRICE)):undefined;
                     return<div style={{marginTop:8}}>
                       <PackChoice kind={kind} on={(item.tins||0)>0} onChange={v=>onTins(i,v?1:0)} thumb={36} label={lab}/>
-                      {g&&nGift>1&&!holder&&!tin.freeUnused&&<button type="button" onClick={()=>onUseFree(item.uid)} style={{background:"none",border:"none",padding:"6px 0 0",fontSize:13,color:"var(--gold)",textDecoration:"underline",cursor:"pointer"}}>Use my free tin here</button>}
+                      {g&&nGift>1&&!holder&&!tin.freeUnused&&<button type="button" onClick={()=>onUseFree(item.uid)} style={{background:"none",border:"none",padding:"6px 0 0",fontSize:13,color:"var(--gold-t)",textDecoration:"underline",cursor:"pointer"}}>Use my free tin here</button>}
                     </div>;
                   }
                   const t=item.tins||0;
@@ -2776,7 +2828,7 @@ function CartDrawer({notice,onDismissNotice,cart,onClose,onQty,onTins,freeTin,on
                       <span><strong style={{fontWeight:500,color:"var(--ink)"}}>{tinName(kind)}s:</strong> {sum}{g&&t===0&&tin.freeUnused?" - first one FREE":""}</span>
                       <span className="qty-ctrl"><button className="qty-btn" onClick={()=>onTins(i,t-1)}>-</button><span className="qty-num">{t}</span><button className="qty-btn" disabled={t>=item.qty} onClick={()=>onTins(i,t+1)}>+</button></span>
                     </div>
-                    {g&&nGift>1&&!holder&&!tin.freeUnused&&<button type="button" onClick={()=>onUseFree(item.uid)} style={{background:"none",border:"none",padding:"6px 0 0",fontSize:13,color:"var(--gold)",textDecoration:"underline",cursor:"pointer"}}>Use my free tin here</button>}
+                    {g&&nGift>1&&!holder&&!tin.freeUnused&&<button type="button" onClick={()=>onUseFree(item.uid)} style={{background:"none",border:"none",padding:"6px 0 0",fontSize:13,color:"var(--gold-t)",textDecoration:"underline",cursor:"pointer"}}>Use my free tin here</button>}
                   </div>;
                 })()}
               </div>
@@ -2788,7 +2840,7 @@ function CartDrawer({notice,onDismissNotice,cart,onClose,onQty,onTins,freeTin,on
           </div>}
         </div>
         <div className="cart-foot">
-          {!kit.eligible&&kit.jewelry>0&&<div style={{fontSize:14,color:"var(--gold)",marginBottom:10,lineHeight:1.5}}>Add EGP {kit.toGo} more for a free care kit</div>}
+          {!kit.eligible&&kit.jewelry>0&&<div style={{fontSize:14,color:"var(--gold-t)",marginBottom:10,lineHeight:1.5}}>Add EGP {kit.toGo} more for a free care kit</div>}
           {promos.length<MAX_PROMOS&&<div style={{display:"flex",gap:6,marginBottom:12}}>
             <input value={promoInput} onChange={e=>setPromoInput(e.target.value)} placeholder="Promo code" style={{flex:1,padding:"9px 10px",fontSize:14,border:"1px solid rgba(26,18,10,.15)",background:"var(--cr)",color:"var(--ink)"}}/>
             <button type="button" className="btn btn-dark" style={{padding:"9px 16px",fontSize:13}} onClick={tryApply}>Apply</button>
@@ -2796,30 +2848,30 @@ function CartDrawer({notice,onDismissNotice,cart,onClose,onQty,onTins,freeTin,on
           {promoErr&&<p style={{fontSize:13,color:"#c0392b",marginTop:-6,marginBottom:10}}>{promoErr}</p>}
           {promos.map(p=>(
             <div key={p.code} style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8,padding:"8px 10px",background:"rgba(6,35,24,.05)"}}>
-              <span style={{fontSize:14,color:"var(--gold)"}}>Code {p.code} applied (-{Math.round(p.percent*100)}%)</span>
+              <span style={{fontSize:14,color:"var(--gold-t)"}}>Code {p.code} applied (-{Math.round(p.percent*100)}%)</span>
               <button type="button" onClick={()=>onRemovePromo(p.code)} style={{background:"none",border:"none",color:"var(--ink3)",fontSize:13,cursor:"pointer",textDecoration:"underline"}}>Remove</button>
             </div>
           ))}
           {BLACK_FRIDAY&&<div className="bf-box">
-            <div style={{fontSize:12,letterSpacing:".2em",textTransform:"uppercase",color:"var(--gold)",marginBottom:6}}>&#10022; Black Friday</div>
+            <div style={{fontSize:12,letterSpacing:".2em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:6}}>&#10022; Black Friday</div>
             <div style={{fontSize:14,lineHeight:1.6}}>{bf.freeCount>0
-              ?<>{bf.freeCount>1?bf.freeCount+" of your pieces are":"One of your pieces is"} <strong style={{color:"var(--gold)"}}>on us</strong> (-{fmt(bf.value)})</>
-              :<>Add {bf.toNext} more piece{bf.toNext>1?"s":""} and one is <strong style={{color:"var(--gold)"}}>on us</strong></>}</div>
+              ?<>{bf.freeCount>1?bf.freeCount+" of your pieces are":"One of your pieces is"} <strong style={{color:"var(--gold-t)"}}>on us</strong> (-{fmt(bf.value)})</>
+              :<>Add {bf.toNext} more piece{bf.toNext>1?"s":""} and one is <strong style={{color:"var(--gold-t)"}}>on us</strong></>}</div>
             {bf.freeCount>0&&<div style={{fontSize:12,opacity:.65,marginTop:2}}>{bf.toNext===3?"":"Add "+bf.toNext+" more and another is on us"}</div>}
             <div style={{fontSize:14,lineHeight:1.6,marginTop:6}}>{gifts>0
-              ?<>&#127873; <strong style={{color:"var(--gold)"}}>{gifts} mystery gift{gifts>1?"s":""}</strong> will be added to your order</>
+              ?<>&#127873; <strong style={{color:"var(--gold-t)"}}>{gifts} mystery gift{gifts>1?"s":""}</strong> will be added to your order</>
               :<>&#127873; Spend {fmt(MYSTERY_STEP-merchFinal)} more to unlock a mystery gift</>}</div>
             {gifts>0&&<div style={{fontSize:12,opacity:.65,marginTop:2}}>Another gift in {fmt(toNextGift)}</div>}
           </div>}
           {(promos.length>0||bf.value>0||tin.total>0)&&<div className="cart-total-row"><span className="cart-total-label">Subtotal</span><span className="cart-total-val">{fmt(total)}</span></div>}
           {tin.black>0&&<div className="cart-total-row"><span className="cart-total-label">Small black tin{tin.black>1?"s x"+tin.black:""}</span><span className="cart-total-val">{fmt(tin.blackFee)}</span></div>}
           {tin.copper>0&&<div className="cart-total-row"><span className="cart-total-label">Large copper-coloured tin{tin.copper>1?"s x"+tin.copper:""}{tin.free>0&&tin.copperFee>0?" (1 free)":""}</span><span className="cart-total-val">{tin.copperFee>0?fmt(tin.copperFee):"FREE"}</span></div>}
-          {bf.value>0&&<div className="cart-total-row"><span className="cart-total-label">Black Friday - {bf.freeCount} on us</span><span className="cart-total-val" style={{color:"var(--gold)"}}>-{fmt(bf.value)}</span></div>}
-          {promos.length>0&&<div className="cart-total-row"><span className="cart-total-label">Discount</span><span className="cart-total-val" style={{color:"var(--gold)"}}>-{fmt(discount)}</span></div>}
-          {gifts>0&&<div className="cart-total-row"><span className="cart-total-label">Mystery gift x{gifts}</span><span className="cart-total-val" style={{color:"var(--gold)"}}>FREE</span></div>}
+          {bf.value>0&&<div className="cart-total-row"><span className="cart-total-label">Black Friday - {bf.freeCount} on us</span><span className="cart-total-val" style={{color:"var(--gold-t)"}}>-{fmt(bf.value)}</span></div>}
+          {promos.length>0&&<div className="cart-total-row"><span className="cart-total-label">Discount</span><span className="cart-total-val" style={{color:"var(--gold-t)"}}>-{fmt(discount)}</span></div>}
+          {gifts>0&&<div className="cart-total-row"><span className="cart-total-label">Mystery gift x{gifts}</span><span className="cart-total-val" style={{color:"var(--gold-t)"}}>FREE</span></div>}
           <div className="cart-total-row"><span className="cart-total-label">Total</span><span className="cart-total-val">{fmt(finalTotal)}</span></div>
           <p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.5,margin:"10px 0 0",textAlign:"center"}}>{DELIVERY_NOTE}</p>
-          <button type="button" onClick={()=>{if(window.__dorraGo)window.__dorraGo("howto");}} style={{display:"block",margin:"6px auto 0",background:"none",border:"none",fontSize:14,color:"var(--gold)",textDecoration:"underline",cursor:"pointer"}}>How to order</button>
+          <button type="button" onClick={()=>{if(window.__dorraGo)window.__dorraGo("howto");}} style={{display:"block",margin:"6px auto 0",background:"none",border:"none",fontSize:14,color:"var(--gold-t)",textDecoration:"underline",cursor:"pointer"}}>How to order</button>
           <button className="btn btn-gold btn-full" style={{padding:"15px",fontSize:13,letterSpacing:".02em",marginTop:10}} onClick={onCk}>Proceed to Checkout</button>
         </div>
       </div>
@@ -3046,9 +3098,9 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
       {customItems.map((i,idx2)=><div key={"c"+idx2} className="order-row"><span style={{color:"var(--ink)"}}>{i.product.name} x{i.qty} <span style={{fontSize:14,color:"var(--ink)"}}>{i.product.isFromScratch?"(bespoke)":"(swapped stones, 40% deposit)"}</span>{lineInfo(i).length>0&&<span style={{display:"block",fontSize:13,opacity:.8}}>{lineInfo(i).join(" · ")}</span>}</span><span>{fmt(i.price*i.qty)}</span></div>)}
       {cart.map((i,ix)=>{const l=tin.lines[ix];if(!l.tins)return null;return<div key={"t"+ix} className="order-row"><span>{tinName(l.kind)}{l.tins>1?" x"+l.tins:""}{l.free?(l.paid>0?" (1 free)":" (free)"):""} - for {i.product.name}</span><span>{l.paid>0?fmt(l.paid*TIN_PRICE):"Free"}</span></div>;})}
       <div className="order-row"><span>Shipping</span><span>EGP {ship}</span></div>
-      {bf.value>0&&<div className="order-row"><span style={{color:"var(--gold)"}}>Black Friday - {bf.freeCount>1?bf.freeCount+" pieces":"1 piece"} on us</span><span style={{color:"var(--gold)"}}>-{fmt(bf.value)}</span></div>}
-      {gifts>0&&<div className="order-row"><span style={{color:"var(--gold)"}}>&#127873; Mystery gift x{gifts}</span><span style={{color:"var(--gold)"}}>FREE</span></div>}
-      {promos.length>0&&<div className="order-row"><span style={{color:"var(--gold)"}}>Promo {promos.map(p=>p.code).join(" + ")} (-{Math.round(promoPercent*100)}%)</span><span style={{color:"var(--gold)"}}>-{fmt(discount)}</span></div>}
+      {bf.value>0&&<div className="order-row"><span style={{color:"var(--gold-t)"}}>Black Friday - {bf.freeCount>1?bf.freeCount+" pieces":"1 piece"} on us</span><span style={{color:"var(--gold-t)"}}>-{fmt(bf.value)}</span></div>}
+      {gifts>0&&<div className="order-row"><span style={{color:"var(--gold-t)"}}>&#127873; Mystery gift x{gifts}</span><span style={{color:"var(--gold-t)"}}>FREE</span></div>}
+      {promos.length>0&&<div className="order-row"><span style={{color:"var(--gold-t)"}}>Promo {promos.map(p=>p.code).join(" + ")} (-{Math.round(promoPercent*100)}%)</span><span style={{color:"var(--gold-t)"}}>-{fmt(discount)}</span></div>}
       <div className="order-total-row"><span className="order-total-label">Total</span><span className="order-total-val">{fmt(tot)}</span></div>
       {hasFromScratch&&customSub>0&&!isFullOnline&&<div style={{marginTop:10,padding:"11px 13px",background:"rgba(184,145,60,.07)",borderLeft:"2px solid rgba(184,145,60,.28)"}}>
         <div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--ink3)",marginBottom:8}}>What you pay now</div>
@@ -3066,7 +3118,7 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
 
   const PayOpt=({opt})=>(
     <button onClick={()=>setPay(opt.id)} style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"11px 14px",background:pay===opt.id?"var(--g)":"var(--cr2)",border:pay===opt.id?"1px solid rgba(184,145,60,.4)":"1px solid rgba(26,18,10,.1)",cursor:"pointer",textAlign:"left",width:"100%",marginBottom:4,transition:"all .2s"}}>
-      <div><div style={{fontFamily:"var(--serif)",fontSize:15,color:pay===opt.id?"var(--cr)":"var(--ink)"}}>{opt.label}</div><div style={{fontSize:14,color:pay===opt.id?"rgba(245,239,227,.5)":"var(--ink3)",marginTop:1}}>{opt.sub}</div></div>
+      <div><div style={{fontFamily:"var(--sans)",fontSize:15,color:pay===opt.id?"var(--cr)":"var(--ink)"}}>{opt.label}</div><div style={{fontSize:14,color:pay===opt.id?"rgba(245,239,227,.5)":"var(--ink3)",marginTop:1}}>{opt.sub}</div></div>
       <div style={{width:14,height:14,borderRadius:"50%",border:"1px solid",borderColor:pay===opt.id?"var(--gold)":"rgba(26,18,10,.2)",background:pay===opt.id?"var(--gold)":"transparent",flexShrink:0}}/>
     </button>
   );
@@ -3091,7 +3143,7 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
             </div>
           </div>
           </div>
-          <button className="modal-close" aria-label="Close checkout" onClick={closeCk} style={{fontSize:22,fontWeight:200,lineHeight:1,padding:"4px 8px"}}>&#x2715;</button>
+          <button className="modal-close" aria-label="Close checkout" onClick={closeCk} style={{fontSize:22,fontWeight:400,lineHeight:1,padding:"4px 8px"}}>&#x2715;</button>
         </div>
         <div className="modal-body">
           {step===1&&<>
@@ -3120,13 +3172,13 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
               if(sugg.length===0)return null;
               return(
                 <div style={{marginTop:6,marginBottom:18}}>
-                  <div style={{fontSize:13,letterSpacing:".08em",textTransform:"uppercase",color:"var(--gold)",marginBottom:10}}>You might also like</div>
+                  <div style={{fontSize:13,letterSpacing:".08em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:10}}>You might also like</div>
                   <div style={{display:"flex",gap:10,overflowX:"auto",paddingBottom:4,WebkitOverflowScrolling:"touch"}}>
                     {sugg.map(p=>(
                       <div key={p.id} style={{flex:"0 0 118px",background:"var(--cr2)",border:"1px solid rgba(26,18,10,.1)"}}>
                         {IMGS[p.img]&&<div style={{height:90,overflow:"hidden"}}><img src={IMGS[p.img]} alt={p.name} style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/></div>}
                         <div style={{padding:"7px 8px"}}>
-                          <div style={{fontFamily:"var(--serif)",fontSize:13,color:"var(--ink)",marginBottom:2,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.name}</div>
+                          <div style={{fontFamily:"var(--sans)",fontSize:13,color:"var(--ink)",marginBottom:2,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.name}</div>
                           <div style={{fontSize:13,color:"var(--ink3)",marginBottom:6}}>{fmt(p.price)}</div>
                           <button type="button" onClick={()=>{if(!onAddCart)return;if(p.sizes&&p.sizes.length){setPickFor(pickFor&&pickFor.id===p.id?null:p);}else onAddCart({...p,wireColor:p.photoFinish||"gold"},p.stones,p.price,"");}}
                             style={{width:"100%",padding:"6px",fontSize:12,letterSpacing:".06em",textTransform:"uppercase",background:"var(--g)",color:"var(--cr)",border:"none",cursor:"pointer"}}>+ Add</button>
@@ -3163,16 +3215,16 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
                   <span aria-label="Instapay number 0 1 0, 2 0 6 2, 4 2 6 6" style={{fontFamily:"var(--sans)",fontVariantNumeric:"lining-nums tabular-nums",fontFeatureSettings:'"lnum" 1,"tnum" 1',fontSize:30,fontWeight:500,letterSpacing:".06em",color:"var(--ink)",whiteSpace:"nowrap",userSelect:"all"}}>010 2062 4266</span>
                   <button type="button" className="btn btn-outline" onClick={copyNum} style={{padding:"10px 18px",fontSize:14,minHeight:44}}>{copied?"Copied":"Copy number"}</button>
                 </div>
-                <p style={{fontSize:14,color:"var(--gold)",fontWeight:400}}>Your order will be processed as soon as payment is received and confirmed.</p>
+                <p style={{fontSize:14,color:"var(--gold-t)",fontWeight:400}}>Your order will be processed as soon as payment is received and confirmed.</p>
               </div>
               <div className="field">
-                <label className="field-label" htmlFor="checkout-proof">Payment Screenshot * <span style={{fontSize:13,color:"var(--ink3)",fontWeight:300,letterSpacing:0,textTransform:"none"}}>(required)</span></label>
+                <label className="field-label" htmlFor="checkout-proof">Payment Screenshot * <span style={{fontSize:13,color:"var(--ink3)",fontWeight:400,letterSpacing:0,textTransform:"none"}}>(required)</span></label>
                 <p style={{fontSize:14,color:"var(--ink3)",marginBottom:8,lineHeight:1.65}}>Upload a screenshot of your transfer. Your order is processed after we verify it.</p>
                 <input type="file" id="checkout-proof" name="payment-screenshot" accept="image/*" aria-invalid={!!errs.shot} onChange={e=>{const f=e.target.files[0];if(!f)return;clr("shot");const r=new FileReader();r.onload=ev=>shrinkImage(ev.target.result,1400,small=>setInstScreenshot(small));r.readAsDataURL(f);}} style={{fontSize:16,color:"var(--ink3)"}}/>
                 {errMsg("shot")}
-                {instScreenshot&&<div style={{marginTop:8,padding:"6px",background:"var(--cr2)",border:"1px solid rgba(184,145,60,.15)"}}><img src={instScreenshot} alt="payment proof" style={{maxHeight:140,maxWidth:"100%",objectFit:"contain",display:"block"}}/><p style={{fontSize:13,color:"var(--gold)",marginTop:4}}>Screenshot uploaded</p></div>}
+                {instScreenshot&&<div style={{marginTop:8,padding:"6px",background:"var(--cr2)",border:"1px solid rgba(184,145,60,.15)"}}><img src={instScreenshot} alt="payment proof" style={{maxHeight:140,maxWidth:"100%",objectFit:"contain",display:"block"}}/><p style={{fontSize:13,color:"var(--gold-t)",marginTop:4}}>Screenshot uploaded</p></div>}
               </div>
-              <div className="field" style={{marginBottom:0}}><label className="field-label" htmlFor="checkout-ref">Reference Number <span style={{fontSize:13,color:"var(--ink3)",fontWeight:300,letterSpacing:0,textTransform:"none"}}>(optional)</span></label><input className="field-input" id="checkout-ref" name="reference" autoComplete="off" placeholder="e.g. TXN123456789" value={instRef} onChange={e=>setInstRef(e.target.value)}/></div>
+              <div className="field" style={{marginBottom:0}}><label className="field-label" htmlFor="checkout-ref">Reference Number <span style={{fontSize:13,color:"var(--ink3)",fontWeight:400,letterSpacing:0,textTransform:"none"}}>(optional)</span></label><input className="field-input" id="checkout-ref" name="reference" autoComplete="off" placeholder="e.g. TXN123456789" value={instRef} onChange={e=>setInstRef(e.target.value)}/></div>
             </div>}
             {needCard&&<div className="pay-box">
               <div className="field"><label className="field-label">Card Number</label><input className="field-input" placeholder="1234 5678 9012 3456" maxLength={16} value={cardN} onChange={e=>setCardN(e.target.value.replace(/[^0-9]/g,""))}/></div>
@@ -3221,19 +3273,19 @@ function OrderConfirm({order,onClose}){
         <div style={{background:"#062318",textAlign:"center",padding:"28px 24px"}}>
           {IMGS.logo
             ?<img src={IMGS.logo} alt="Dorra" style={{height:56,width:"auto",objectFit:"contain",display:"inline-block"}}/>
-            :<div style={{fontFamily:"var(--serif)",fontSize:32,color:"var(--gold)",fontWeight:300,fontStyle:"italic"}}>Dorra</div>}
-          <p style={{fontSize:13,letterSpacing:".38em",textTransform:"uppercase",color:"rgba(184,145,60,.6)",marginTop:10}}>Order Confirmed</p>
+            :<div style={{fontFamily:"var(--serif)",fontSize:32,color:"var(--gold-t)",fontWeight:400,fontStyle:"italic"}}>Dorra</div>}
+          <p style={{fontSize:13,letterSpacing:".38em",textTransform:"uppercase",color:"var(--gold-t)",marginTop:10}}>Order Confirmed</p>
         </div>
         <div style={{padding:"28px 24px",textAlign:"center"}}>
-          <span style={{fontSize:13,letterSpacing:".4em",textTransform:"uppercase",color:"var(--gold)",display:"block",marginBottom:12}}>Order Confirmed</span>
-          <h2 style={{fontFamily:"var(--serif)",fontSize:28,fontWeight:300,color:"var(--ink)",marginBottom:8}}>Thank you, {order.customer.name.split(" ")[0]}.</h2>
+          <span style={{fontSize:13,letterSpacing:".4em",textTransform:"uppercase",color:"var(--gold-t)",display:"block",marginBottom:12}}>Order Confirmed</span>
+          <h2 style={{fontFamily:"var(--serif)",fontSize:28,fontWeight:400,color:"var(--ink)",marginBottom:8}}>Thank you, {order.customer.name.split(" ")[0]}.</h2>
           <p style={{fontSize:15,color:"var(--ink3)",lineHeight:1.85,marginBottom:16}}>Your order <strong style={{color:"var(--ink)"}}>{order.ref}</strong> has been received. We will confirm by email within 24 hours and begin preparing your piece by hand in Egypt.</p>
           <div style={{background:"var(--cr2)",padding:"12px 16px",marginBottom:16,textAlign:"left"}}>
             {order.items.map((it,i)=><div key={i} style={{display:"flex",justifyContent:"space-between",fontSize:15,marginBottom:4}}><span style={{color:"var(--ink3)"}}>{it.name} x{it.qty}</span><span>{fmt(it.price*it.qty)}</span></div>)}
             {order.items.filter(it=>it.tins>0).map((it,i)=>{const paid=it.tins-(it.freeTin||0);return<div key={"t"+i} style={{display:"flex",justifyContent:"space-between",fontSize:15,marginBottom:4}}><span style={{color:"var(--ink3)"}}>{tinName(it.tinKind||tinKindForType(it.type))}{it.tins>1?" x"+it.tins:""}{it.freeTin?(paid>0?" (1 free)":" (free)"):""} - {it.name}</span><span>{paid>0?fmt(paid*TIN_PRICE):"Free"}</span></div>;})}
             <div style={{display:"flex",justifyContent:"space-between",fontSize:15,paddingTop:8,borderTop:"1px solid rgba(26,18,10,.08)",fontWeight:500}}><span>Total</span><span>{fmt(order.total)}</span></div>
           </div>
-          {order.dueNow>0&&order.dueNow<order.total&&<p style={{fontSize:14,color:"var(--gold)",marginBottom:12}}>Amount due now: {fmt(order.dueNow)} - Remaining on delivery: {fmt(order.dueOnDelivery)}</p>}
+          {order.dueNow>0&&order.dueNow<order.total&&<p style={{fontSize:14,color:"var(--gold-t)",marginBottom:12}}>Amount due now: {fmt(order.dueNow)} - Remaining on delivery: {fmt(order.dueOnDelivery)}</p>}
           <button className="btn btn-dark btn-full" style={{padding:"13px"}} onClick={onClose}>Continue Shopping</button>
         </div>
       </div>
@@ -3251,7 +3303,7 @@ function AllPage({onP,onA}){
   let filtered=filter==="all"?featured:featured.filter(p=>p.type===filter);
   if(sort==="price_asc")filtered=[...filtered].sort((a,b)=>a.price-b.price);
   else if(sort==="price_desc")filtered=[...filtered].sort((a,b)=>b.price-a.price);
-  return(<div style={{paddingTop:64}}>
+  return(<div className="pg-top">
     <div className="page-header">
       <span className="page-header-tag" data-rv>The Collection</span>
       <h1 className="page-header-title" data-rv data-d="1">All Pieces</h1>
@@ -3281,7 +3333,7 @@ function AllPage({onP,onA}){
         ))}
       </div>
       {filtered.length===0
-        ?<p style={{textAlign:"center",padding:"52px 0",color:"var(--ink3)",fontFamily:"var(--serif)",fontSize:18,fontWeight:300}}>No pieces in this category yet.</p>
+        ?<p style={{textAlign:"center",padding:"52px 0",color:"var(--ink3)",fontFamily:"var(--serif)",fontSize:18,fontWeight:400}}>No pieces in this category yet.</p>
         :<div className="pgrid" data-rv>{filtered.map(p=><PC key={p.id} product={p} onV={onP} onA={onA}/>)}</div>}
     </div>
   </div>);
@@ -3310,20 +3362,20 @@ const HOWTO_FAQ=[
 ];
 function HowToOrderPage({setPage}){
   useRv();
-  return(<div style={{paddingTop:64}}>
-    <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(64px + var(--bf))",zIndex:500}}>
+  return(<div className="pg-top">
+    <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(var(--navh) + var(--bf))",zIndex:500}}>
       <button onClick={()=>{if(window.__dorraGo)window.__dorraGo("home");}} style={{background:"none",border:"none",cursor:"pointer",fontSize:15,color:"var(--ink3)",letterSpacing:".07em",textTransform:"uppercase",display:"flex",alignItems:"center",gap:6,padding:"6px 0"}}>&#8592; Home</button>
     </div>
     <div className="page-header"><span className="page-header-tag" data-rv>Ordering</span><h1 className="page-header-title" data-rv data-d="1">How to order</h1></div>
     <div className="section-cream" style={{maxWidth:640,margin:"0 auto"}}>
       <ol style={{listStyle:"none",padding:0,margin:"0 0 36px"}}>
         {HOWTO_STEPS.map((t,i)=><li key={i} style={{display:"flex",gap:14,alignItems:"flex-start",marginBottom:16}}>
-          <span style={{fontFamily:"var(--serif)",fontSize:22,color:"var(--gold)",minWidth:28,lineHeight:1.2}}>{i+1}</span>
+          <span style={{fontFamily:"var(--serif)",fontSize:22,color:"var(--gold-t)",minWidth:28,lineHeight:1.2}}>{i+1}</span>
           <span style={{fontSize:16,color:"var(--ink)",lineHeight:1.65}}>{t}</span>
         </li>)}
       </ol>
       {HOWTO_FAQ.map(([title,qs])=><div key={title} style={{marginBottom:26}}>
-        <h2 style={{fontFamily:"var(--serif)",fontSize:22,fontWeight:300,color:"var(--ink)",margin:"0 0 10px"}}>{title}</h2>
+        <h2 style={{fontFamily:"var(--serif)",fontSize:22,fontWeight:400,color:"var(--ink)",margin:"0 0 10px"}}>{title}</h2>
         {qs.map(([q,a])=><div key={q} style={{marginBottom:12}}>
           <div style={{fontSize:15,fontWeight:500,color:"var(--ink)",marginBottom:2}}>{q}</div>
           <div style={{fontSize:15,color:"var(--ink3)",lineHeight:1.7}}>{a}</div>
@@ -3363,7 +3415,7 @@ function RingSizeGuide({onClose}){
         <li>Measure the string in mm.</li>
       </ol>
       <table style={{width:"100%",borderCollapse:"collapse",fontSize:15,marginBottom:12}}>
-        <thead><tr><th style={{textAlign:"left",padding:"6px 0",color:"var(--gold)",fontWeight:400,fontSize:13,letterSpacing:".06em",textTransform:"uppercase"}}>US size</th><th style={{textAlign:"right",padding:"6px 0",color:"var(--gold)",fontWeight:400,fontSize:13,letterSpacing:".06em",textTransform:"uppercase"}}>Finger (mm)</th></tr></thead>
+        <thead><tr><th style={{textAlign:"left",padding:"6px 0",color:"var(--gold-t)",fontWeight:400,fontSize:13,letterSpacing:".06em",textTransform:"uppercase"}}>US size</th><th style={{textAlign:"right",padding:"6px 0",color:"var(--gold-t)",fontWeight:400,fontSize:13,letterSpacing:".06em",textTransform:"uppercase"}}>Finger (mm)</th></tr></thead>
         <tbody>{rows.map(([a,b])=><tr key={a} style={{borderTop:"1px solid rgba(26,18,10,.1)"}}><td style={{padding:"7px 0",color:"var(--ink)"}}>US {a}</td><td style={{padding:"7px 0",textAlign:"right",color:"var(--ink)"}}>{b}</td></tr>)}</tbody>
       </table>
       <p style={{fontSize:15,color:"var(--ink)",margin:0,lineHeight:1.6}}>Between two sizes, take the bigger one.</p>
@@ -3379,26 +3431,26 @@ function ReturnsPage({setPage}){
     try{await apiPost("/api/orders/returns",{ref:form.code,name:form.name,address:form.address,reason:form.reason});}catch(e){console.error(e);}
     setSent(true);
   };
-  return(<div style={{paddingTop:64}}>
-      <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(64px + var(--bf))",zIndex:500}}>
+  return(<div className="pg-top">
+      <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(var(--navh) + var(--bf))",zIndex:500}}>
         <button onClick={()=>{if(window.__dorraGo)window.__dorraGo("home");}} style={{background:"none",border:"none",cursor:"pointer",fontSize:15,color:"var(--ink3)",letterSpacing:".07em",textTransform:"uppercase",display:"flex",alignItems:"center",gap:6,padding:"6px 0"}}>&#8592; Home</button>
       </div>
       
     <div className="page-header"><span className="page-header-tag" data-rv>After Your Order</span><h1 className="page-header-title" data-rv data-d="1">Returns</h1><p className="page-header-sub" data-rv data-d="2">We review every return request and reply within 2-3 business days.</p></div>
     <div className="section-cream" style={{maxWidth:560,margin:"0 auto"}}>
       <div style={{marginBottom:28,paddingBottom:24,borderBottom:"1px solid rgba(26,18,10,.08)"}} data-rv>
-        <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(22px,2.6vw,28px)",fontWeight:300,color:"var(--ink)",margin:"0 0 14px"}}>Returns policy</h2>
+        <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(22px,2.6vw,28px)",fontWeight:400,color:"var(--ink)",margin:"0 0 14px"}}>Returns policy</h2>
         {[["Return period","You can request a return within 14 days of delivery."],
           ["Return shipping","Dorra arranges collection from your address. The collection fee is paid by you and is deducted from your refund."],
           ["Custom pieces and swapped stones","Pieces in their original design can be returned within 14 days of delivery. Custom pieces and pieces with swapped stones can't be returned unless they arrive faulty or damaged."],
           ["Deposits","A deposit is non-refundable once we have started making your piece. Before we start, it can be refunded."]].map(([t,tx])=>(
           <div key={t} style={{marginBottom:12}}>
-            <div style={{fontSize:12,letterSpacing:".18em",textTransform:"uppercase",color:"var(--gold)",marginBottom:3}}>{t}</div>
-            <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.75,fontWeight:300,margin:0}}>{tx}</p>
+            <div style={{fontSize:12,letterSpacing:".18em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:3}}>{t}</div>
+            <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.75,fontWeight:400,margin:0}}>{tx}</p>
           </div>))}
-        <p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.7,fontWeight:300,margin:"14px 0 0",fontStyle:"italic"}}>To start a return, fill in the form below.</p>
+        <p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.7,fontWeight:400,margin:"14px 0 0",fontStyle:"italic"}}>To start a return, fill in the form below.</p>
       </div>
-      {sent?<div style={{textAlign:"center",padding:"40px 0"}}><div style={{fontFamily:"var(--serif)",fontSize:44,color:"var(--gold)",marginBottom:12}}>*</div><p style={{fontSize:13,color:"var(--ink3)"}}>Your request has been received. This is not yet a confirmation  our team will review and contact you within 2-3 business days.</p><button className="btn btn-dark" style={{marginTop:12}} onClick={()=>setSent(false)}>Submit Another</button></div>
+      {sent?<div style={{textAlign:"center",padding:"40px 0"}}><div style={{fontFamily:"var(--serif)",fontSize:44,color:"var(--gold-t)",marginBottom:12}}>*</div><p style={{fontSize:13,color:"var(--ink3)"}}>Your request has been received. This is not yet a confirmation  our team will review and contact you within 2-3 business days.</p><button className="btn btn-dark" style={{marginTop:12}} onClick={()=>setSent(false)}>Submit Another</button></div>
       :<div>
         <div className="field"><label className="field-label">Order Reference Code *</label><input className="field-input" placeholder="e.g. DRR-ABC123" value={form.code} onChange={e=>setForm({...form,code:e.target.value})}/></div>
         <div className="field"><label className="field-label">Your Name *</label><input className="field-input" placeholder="Full name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></div>
@@ -3423,14 +3475,14 @@ function ExchangesPage({setPage}){
     try{await apiPost("/api/orders/exchanges",{ref:form.code,name:form.name,address:form.address,reason:form.reason});}catch(e){console.error(e);}
     setSent(true);
   };
-  return(<div style={{paddingTop:64}}>
-      <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(64px + var(--bf))",zIndex:500}}>
+  return(<div className="pg-top">
+      <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(var(--navh) + var(--bf))",zIndex:500}}>
         <button onClick={()=>{if(window.__dorraGo)window.__dorraGo("home");}} style={{background:"none",border:"none",cursor:"pointer",fontSize:15,color:"var(--ink3)",letterSpacing:".07em",textTransform:"uppercase",display:"flex",alignItems:"center",gap:6,padding:"6px 0"}}>&#8592; Home</button>
       </div>
       
     <div className="page-header"><span className="page-header-tag" data-rv>After Your Order</span><h1 className="page-header-title" data-rv data-d="1">Exchanges</h1><p className="page-header-sub" data-rv data-d="2">Sizing or stone adjustments handled with care.</p></div>
     <div className="section-cream" style={{maxWidth:560,margin:"0 auto"}}>
-      {sent?<div style={{textAlign:"center",padding:"40px 0"}}><div style={{fontFamily:"var(--serif)",fontSize:44,color:"var(--gold)",marginBottom:12}}>*</div><p style={{fontSize:13,color:"var(--ink3)"}}>Your request has been received. This is not yet a confirmation  our team will review and contact you within 2-3 business days.</p><button className="btn btn-dark" style={{marginTop:12}} onClick={()=>setSent(false)}>Submit Another</button></div>
+      {sent?<div style={{textAlign:"center",padding:"40px 0"}}><div style={{fontFamily:"var(--serif)",fontSize:44,color:"var(--gold-t)",marginBottom:12}}>*</div><p style={{fontSize:13,color:"var(--ink3)"}}>Your request has been received. This is not yet a confirmation  our team will review and contact you within 2-3 business days.</p><button className="btn btn-dark" style={{marginTop:12}} onClick={()=>setSent(false)}>Submit Another</button></div>
       :<div>
         <div className="field"><label className="field-label">Order Reference Code *</label><input className="field-input" placeholder="e.g. DRR-ABC123" value={form.code} onChange={e=>setForm({...form,code:e.target.value})}/></div>
         <div className="field"><label className="field-label">Your Name *</label><input className="field-input" placeholder="Full name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></div>
@@ -3475,8 +3527,8 @@ function ReviewsPage(){
       else setPublished(JSON.parse(localStorage.getItem("dorra_reviews_published")||"[]"));
     }).catch(()=>setPublished(JSON.parse(localStorage.getItem("dorra_reviews_published")||"[]")));
   },[]);
-  return(<div style={{paddingTop:64}}>
-      <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(64px + var(--bf))",zIndex:500}}>
+  return(<div className="pg-top">
+      <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(var(--navh) + var(--bf))",zIndex:500}}>
         <button onClick={()=>{if(window.__dorraGo)window.__dorraGo("home");}} style={{background:"none",border:"none",cursor:"pointer",fontSize:15,color:"var(--ink3)",letterSpacing:".07em",textTransform:"uppercase",display:"flex",alignItems:"center",gap:6,padding:"6px 0"}}>&#8592; Home</button>
       </div>
       
@@ -3485,11 +3537,11 @@ function ReviewsPage(){
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(280px,1fr))",gap:2,width:"100%",boxSizing:"border-box"}}>
         {published.map((rev,i)=>(
           <div key={rev.id||i} style={{background:"var(--cr)",padding:"28px 24px",borderTop:"2px solid var(--gold)",boxSizing:"border-box",minWidth:0,overflow:"hidden"}}>
-            <p style={{fontFamily:"var(--serif)",fontSize:"clamp(15px,1.4vw,18px)",fontWeight:300,color:"var(--ink)",lineHeight:1.75,marginBottom:16,fontStyle:"italic"}}>"{rev.text}"</p>
+            <p style={{fontFamily:"var(--serif)",fontSize:"clamp(15px,1.4vw,18px)",fontWeight:400,color:"var(--ink)",lineHeight:1.75,marginBottom:16,fontStyle:"italic"}}>"{rev.text}"</p>
             {rev.img&&<img src={rev.img} alt={rev.name} style={{width:"100%",maxHeight:200,objectFit:"cover",marginBottom:12,display:"block"}}/>}
             <div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between"}}>
-              <span style={{fontFamily:"var(--serif)",fontSize:13,color:"var(--ink)",letterSpacing:".04em"}}>{rev.name}</span>
-              {rev.piece&&<span style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold)",opacity:.7}}>{rev.piece}</span>}
+              <span style={{fontFamily:"var(--sans)",fontSize:13,color:"var(--ink)",letterSpacing:".04em"}}>{rev.name}</span>
+              {rev.piece&&<span style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",opacity:.7}}>{rev.piece}</span>}
             </div>
           </div>
         ))}
@@ -3498,14 +3550,14 @@ function ReviewsPage(){
     <div style={{background:"var(--g)",padding:"40px 20px"}}>
       <div style={{maxWidth:560,margin:"0 auto",width:"100%",boxSizing:"border-box"}}>
         <span className="sec-label sec-label-dark" style={{display:"block",marginBottom:10}}>Share Yours</span>
-        <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(22px,2.6vw,38px)",fontWeight:300,color:"var(--cr)",marginBottom:8}}>Your experience, in your words.</h2>
+        <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(22px,2.6vw,38px)",fontWeight:400,color:"var(--cr)",marginBottom:8}}>Your experience, in your words.</h2>
         <div style={{width:28,height:1,background:"var(--gold)",marginBottom:24}}/>
-        {sent?<div style={{textAlign:"center",padding:"32px 0"}}><div style={{fontFamily:"var(--serif)",fontSize:44,color:"var(--gold)",marginBottom:12}}>*</div><p style={{fontSize:13,color:"rgba(245,239,227,.55)"}}>Thank you for sharing your experience.</p><button className="btn btn-ghost" style={{marginTop:16}} onClick={()=>setSent(false)}>Write Another</button></div>
+        {sent?<div style={{textAlign:"center",padding:"32px 0"}}><div style={{fontFamily:"var(--serif)",fontSize:44,color:"var(--gold-t)",marginBottom:12}}>*</div><p style={{fontSize:13,color:"var(--cream-t)"}}>Thank you for sharing your experience.</p><button className="btn btn-ghost" style={{marginTop:16}} onClick={()=>setSent(false)}>Write Another</button></div>
         :<div>
-          <div className="field"><label className="field-label" style={{color:"rgba(245,239,227,.45)"}}>Your Name *</label><input className="field-input" style={{background:"rgba(245,239,227,.05)",color:"var(--cr)",borderBottomColor:"rgba(184,145,60,.2)"}} placeholder="Your name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></div>
-          <div className="field"><label className="field-label" style={{color:"rgba(245,239,227,.45)"}}>Which piece?</label><input className="field-input" style={{background:"rgba(245,239,227,.05)",color:"var(--cr)",borderBottomColor:"rgba(184,145,60,.2)"}} placeholder="e.g. Sinai Bracelet" value={form.piece} onChange={e=>setForm({...form,piece:e.target.value})}/></div>
-          <div className="field"><label className="field-label" style={{color:"rgba(245,239,227,.45)"}}>Your Words *</label><textarea className="field-textarea" style={{background:"rgba(245,239,227,.05)",color:"var(--cr)",border:"1px solid rgba(184,145,60,.15)",minHeight:120}} placeholder="How does it feel to wear it?" value={form.text} onChange={e=>setForm({...form,text:e.target.value})}/></div>
-          <div className="field"><label className="field-label" style={{color:"rgba(245,239,227,.45)"}}>A Photo (optional)</label><input type="file" accept="image/*" onChange={handleImg} style={{fontSize:15,color:"rgba(245,239,227,.35)",paddingTop:4}}/>{form.imgPreview&&<img src={form.imgPreview} alt="preview" style={{marginTop:12,maxHeight:160,maxWidth:"100%",objectFit:"contain",display:"block"}}/>}</div>
+          <div className="field"><label className="field-label" style={{color:"var(--cream-t)"}}>Your Name *</label><input className="field-input" style={{background:"rgba(245,239,227,.05)",color:"var(--cr)",borderBottomColor:"rgba(184,145,60,.2)"}} placeholder="Your name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></div>
+          <div className="field"><label className="field-label" style={{color:"var(--cream-t)"}}>Which piece?</label><input className="field-input" style={{background:"rgba(245,239,227,.05)",color:"var(--cr)",borderBottomColor:"rgba(184,145,60,.2)"}} placeholder="e.g. Sinai Bracelet" value={form.piece} onChange={e=>setForm({...form,piece:e.target.value})}/></div>
+          <div className="field"><label className="field-label" style={{color:"var(--cream-t)"}}>Your Words *</label><textarea className="field-textarea" style={{background:"rgba(245,239,227,.05)",color:"var(--cr)",border:"1px solid rgba(184,145,60,.15)",minHeight:120}} placeholder="How does it feel to wear it?" value={form.text} onChange={e=>setForm({...form,text:e.target.value})}/></div>
+          <div className="field"><label className="field-label" style={{color:"var(--cream-t)"}}>A Photo (optional)</label><input type="file" accept="image/*" onChange={handleImg} style={{fontSize:15,color:"var(--cream-t)",paddingTop:4}}/>{form.imgPreview&&<img src={form.imgPreview} alt="preview" style={{marginTop:12,maxHeight:160,maxWidth:"100%",objectFit:"contain",display:"block"}}/>}</div>
           <button className="btn btn-gold btn-full" style={{padding:"14px",marginTop:6}} onClick={submit} disabled={!form.name||!form.text}>Share Your Experience</button>
         </div>}
       </div>
@@ -3911,10 +3963,10 @@ function AdminPanel({secret}){
 
 
 function Footer({setPage}){
-  const lnk={display:"block",background:"none",border:"none",cursor:"pointer",fontFamily:"var(--sans)",fontSize:15,fontWeight:300,color:"rgba(245,239,227,.52)",padding:0,textAlign:"left",transition:"color .2s",lineHeight:1};
+  const lnk={display:"block",background:"none",border:"none",cursor:"pointer",fontFamily:"var(--sans)",fontSize:15,fontWeight:400,color:"var(--cream-t)",padding:0,textAlign:"left",transition:"color .2s",lineHeight:1};
   const h=e=>e.currentTarget.style.color="rgba(245,239,227,.88)";
   const l=e=>e.currentTarget.style.color="rgba(245,239,227,.52)";
-  const col=title=>(<div style={{fontFamily:"var(--sans)",fontSize:13,fontWeight:300,letterSpacing:".32em",textTransform:"uppercase",color:"rgba(184,145,60,.6)",marginBottom:16}}>{title}</div>);
+  const col=title=>(<div style={{fontFamily:"var(--sans)",fontSize:13,fontWeight:400,letterSpacing:".32em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:16}}>{title}</div>);
   return(
     <footer style={{background:"#041a0f",borderTop:"1px solid rgba(184,145,60,.1)"}}>
       <div style={{maxWidth:1080,margin:"0 auto",padding:"52px 48px 40px"}}>
@@ -3930,12 +3982,12 @@ function Footer({setPage}){
           {/* About */}
           <div>
             {col("About")}
-            <p style={{fontFamily:"var(--sans)",fontSize:15,fontWeight:300,color:"rgba(245,239,227,.38)",lineHeight:1.9,maxWidth:240,marginBottom:0}}>
+            <p style={{fontFamily:"var(--sans)",fontSize:15,fontWeight:400,color:"var(--cream-t)",lineHeight:1.9,maxWidth:240,marginBottom:0}}>
               {MEN_LAUNCH?"Handcrafted jewelry in copper, natural stones and decorative beads.":"Handcrafted copper jewelry with natural stones and decorative beads."} Made entirely by hand in Egypt.
             </p>
-            <p style={{fontFamily:"var(--serif)",fontStyle:"italic",fontSize:15,color:"rgba(184,145,60,.4)",marginTop:16}}>The Luxury of Nature</p>
+            <p style={{fontFamily:"var(--serif)",fontStyle:"italic",fontSize:15,color:"var(--gold-t)",marginTop:16}}>The Luxury of Nature</p>
             <div style={{display:"flex",gap:20,flexWrap:"wrap",marginTop:16}}>
-              {[["Instagram",SOCIAL.instagram],["TikTok",SOCIAL.tiktok],["WhatsApp",SOCIAL.whatsapp]].map(([t,h])=><a key={t} href={h} target="_blank" rel="noopener noreferrer" style={{fontFamily:"var(--sans)",fontSize:15,color:"rgba(245,239,227,.8)",textDecoration:"underline",textDecorationColor:"rgba(184,145,60,.6)",textUnderlineOffset:4,padding:"10px 0",minHeight:44,display:"inline-flex",alignItems:"center"}}>{t}</a>)}
+              {[["Instagram",SOCIAL.instagram],["TikTok",SOCIAL.tiktok],["WhatsApp",SOCIAL.whatsapp]].map(([t,h])=><a key={t} href={h} target="_blank" rel="noopener noreferrer" style={{fontFamily:"var(--sans)",fontSize:15,color:"var(--cream-t)",textDecoration:"underline",textDecorationColor:"rgba(184,145,60,.6)",textUnderlineOffset:4,padding:"10px 0",minHeight:44,display:"inline-flex",alignItems:"center"}}>{t}</a>)}
             </div>
           </div>
 
@@ -3963,13 +4015,13 @@ function Footer({setPage}){
 
         {/* Handmade disclaimer - shown on every page */}
         <div style={{marginTop:32,padding:"16px 20px",background:"rgba(184,145,60,.06)",borderLeft:"2px solid var(--gold)"}}>
-          <p style={{fontFamily:"var(--sans)",fontSize:13,fontWeight:300,color:"rgba(245,239,227,.55)",lineHeight:1.8,margin:0}}>Every Dorra piece is entirely handmade - the product you receive may vary slightly from the photos shown, and no two pieces are ever perfectly identical. Images across this website are a faithful reference, not an exact guarantee, of the piece that will be made for you.</p>
+          <p style={{fontFamily:"var(--sans)",fontSize:13,fontWeight:400,color:"var(--cream-t)",lineHeight:1.8,margin:0}}>Every Dorra piece is entirely handmade - the product you receive may vary slightly from the photos shown, and no two pieces are ever perfectly identical. Images across this website are a faithful reference, not an exact guarantee, of the piece that will be made for you.</p>
         </div>
 
         {/* Bottom */}
         <div style={{marginTop:24,paddingTop:16,borderTop:"1px solid rgba(184,145,60,.07)",display:"flex",justifyContent:"space-between"}}>
-          <span style={{fontFamily:"var(--sans)",fontSize:14,fontWeight:300,color:"rgba(245,239,227,.18)"}}>2026 Dorra. All rights reserved.</span>
-          <span style={{fontFamily:"var(--sans)",fontSize:14,fontWeight:300,color:"rgba(245,239,227,.18)"}}>dorrastonejewelry@gmail.com</span>
+          <span style={{fontFamily:"var(--sans)",fontSize:14,fontWeight:400,color:"var(--cream-t)"}}>2026 Dorra. All rights reserved.</span>
+          <span style={{fontFamily:"var(--sans)",fontSize:14,fontWeight:400,color:"var(--cream-t)"}}>dorrastonejewelry@gmail.com</span>
         </div>
 
       </div>
@@ -4097,9 +4149,9 @@ export default function App(){
       <div style={{position:"fixed",inset:0,zIndex:99999,background:"#062318",display:"flex",alignItems:"center",justifyContent:"center"}}>
         <div style={{textAlign:"center",display:"flex",flexDirection:"column",alignItems:"center",gap:0}}>
           {IMGS.logo?<img src={IMGS.logo} alt="Dorra" style={{height:"clamp(52px,9vw,88px)",width:"auto",objectFit:"contain",marginBottom:16,animation:"fade-in .8s ease both"}}/>
-            :<div style={{fontFamily:"Cormorant Garamond,serif",fontSize:"clamp(48px,8vw,88px)",fontWeight:300,color:"#f5efe3",letterSpacing:".04em"}}>Dorra</div>}
+            :<div style={{fontFamily:"Cormorant Garamond,serif",fontSize:"clamp(48px,8vw,88px)",fontWeight:400,color:"#f5efe3",letterSpacing:".04em"}}>Dorra</div>}
           <div style={{height:1,background:"rgba(184,145,60,.5)",width:60,animation:"line-grow 1s .3s cubic-bezier(.16,1,.3,1) both"}}/>
-          <p style={{fontFamily:"Jost,sans-serif",fontSize:13,letterSpacing:".44em",textTransform:"uppercase",color:"rgba(184,145,60,.6)",marginTop:12,animation:"fade-in .9s .7s ease both"}}>The Luxury of Nature</p>
+          <p style={{fontFamily:"Jost,sans-serif",fontSize:13,letterSpacing:".44em",textTransform:"uppercase",color:"var(--gold-t)",marginTop:12,animation:"fade-in .9s .7s ease both"}}>The Luxury of Nature</p>
         </div>
       </div>
     )}
