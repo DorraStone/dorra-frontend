@@ -116,10 +116,15 @@ function post() {
   const products = prepare(data);
   const dist = path.join(root, "dist");
   const base = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-  const build = ({ title, desc, url, ld }) => {
+  const DEFAULT_SHARE = SITE + "/img/share-default.jpg";
+  const build = ({ title, desc, url, ld, image, product }) => {
     let h = base.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + esc(title) + "</title>");
     h = /<meta\s+name="description"[^>]*>/i.test(h) ? h.replace(/<meta\s+name="description"[^>]*>/i, '<meta name="description" content="' + esc(desc) + '" />') : h.replace("</head>", '<meta name="description" content="' + esc(desc) + '" />\n</head>');
-    const extra = ['<link rel="canonical" href="' + url + '" />', '<meta property="og:title" content="' + esc(title) + '" />', '<meta property="og:description" content="' + esc(desc) + '" />', '<meta property="og:url" content="' + url + '" />'];
+    const extra = ['<link rel="canonical" href="' + url + '" />', '<meta property="og:title" content="' + esc(title) + '" />', '<meta property="og:description" content="' + esc(desc) + '" />', '<meta property="og:url" content="' + url + '" />',
+      '<meta property="og:type" content="' + (product ? "product" : "website") + '" />', '<meta property="og:site_name" content="Dorra" />',
+      '<meta property="og:image" content="' + (image || DEFAULT_SHARE) + '" />', '<meta property="og:image:alt" content="' + esc(product ? title.split(" | ")[0] + " by Dorra" : "Dorra handcrafted jewelry") + '" />',
+      image ? '<meta property="og:image:width" content="600" />\n<meta property="og:image:height" content="600" />' : '<meta property="og:image:width" content="1200" />\n<meta property="og:image:height" content="630" />',
+      '<meta name="twitter:card" content="' + (image ? "summary" : "summary_large_image") + '" />', '<meta name="twitter:image" content="' + (image || DEFAULT_SHARE) + '" />'];
     if (ld) extra.push('<script type="application/ld+json" id="dorra-jsonld">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>");
     return h.replace("</head>", extra.join("\n") + "\n</head>");
   };
@@ -131,7 +136,7 @@ function post() {
     write(p.replace(/^\//, ""), build({ title: data.PAGE_META[key][0], desc: data.PAGE_META[key][1], url: SITE + p })); n++;
   }
   for (const p of products) {
-    write("products/" + p.slug, build({ title: p.name + " | Dorra Handcrafted Jewelry", desc: String(p.desc || p.name).slice(0, 200), url: SITE + "/products/" + p.slug, ld: jsonLd(p) })); n++;
+    write("products/" + p.slug, build({ title: p.name + " | Dorra Handcrafted Jewelry", desc: String(p.desc || p.name).slice(0, 200), url: SITE + "/products/" + p.slug, ld: jsonLd(p), product: true, image: p.images.length ? imgUrl(p.images[0].file) : null })); n++;
   }
   console.log("[seo] wrote " + (n + 1) + " ready-made pages");
 }
