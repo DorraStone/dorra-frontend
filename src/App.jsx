@@ -1313,7 +1313,10 @@ const CSS_LINES=[
   ".ow-ic{flex:none;margin-top:2px;}",
   ".ow-t{font-size:17px;font-weight:600;letter-spacing:.01em;margin-bottom:4px;color:#5e1222;}",
   ".ow-p{font-size:16px;line-height:1.55;margin:0;color:var(--ink);}",
-  ".ow-badge{position:absolute;top:10px;left:10px;z-index:3;background:#5e1222;color:var(--cream-t);font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;line-height:1.2;pointer-events:none;}",
+  ".ow-badge{position:absolute;left:0;right:0;bottom:0;z-index:3;text-align:center;background:#5e1222;color:var(--cream-t);font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:7px 8px;line-height:1.2;pointer-events:none;}",
+  ".detail-media:has(.ow-badge) .detail-dots{bottom:44px;}",
+  ".pc-img .ow-badge{font-size:10.5px;letter-spacing:.03em;padding:5px 4px;white-space:nowrap;}",
+  ".pc-img:has(.ow-badge) .pc-dotsrow{bottom:28px!important;}",
   ".swp-fixed{cursor:default;min-height:52px;}",
   ".swp-fixed .swp-now{font-size:14px;}",
   ".sbs-row{display:flex;align-items:center;gap:14px;}",
@@ -1530,7 +1533,7 @@ function PC({product,onV,compact}){
             <button className="pc-arrow pc-arrow-l" aria-label="Previous photo" style={{opacity:hover?1:0}} onClick={e=>{e.stopPropagation();setPcIdx(i=>(i-1+pcImgs.length)%pcImgs.length);}}><IcArrow/></button>
             <button className="pc-arrow pc-arrow-r" aria-label="Next photo" style={{opacity:hover?1:0}} onClick={e=>{e.stopPropagation();setPcIdx(i=>(i+1)%pcImgs.length);}}><IcArrow dir="r"/></button>
           </>}
-          {pcImgs.length>1&&<div style={{position:"absolute",bottom:6,left:0,right:0,display:"flex",justifyContent:"center",gap:4,zIndex:2,pointerEvents:"none"}}>
+          {pcImgs.length>1&&<div className="pc-dotsrow" style={{position:"absolute",bottom:6,left:0,right:0,display:"flex",justifyContent:"center",gap:4,zIndex:2,pointerEvents:"none"}}>
             {pcImgs.map((_,i)=><div key={i} style={{width:i===pcIdx?14:4,height:3,borderRadius:2,background:i===pcIdx?"rgba(255,255,255,.9)":"rgba(255,255,255,.35)",transition:"width .3s"}}/>)}
           </div>}
         </div>
