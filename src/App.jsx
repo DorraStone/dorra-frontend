@@ -189,26 +189,26 @@ const SOLD_OUT_TEXT="Sold out, DM me for the next batch";
 const MI_AMORE_PLACEHOLDER="data:image/svg+xml;utf8,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><rect width='900' height='900' fill='#efe6d3'/><text x='450' y='440' font-family='Georgia,serif' font-size='44' fill='#8a7a5a' text-anchor='middle'>Mi Amore</text><text x='450' y='500' font-family='Georgia,serif' font-size='28' fill='#8a7a5a' text-anchor='middle'>photos coming</text></svg>");
 IMGS.mi_amore_1=MI_AMORE_PLACEHOLDER; // temporary picture until Hania sends the real photos
 const CATALOG=[
-  {id:23,name:"Nile",subtype:"Statement",type:"Ring",price:249,sizes:["Small","Medium","Large","Pinky"],stones:["Pearl","Pearl"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],img:"nile_2",img2:"nile_1",desc:"Thick hand-hammered copper wire spiralling around two freshwater pearls, one at each end, like the river it is named after. A bold ring that moves with your hand.",care:"Pearl must not contact water or perfume. Put on last, take off first."},
-  {id:24,name:"Sinai",subtype:"Statement",type:"Ring",price:199,sizes:["Small","Medium","Large","Pinky"],stones:["Crystal Quartz","Crystal Quartz","Crystal Quartz"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],shadeOptions:["Smoky & Clear","Smoky Grey","Clear","Ruby Red","Green Blue","Baby Blue","Orange","Green","Purple"],img:"sinai_2",desc:"A double wrap of thick copper wire holding faceted decorative crystal beads that catch the light - smoky and clear, as pictured. Choose your shade for each stone.",care:"Keep dry. Wipe with a soft dry cloth. Avoid perfume and harsh chemicals."},
-  {id:25,name:"Ra",subtype:"Statement",type:"Ring",price:299,sizes:["Small","Medium","Large","Pinky"],stones:["Tiger's Eye"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],img:"ra_1",desc:"One large round tiger's eye caged in coiled copper wire on a thick, layered band. Warm like the sun it is named for.",care:"Avoid prolonged water and perfume. Wipe with a soft dry cloth."},
-  {id:26,name:"Luxor",subtype:"Standard",type:"Ring",price:199,sizes:["Small","Medium","Large","Pinky"],stones:["Rose Quartz"],stoneChoices:["Rose Quartz","Agate"],materialsText:"Copper base, Rose Quartz or Agate.",allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],img:"luxor_1",img2:"luxor_2",desc:"Three raw-cut stone chips set on a doubled gold wire band. Choose rose quartz or agate - the photos show both styles of stone.",care:"Keep dry. Wipe with a soft dry cloth. Avoid perfume and harsh chemicals."},
-  {id:22,name:"Siwa",photoFinish:"silver",subtype:"Statement",type:"Ring",price:299,sizes:["Small","Medium","Large","Pinky"],stones:["Agate"],img:"siwa_1",img2:"siwa_2",img3:"siwa_3",desc:"A statement ring set with a single agate stone, hand-wound on a slim copper band. Agate comes in naturally varied colors and patterns - no two stones are exactly alike.",care:"Handle gently. Wipe with a soft dry cloth. Avoid harsh chemicals and prolonged water exposure."},
-  {id:15,name:"Marsa",subtype:"Statement",type:"Ring",price:199,sizes:["Small","Medium","Large","Pinky"],stones:["Turquoise"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral"],img:"marsa_1",img2:"marsa_2",desc:"A statement ring set with turquoise, hand-wound on a slim copper band.",care:"Porous stone - avoid water, perfume, lotions and direct sunlight. Wipe with a soft dry cloth only."},
+  {id:23,name:"Nile",subtype:"Statement",type:"Ring",price:249,sizes:["Small","Medium","Large","Pinky"],stones:["Pearl", "Pearl"],parts:["First pearl", "Second pearl"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],img:"nile_2",img2:"nile_1",desc:"Thick hand-hammered copper wire spiralling around two freshwater pearls, one at each end, like the river it is named after. A bold ring that moves with your hand.",care:"Pearl must not contact water or perfume. Put on last, take off first."},
+  {id:24,name:"Sinai",subtype:"Statement",type:"Ring",price:199,sizes:["Small","Medium","Large","Pinky"],initShades:{0:"Clear, grey-purple hint"},stones:["Crystal Quartz"],parts:["All the beads"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],shadeOptions:["Clear, grey-purple hint","Ruby Red","Green Blue","Baby Blue","Orange","Green","Purple"],img:"sinai_2",desc:"A double wrap of thick copper wire holding faceted decorative crystal beads that catch the light. All the beads are the same colour: clear with a soft grey-purple hint, as pictured. You can choose another shade.",care:"Keep dry. Wipe with a soft dry cloth. Avoid perfume and harsh chemicals."},
+  {id:25,name:"Ra",subtype:"Statement",type:"Ring",price:299,sizes:["Small","Medium","Large","Pinky"],stones:["Tiger's Eye"],parts:["The stone"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],img:"ra_1",desc:"One large round tiger's eye caged in coiled copper wire on a thick, layered band. Warm like the sun it is named for.",care:"Avoid prolonged water and perfume. Wipe with a soft dry cloth."},
+  {id:26,name:"Luxor",subtype:"Standard",type:"Ring",price:199,sizes:["Small","Medium","Large","Pinky"],stones:["Rose Quartz"],parts:["The three stones"],stoneChoices:["Rose Quartz","Agate"],materialsText:"Copper base, Rose Quartz or Agate.",allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],img:"luxor_1",img2:"luxor_2",desc:"Three raw-cut stone chips set on a doubled gold wire band. Choose rose quartz or agate - the photos show both styles of stone.",care:"Keep dry. Wipe with a soft dry cloth. Avoid perfume and harsh chemicals."},
+  {id:22,name:"Siwa",photoFinish:"silver",subtype:"Statement",type:"Ring",price:299,sizes:["Small","Medium","Large","Pinky"],stones:["Agate"],parts:["The stone"],img:"siwa_1",img2:"siwa_2",img3:"siwa_3",desc:"A statement ring set with a single agate stone, hand-wound on a slim copper band. Agate comes in naturally varied colors and patterns - no two stones are exactly alike.",care:"Handle gently. Wipe with a soft dry cloth. Avoid harsh chemicals and prolonged water exposure."},
+  {id:15,name:"Marsa",subtype:"Statement",type:"Ring",price:199,sizes:["Small","Medium","Large","Pinky"],stones:["Turquoise"],parts:["The stone"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral"],img:"marsa_1",img2:"marsa_2",desc:"A statement ring set with turquoise, hand-wound on a slim copper band.",care:"Porous stone - avoid water, perfume, lotions and direct sunlight. Wipe with a soft dry cloth only."},
   {id:17,name:"Mira",photoFinish:"silver",subtype:"Standard",type:"Ring",price:99,sizes:["Small","Medium","Large","Pinky"],stones:["Crystal Quartz","Crystal Quartz","Crystal Quartz"],lockedStone:true,img:"mira_1",img2:"mira_2",desc:"Our most delicate ring - three decorative crystal stones on a fine copper band. Wear it as a pinky ring or on any finger you like, whichever fits best. Decorative crystal comes in six shades - Ruby Red (pictured), Green Blue, Baby Blue, Orange, Green and Purple. Choose yours below.",care:"Keep dry. Wipe with a soft dry cloth. Avoid perfume and harsh chemicals."},
-  {id:18,name:"Céleste",type:"Necklace",chainLength:"40-45 cm",price:999,stones:["Turquoise","Pearl"],img:"celeste_1",img2:"celeste_2",img3:"celeste_3",desc:"Turquoise and freshwater pearl on a gold-toned stainless steel chain. A quiet luxury piece for everyday wear.",care:"Turquoise - avoid water, perfume and direct sunlight. Pearl must not contact liquids or perfume."},
+  {id:18,name:"Céleste",type:"Necklace",chainLength:"40-45 cm",price:999,stones:["Turquoise", "Pearl"],parts:["Centre stone", "Four side pearls"],img:"celeste_1",img2:"celeste_2",img3:"celeste_3",desc:"Turquoise and freshwater pearl on a gold-toned stainless steel chain. A quiet luxury piece for everyday wear.",care:"Turquoise - avoid water, perfume and direct sunlight. Pearl must not contact liquids or perfume."},
   {id:8,name:"Alexandria",type:"Necklace",chainLength:"45 cm, plus the part that hangs down",price:659,variesPerOrder:true,stones:["Pearl","Crystal Quartz","Amethyst","Agate"],img:"alexandria_1",img2:"alexandria_2",img3:"alexandria_3",img4:"alexandria_silver_1",finishImgs:{silver:"alexandria_silver_1"},desc:"Freshwater pearls at the heart of this necklace, joined by decorative crystal, amethyst, and agate on a gold or silver-toned stainless steel chain. Exact stone selection varies with each piece.",care:"Pearl must not contact perfume, water, or oils. Put on last."},
-  {id:20,name:"Nour",type:"Necklace",chainLength:"40-45 cm",price:299,freeSwap:true,stones:["Rose Quartz"],img:"rose_1",img2:"rose_2",desc:"A single stone, quietly stated - rose quartz on a gold-toned stainless steel chain. The stone can be swapped for any other at no extra cost.",care:"Avoid prolonged sunlight. Clean gently with cool water."},
-  {id:7,name:"Mediterranean",type:"Necklace",chainLength:"40-45 cm",price:659,stones:["Pearl","Crystal Quartz"],img:"mediterranean_1",img2:"mediterranean_2",img3:"mediterranean_3",desc:"Three luminous pearls cradled in hand-wound gold copper wire, flanked by soft decorative crystal rondelles. A quiet statement on a gold stainless steel chain.",care:"Pearl must not contact perfume or water. Put on last, take off first."},
-  {id:10,name:"Wadi",type:"Necklace",chainLength:"40-45 cm",price:659,stones:["Turquoise","Amethyst"],img:"wadi_1",img2:"wadi_2",desc:"Turquoise and deep amethyst spheres on a stainless steel and copper chain.",care:"Turquoise is sensitive to moisture. Put on after applying perfume."},
+  {id:20,name:"Nour",type:"Necklace",chainLength:"40-45 cm",price:299,freeSwap:true,stones:["Rose Quartz"],parts:["The stone"],img:"rose_1",img2:"rose_2",desc:"A single stone, quietly stated - rose quartz on a gold-toned stainless steel chain. The stone can be swapped for any other at no extra cost.",care:"Avoid prolonged sunlight. Clean gently with cool water."},
+  {id:7,name:"Mediterranean",type:"Necklace",chainLength:"40-45 cm",price:659,stones:["Pearl", "Crystal Quartz"],parts:["Three large pearls", "Small side beads"],img:"mediterranean_1",img2:"mediterranean_2",img3:"mediterranean_3",desc:"Three luminous pearls cradled in hand-wound gold copper wire, flanked by soft decorative crystal rondelles. A quiet statement on a gold stainless steel chain.",care:"Pearl must not contact perfume or water. Put on last, take off first."},
+  {id:10,name:"Wadi",type:"Necklace",chainLength:"40-45 cm",price:659,stones:["Turquoise", "Amethyst"],parts:["Centre stone", "Four round stones"],img:"wadi_1",img2:"wadi_2",desc:"Turquoise and deep amethyst spheres on a stainless steel and copper chain.",care:"Turquoise is sensitive to moisture. Put on after applying perfume."},
   {id:9,name:"Fossil Coast",type:"Necklace",chainLength:"45 cm, plus the part that hangs down",price:659,variesPerOrder:true,stones:["Crystal Quartz"],img:"fossilcoast_1",img2:"fossilcoast_2",img3:"fossilcoast_3",desc:"A layered necklace on a gold-toned stainless steel chain, made mainly with hand-selected glass beads and decorative crystal. The glass is there for its colour and is not a natural stone. The exact beads vary with each piece.",stoneLabel:"Glass Beads - Decorative Crystal",materialsText:"Copper base, stainless steel chain, decorative glass beads, decorative crystal.",glass:true,famWord:"beads",care:"Remove before water."},
   {id:19,name:"Alexandria Mini",type:"Necklace",chainLength:"40-45 cm",price:450,variesPerOrder:true,stones:["Pearl","Crystal Quartz","Amethyst","Agate"],img:"alexmini_1",img2:"alexmini_2",desc:"A smaller-scale take on Alexandria - freshwater pearls, decorative crystal, amethyst and agate on a gold-toned stainless steel chain. Exact stone selection varies with each piece.",care:"Pearl must not contact perfume or water. Handle gently."},
-  {id:21,name:"Hurghada",photoFinish:"silver",type:"Bracelet",price:499,sizes:["Small","Medium","Large","Extra Large"],stones:["Coral","Turquoise"],img:"hurghada_1",img2:"hurghada_2",desc:"Coral and turquoise threaded together on hand-wound copper wire - a warm, coastal pairing inspired by the Red Sea.",care:"Coral and turquoise are porous - avoid water, perfume, lotions and direct sunlight."},
-  {id:6,name:"Rosetta",type:"Bracelet",price:449,sizes:["Small","Medium","Large","Extra Large"],stones:["Rose Quartz","Amethyst","Pearl"],img:"rosetta_4",img2:"rosetta_2",desc:"Rose quartz at the heart of a hand-coiled copper spiral, with amethyst and freshwater pearl beads. Shaped over three days.",care:"Remove before washing hands. Apply products first, then wear.",delicateNote:"Artisanal Note: Designed with a single, delicate layer of pure copper. This piece possesses a flexible, delicate fluidity that contours elegantly to your form - handle with care as a true statement of minimalist luxury."},
-  {id:14,name:"Snow",photoFinish:"silver",type:"Bracelet",subtype:"Statement",price:449,sizes:["Small","Medium","Large","Extra Large"],stones:["Turquoise","Crystal Quartz","Pearl","Amethyst"],img:"snow_1",img2:"snow_2",img3:"snow_3",desc:"Turquoise in varying shades on hand-wound copper wire, with decorative crystal, freshwater pearl and amethyst. Ethereal, clean, and effortlessly refined.",care:"Turquoise - avoid water, perfume and direct sunlight. Pearl must not contact liquids or perfume."},
+  {id:21,name:"Hurghada",photoFinish:"silver",type:"Bracelet",price:499,sizes:["Small","Medium","Large","Extra Large"],stones:["Turquoise", "Turquoise", "Coral"],parts:["Large centre stone", "Small stones on one side", "Stones on the other side"],img:"hurghada_1",img2:"hurghada_2",desc:"Coral and turquoise threaded together on hand-wound copper wire - a warm, coastal pairing inspired by the Red Sea.",care:"Coral and turquoise are porous - avoid water, perfume, lotions and direct sunlight."},
+  {id:6,name:"Rosetta",type:"Bracelet",price:449,sizes:["Small","Medium","Large","Extra Large"],stones:["Rose Quartz", "Amethyst", "Pearl"],parts:["Large centre stone", "Two stones beside it", "Small pearls"],img:"rosetta_4",img2:"rosetta_2",desc:"Rose quartz at the heart of a hand-coiled copper spiral, with amethyst and freshwater pearl beads. Shaped over three days.",care:"Remove before washing hands. Apply products first, then wear.",delicateNote:"Artisanal Note: Designed with a single, delicate layer of pure copper. This piece possesses a flexible, delicate fluidity that contours elegantly to your form - handle with care as a true statement of minimalist luxury."},
+  {id:14,name:"Snow",photoFinish:"silver",type:"Bracelet",subtype:"Statement",price:449,sizes:["Small","Medium","Large","Extra Large"],stones:["Turquoise", "Turquoise", "Crystal Quartz", "Pearl", "Amethyst"],parts:["Large centre stone", "Small stones", "Crystals", "Pearls", "Small purple stones"],img:"snow_1",img2:"snow_2",img3:"snow_3",desc:"Turquoise in varying shades on hand-wound copper wire, with decorative crystal, freshwater pearl and amethyst. Ethereal, clean, and effortlessly refined.",care:"Turquoise - avoid water, perfume and direct sunlight. Pearl must not contact liquids or perfume."},
   {id:4,name:"Sahl Hasheesh",type:"Bracelet",price:399,sizes:["Small","Medium","Large","Extra Large"],stones:["Tiger's Eye","Crystal Quartz"],img:"sahlhasheesh_4",img2:"sahlhasheesh_5",desc:"Tiger's Eye and decorative crystal threaded across a copper wire structure, anchored by hand-wound spiral clasps for added strength. Textured, earthy, made to wear every day.",care:"Copper darkens naturally. Wipe with a soft dry cloth, or use the Dorra copper care kit on the copper only.",durabilityNote:"Crafted with extra structural wire spirals for enhanced durability and a resilient shape."},
-  {id:2,name:"Dahab",type:"Bracelet",oldWirePhoto:true,price:499,sizes:["Small","Medium","Large","Extra Large"],stones:["Turquoise","Pearl","Tiger's Eye"],img:"dahab_2",img2:"dahab_1",img3:"dahab_3",desc:"A large raw Turquoise stone at the centre of a doubled copper spiral, with Tiger's Eye spheres and freshwater pearl clusters. Every detail shaped by hand over four days.",care:"Turquoise - handle gently, avoid water and perfume. Pearl must not contact liquids. Dry cloth only."},
-  {id:3,name:"Sun & Salt",type:"Bracelet",oldWirePhoto:true,price:449,sizes:["Small","Medium","Large","Extra Large"],stones:["Tiger's Eye","Pearl"],img:"sunsalt_1",img2:"sunsalt_2",img3:"sunsalt_3",desc:"Tiger's Eye and freshwater pearls alternating on doubled twisted copper wire. Fire and water, held simultaneously. Renamed and reimagined.",care:"Keep away from water. Pearls always last on, first off.",delicateNote:"Artisanal Note: Designed with a single, delicate layer of pure copper. This piece possesses a flexible, delicate fluidity that contours elegantly to your form - handle with care as a true statement of minimalist luxury."},
+  {id:2,name:"Dahab",type:"Bracelet",oldWirePhoto:true,price:499,sizes:["Small","Medium","Large","Extra Large"],stones:["Turquoise", "Tiger's Eye", "Pearl"],parts:["Large centre stone", "Round stones", "Pearl clusters"],img:"dahab_2",img2:"dahab_1",img3:"dahab_3",desc:"A large raw Turquoise stone at the centre of a doubled copper spiral, with Tiger's Eye spheres and freshwater pearl clusters. Every detail shaped by hand over four days.",care:"Turquoise - handle gently, avoid water and perfume. Pearl must not contact liquids. Dry cloth only."},
+  {id:3,name:"Sun & Salt",type:"Bracelet",oldWirePhoto:true,price:449,sizes:["Small","Medium","Large","Extra Large"],stones:["Tiger's Eye", "Pearl"],parts:["Round stones", "Pearls"],img:"sunsalt_1",img2:"sunsalt_2",img3:"sunsalt_3",desc:"Tiger's Eye and freshwater pearls alternating on doubled twisted copper wire. Fire and water, held simultaneously. Renamed and reimagined.",care:"Keep away from water. Pearls always last on, first off.",delicateNote:"Artisanal Note: Designed with a single, delicate layer of pure copper. This piece possesses a flexible, delicate fluidity that contours elegantly to your form - handle with care as a true statement of minimalist luxury."},
   {id:1,name:"The Original",hidden:true,type:"Bracelet",price:499,sizes:["Small","Medium","Large","Extra Large"],stones:["Crystal Quartz","Pearl"],img:"original_1",img2:"original_2",img3:"original_3",desc:"Delicate copper wirework with decorative crystal and freshwater pearls. The piece that started it all - minimal, intentional, complete.",care:"Decorative crystal - handle gently. Pearl must not contact liquids."},
   {id:5,name:"The Citadel",hidden:true,type:"Bracelet",price:599,sizes:["Small","Medium","Large","Extra Large"],stones:["Crystal Quartz","Pearl","Hematite","Turquoise"],img:"citadel_1",img2:"citadel_2",img3:"citadel_3",desc:"Decorative crystal anchors this piece, surrounded by freshwater pearls, hematite, and turquoise on a doubled copper wire base with gold accents.",care:"Decorative crystal - keep away from water. Remove before washing hands."},
   {id:12,name:"Onyx",hidden:true,type:"Earring",price:377,stones:["Pearl","Hematite","Crystal Quartz"],img:"onyx_1",img2:"onyx_2",img3:"onyx_3",desc:"Freshwater pearl, deep hematite, and decorative crystal rondelles on gold stainless steel hooks. Three stones, one intention - worn light, felt deeply.",care:"Pearl must not contact perfume or water. Put on last, take off first."},
@@ -416,7 +416,22 @@ function lineInfo(item){
   const out=[];
   if(p.wireColor)out.push(finishLabel(p.wireColor));
   if(item.size)out.push(sizeShown(p,item.size));
-  const st=stoneText(item.swapStone);if(st)out.push(st);
+  const pc=partChanges(p,item.swapStone);
+  if(pc.length)pc.forEach(x=>out.push(x));else{const st=stoneText(item.swapStone);if(st)out.push(st);}
+  return out;
+}
+const initShade=(p,i)=>(p.initShades&&p.initShades[i])||(p.shadeOptions&&p.shadeOptions[0])||"";
+function partChanges(p,sw){
+  const out=[];
+  if(!p||!p.parts||!sw)return out;
+  (p.stones||[]).forEach((st,i)=>{
+    const cur=String(sw[i]!=null?sw[i]:st);
+    const cb=baseStone(cur);
+    const label=p.parts[i]||("Stone "+(i+1));
+    const sh=(cur.match(/\((.*)\)$/)||[])[1];
+    if(cb!==st)out.push(label+": "+dn(st)+" to "+dn(cb)+(sh?" ("+sh+")":""));
+    else if(st==="Crystal Quartz"&&sh&&sh!==initShade(p,i))out.push(label+": shade "+initShade(p,i)+" to "+sh);
+  });
   return out;
 }
 const swapPrice=(p,n)=>(n>0&&!p.freeSwap)?Math.round(p.price*(1+n*0.08)):p.price;
@@ -465,6 +480,7 @@ function loadCartLS(){
       let szv=l.size||"";
       if(raw.sv!==2&&isBr(p)&&szv==="Large"){szv="Extra Large";notes.push(p.name+": your saved Large bracelet is now Extra Large, 6.5 cm.");}
       let sw=Array.isArray(l.swap)?[...l.swap]:(l.swap?[l.swap]:[]);
+      if(p.parts&&sw.length&&sw.length!==(p.stones||[]).length){if((l.swapN||0)>0)notes.push(p.name+": the stone choices changed, so it is back to its original stones.");sw=(p.stones||[]).slice();}
       let ruleChanged=false;
       (p.stones||[]).forEach((st,ix)=>{
         const cur=baseStone(sw[ix]||st);
@@ -531,7 +547,8 @@ const STONE_LORE={
 const fmt=p=>p==null?"Price coming soon":"EGP\u00a0"+Number(p).toLocaleString("en-US");
 
 
-function SwapPanel({stones,swaps,setSwaps,price,currentPrice,shades,setShades,freeSwap,isRing,lockedStone,allowedSwaps,shadeOptions,stoneChoices}){
+function SwapPanel({parts,initShades,stones,swaps,setSwaps,price,currentPrice,shades,setShades,freeSwap,isRing,lockedStone,allowedSwaps,shadeOptions,stoneChoices}){
+  const[openPart,setOpenPart]=useState(null);
   const shadeList=shadeOptions&&shadeOptions.length?shadeOptions:(isRing?CQ_SHADES_RING:CQ_SHADES_DEFAULT);
   const[open,setOpen]=useState(false);
   const isStdS=(s,c)=>c===s||(stoneChoices||[]).includes(c);
@@ -573,34 +590,50 @@ function SwapPanel({stones,swaps,setSwaps,price,currentPrice,shades,setShades,fr
           <p style={{fontSize:14,color:"var(--ink3)",marginBottom:12,lineHeight:1.7}}>{freeSwap?"Swap the stone for any other at no extra cost.":"Every stone can be replaced. The price of each swap is shown under the stone."}</p>
           {stones.map((orig,i)=>{
             const cur=swaps[i]||orig;
+            const curB=baseStone(cur);
             const others=stones.filter((s2,j)=>j!==i&&!isStdS(s2,swaps[j]||s2)).length;
             const bump=Math.round(price*(1+(others+1)*0.08))-Math.round(price*(1+others*0.08));
             const nat=options.filter(x=>SWAP_NATURAL.includes(x)),dec=options.filter(x=>SWAP_DECORATIVE.includes(x)),oth=options.filter(x=>!SWAP_NATURAL.includes(x)&&!SWAP_DECORATIVE.includes(x));
-            const list=[...nat,...oth,...dec];
-            return(
-              <div key={i} style={{marginBottom:i<stones.length-1?16:0,paddingBottom:i<stones.length-1?16:0,borderBottom:i<stones.length-1?"1px solid rgba(26,18,10,.1)":"none"}}>
-                {stones.length>1&&<div className="swc-slot">Stone {i+1} of {stones.length}</div>}
-                <div className="swc-grid">
-                  {list.map(o=>{const isO=isStdS(orig,o);const on=cur===o;return(
+            const list=[...new Set([orig,...(stoneChoices||[]),...nat,...oth,...dec])];
+            const shadeNow=curB==="Crystal Quartz"?((shades[i]||(initShades&&initShades[i])||shadeList[0])):"";
+            const isOpen=parts?openPart===i:true;
+            const grid=(<div className="swc-grid">
+                  {list.map(o=>{const isO=o===orig;const isCh=!isO&&(stoneChoices||[]).includes(o);const on=curB===o;return(
                     <button type="button" key={o} className={"swc"+(on?" on":"")} aria-pressed={on} onClick={()=>{const n=[...swaps];n[i]=o;setSwaps(n);}}>
                       <span className="swc-pic">{SP[o]?<img src={SP[o]} alt=""/>:<span className="swc-ph">{dn(o).charAt(0)}</span>}</span>
                       <span className="swc-n">{dn(o)}</span>
-                      <span className="swc-s">{isO?"Original":(freeSwap?"Free":"+EGP "+bump)}</span>
+                      <span className="swc-s">{isO?"Original":(isCh?"Same price":(freeSwap?"Free":"+EGP "+bump))}</span>
                     </button>);})}
-                </div>
-                {cur==="Crystal Quartz"&&<div style={{marginTop:10,display:"flex",flexWrap:"wrap",gap:5}}>
+                </div>);
+            const extra=(<>
+                {curB==="Crystal Quartz"&&<div style={{marginTop:10,display:"flex",flexWrap:"wrap",gap:5}}>
                   <p style={{flexBasis:"100%",fontSize:13,color:"var(--ink3)",margin:"0 0 2px",lineHeight:1.5}}>Changing the shade is free. Changing to a different stone is a swap.</p>
                   {shadeList.map(shade=>(
                     <button key={shade} onClick={()=>setShades(p=>({...p,[i]:shade}))}
-                      style={{padding:"5px 10px",fontSize:12,border:"1px solid",borderColor:(shades[i]||shadeList[0])===shade?"var(--g)":"rgba(26,18,10,.15)",background:(shades[i]||shadeList[0])===shade?"rgba(6,35,24,.06)":"var(--cr)",color:"var(--ink)",cursor:"pointer"}}>{shade}</button>
+                      style={{padding:"5px 10px",fontSize:12,border:"1px solid",borderColor:shadeNow===shade?"var(--g)":"rgba(26,18,10,.15)",background:shadeNow===shade?"rgba(6,35,24,.06)":"var(--cr)",color:"var(--ink)",cursor:"pointer"}}>{shade}</button>
                   ))}
                 </div>}
-                {cur==="Lava Stone"&&<div style={{marginTop:10,display:"flex",gap:5}}>
+                {curB==="Lava Stone"&&<div style={{marginTop:10,display:"flex",gap:5}}>
                   {["Black","Colorful"].map(c=>(
                     <button key={c} onClick={()=>setShades(p=>({...p,[i]:c}))}
                       style={{padding:"5px 12px",fontSize:12,border:"1px solid",borderColor:(shades[i]||"Black")===c?"var(--g)":"rgba(26,18,10,.15)",background:(shades[i]||"Black")===c?"rgba(6,35,24,.06)":"var(--cr)",color:"var(--ink)",cursor:"pointer"}}>{c}</button>
                   ))}
                 </div>}
+              </>);
+            if(parts){
+              return(<div key={i} className="swp">
+                <button type="button" className="swp-line" aria-expanded={isOpen} onClick={()=>setOpenPart(isOpen?null:i)}>
+                  <span className="swc-pic swp-pic">{SP[curB]?<img src={SP[curB]} alt=""/>:<span className="swc-ph">{dn(curB).charAt(0)}</span>}</span>
+                  <span className="swp-t"><span className="swp-n">{parts[i]}</span><span className="swp-now">Now: {dn(curB)}{shadeNow?" ("+shadeNow+")":""}</span></span>
+                  <span style={{color:"var(--emerald)",display:"flex"}}><IcChev open={isOpen}/></span>
+                </button>
+                {isOpen&&<div className="swp-body">{grid}{extra}</div>}
+              </div>);
+            }
+            return(
+              <div key={i} style={{marginBottom:i<stones.length-1?16:0,paddingBottom:i<stones.length-1?16:0,borderBottom:i<stones.length-1?"1px solid rgba(26,18,10,.1)":"none"}}>
+                {stones.length>1&&<div className="swc-slot">Stone {i+1} of {stones.length}</div>}
+                {grid}{extra}
               </div>
             );
           })}
@@ -1220,6 +1253,18 @@ const CSS_LINES=[
   ".sumfold .order-summary{margin:0;border-top:1px solid rgba(184,145,60,.3);}",
   ".submit-btn{font-size:15px;letter-spacing:.02em;text-transform:none;font-weight:500;min-height:52px;}",
   ".cart-foot .btn-gold{font-size:15px!important;letter-spacing:.02em!important;min-height:52px;}",
+  ".bf-banner{background:#5e1222;border-bottom:none;font-family:var(--sans);font-style:normal;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--cream-t);position:fixed;}",
+  ".bf-msg{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;opacity:0;animation:none;transition:opacity .9s ease;pointer-events:none;}",
+  ".bf-msg.on{opacity:1;}",
+  "@media(prefers-reduced-motion:reduce){.bf-msg{transition:none;}}",
+  ".swp{border-bottom:1px solid rgba(26,18,10,.1);}",
+  ".swp:last-of-type{border-bottom:none;}",
+  ".swp-line{display:flex;align-items:center;gap:12px;width:100%;background:none;border:none;padding:8px 0;min-height:64px;cursor:pointer;text-align:left;color:var(--emerald);}",
+  ".swp-pic{width:44px;height:44px;flex:none;}",
+  ".swp-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}",
+  ".swp-n{font-size:15px;font-weight:500;color:var(--ink);}",
+  ".swp-now{font-size:14px;color:var(--ink3);}",
+  ".swp-body{padding:4px 0 16px;}",
   ".field-note{background:none;border:none;padding:0;font-size:13px;color:var(--ink3);margin-top:6px;}",
   ".ty-top{background:var(--g);padding:22px 0;}",
   ".ty-body{padding:28px var(--edge) 40px;max-width:520px;margin:0 auto;}",
@@ -1264,16 +1309,12 @@ const SP={
 function useRv(){useEffect(()=>{const els=document.querySelectorAll("[data-rv]");if(!els.length)return;const o=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");o.unobserve(e.target);}});},{threshold:.06,rootMargin:"0px 0px -40px 0px"});els.forEach(el=>o.observe(el));return()=>o.disconnect();});}
 
 function BlackFridayBanner({onGo}){
-  const msg=[
-    ...(SHOW_BESPOKE?["Design your own piece"]:[]),
-    "Made for you in 2-4 days",
-    "Free care kit over EGP 700"
-  ];
+  const msg=["Handmade for you in 2-4 days","Free care kit over EGP 700","Delivering in Cairo and 10th of Ramadan City"];
   const[bi,setBi]=useState(0);
   useEffect(()=>{const t=setInterval(()=>setBi(x=>(x+1)%msg.length),6000);return()=>clearInterval(t);},[msg.length]);
   if(!TOP_BANNER)return null;
   return(<div className="bf-banner" onClick={onGo} style={{cursor:"pointer"}} role="banner">
-    <span key={bi} className="bf-msg">{msg[bi%msg.length]}</span>
+    {msg.map((m,i)=><span key={i} className={"bf-msg"+(i===bi?" on":"")} aria-hidden={i!==bi}>{m}</span>)}
   </div>);
 }
 
@@ -1377,7 +1418,7 @@ function PC({product,onV,compact}){
   const pcWrapRef=useRef(null);
   const pcImgs=[product.img,product.img2,product.img3].filter(k=>k&&IMGS[k]);
   const stockNow=useStock();
-  const stoneTxt=(product.stones||[]).length>0?(product.stoneLabel||[...new Set(product.stones)].slice(0,3).map(dn).join(" - ")):"";
+  const stoneTxt=(product.stones||[]).length>0?(product.stoneLabel||[...new Set(product.stones)].map(dn).join(" - ")):"";
   const pcTouchStart=e=>{
     pcDragRef.current={startX:e.touches[0].clientX,startY:e.touches[0].clientY,dragging:true,moved:false,lock:null,width:pcWrapRef.current?pcWrapRef.current.offsetWidth:300};
   };
@@ -2248,7 +2289,7 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
   const[baseMetal,setBaseMetal]=useState(photoFin);
   useEffect(()=>{setBaseMetal(product.photoFinish||"gold");},[product.id]);
   const[swaps,setSwaps]=useState(()=>product.stones?[...product.stones]:[]);
-  const[stoneShades,setStoneShades]=useState({});
+  const[stoneShades,setStoneShades]=useState(()=>product.initShades?{...product.initShades}:{});
   const swapCount=product.stones?product.stones.filter((s,i)=>!stdStone(product,i,swaps[i]||s)).length:0;
   const price=(swapCount>0&&!product.freeSwap)?Math.round(product.price*(1+swapCount*0.08)):product.price;
   const finKey=product.finishImgs&&product.finishImgs[baseMetal];
@@ -2428,7 +2469,7 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
           {product.noSwap&&<p style={{fontSize:14,color:"var(--ink)",lineHeight:1.6,margin:"0 0 12px"}}>Want different stones or separators? DM us on Instagram.</p>}
           {product.type!=="Care"&&<p className="making-line">Made for you in 2-4 days, then delivered.</p>}
           {product.stones&&product.stones.length>0&&!product.noSwap&&<div style={{marginBottom:14}}>
-            <SwapPanel stones={product.stones} swaps={swaps} setSwaps={setSwaps} price={product.price} currentPrice={price} shades={stoneShades} setShades={setStoneShades} freeSwap={product.freeSwap} isRing={product.type==="Ring"} lockedStone={product.lockedStone} allowedSwaps={product.allowedSwaps} shadeOptions={product.shadeOptions} stoneChoices={product.stoneChoices}/>
+            <SwapPanel parts={product.parts} initShades={product.initShades} stones={product.stones} swaps={swaps} setSwaps={setSwaps} price={product.price} currentPrice={price} shades={stoneShades} setShades={setStoneShades} freeSwap={product.freeSwap} isRing={product.type==="Ring"} lockedStone={product.lockedStone} allowedSwaps={product.allowedSwaps} shadeOptions={product.shadeOptions} stoneChoices={product.stoneChoices}/>
           </div>}
 
           {NAME_STORIES[product.name]&&<FoldSection title="The name"><p className="name-story">{NAME_STORIES[product.name]}</p></FoldSection>}
@@ -3164,7 +3205,7 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
     if(!ok2){if(needRef){const e={shot:"Please upload a screenshot of your transfer."};setErrs(e);jumpTo(2);goFirstErr(e,350);}else setFieldErr("Please select a payment method.");return;}
     setFieldErr("");
     setSubmitting(true);
-    const mkItem=(i,ix)=>({oldWire:!!i.product.oldWirePhoto,type:i.product.type||"",tins:tin.lines[ix].tins,freeTin:tin.lines[ix].free,tinKind:tin.lines[ix].kind,name:i.product.name,stone:uniqList(i.swapStone).join(", "),qty:i.qty,price:i.price,size:sizeShown(i.product,i.size),wireColor:i.product.wireColor||"",isCustom:!!i.product.isFromScratch,swapDeposit:(i.swapN||0)>0&&!i.product.isFromScratch,stones:i.product.stones||[],customNote:i.product.desc||"",decoWires:i.product.decoWires||[],inspoImg:i.product.inspoImg||""});
+    const mkItem=(i,ix)=>({oldWire:!!i.product.oldWirePhoto,type:i.product.type||"",tins:tin.lines[ix].tins,freeTin:tin.lines[ix].free,tinKind:tin.lines[ix].kind,name:i.product.name,stone:(partChanges(i.product,i.swapStone).join("; ")||uniqList(i.swapStone).join(", ")),qty:i.qty,price:i.price,size:sizeShown(i.product,i.size),wireColor:i.product.wireColor||"",isCustom:!!i.product.isFromScratch,swapDeposit:(i.swapN||0)>0&&!i.product.isFromScratch,stones:i.product.stones||[],customNote:i.product.desc||"",decoWires:i.product.decoWires||[],inspoImg:i.product.inspoImg||""});
     const payloadItems=[];
     cart.forEach((i,ix)=>{
       const base=mkItem(i,ix);
@@ -4251,7 +4292,7 @@ export default function App(){
     <Nav page={activePage} setPage={go} cc={cc} setCO={setCO} customer={customer} onOpenAccount={()=>{setAccountOpenMode("login");setAccountOpen(true);}}/>
     <div id="app-root" className="main-layout-wrapper" style={{position:"relative"}}>
       {activePage==="_detail"&&detail
-        ?<DetailPage product={detail} initStone={detailStone} onBack={()=>go({Bracelet:"bracelets",Necklace:"necklaces",Earring:"earrings",Ring:"rings"}[detail.type]||"all")} onA={addCart} onV={showDetail} cart={cart} freeTin={freeTin}/>
+        ?<DetailPage key={detail.id} product={detail} initStone={detailStone} onBack={()=>go({Bracelet:"bracelets",Necklace:"necklaces",Earring:"earrings",Ring:"rings"}[detail.type]||"all")} onA={addCart} onV={showDetail} cart={cart} freeTin={freeTin}/>
         :<>
           {activePage==="home"&&<HomePage setPage={go} onV={showDetail} onA={addCart}/>}
           {activePage==="bracelets"&&<TypePage type="Bracelet" title="Bracelets" sub="Hand-wound copper with natural stones and decorative beads. Each piece is unique." onV={showDetail} onA={addCart}/>}
