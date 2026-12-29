@@ -538,17 +538,17 @@ function SwapPanel({stones,swaps,setSwaps,price,currentPrice,shades,setShades,fr
         onMouseEnter={e=>e.currentTarget.style.borderColor="var(--gold)"}
         onMouseLeave={e=>e.currentTarget.style.borderColor=isSwapped?"var(--gold)":"rgba(26,18,10,.12)"}>
         <div style={{display:"flex",alignItems:"center",gap:10}}>
-          <span style={{fontFamily:"var(--sans)",fontSize:16,color:"var(--gold-t)",lineHeight:1}}>*</span>
+          <span style={{color:"var(--bronze)",display:"flex"}}><IcSwap/></span>
           <span style={{fontFamily:"var(--sans)",fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:isSwapped?"var(--gold)":"var(--ink)"}}>
             {lockedStone?"Choose Your Shade":(isSwapped?"Stones Customised":"Swap Stones and Beads")}
           </span>
         </div>
         <div style={{display:"flex",alignItems:"center",gap:8}}>
           {isSwapped&&diff>0&&<span style={{fontSize:14,color:"var(--gold-t)",fontFamily:"var(--sans)"}}>+{fmt(diff)}</span>}
-          <span style={{fontSize:15,color:"var(--ink3)",transition:"transform .3s",display:"inline-block",transform:open?"rotate(180deg)":"rotate(0deg)"}}>v</span>
+          <span style={{color:"var(--emerald)",display:"flex"}}><IcChev open={open}/></span>
         </div>
       </button>
-      {!lockedStone&&<p style={{fontSize:13,color:"var(--ink3)",margin:"6px 2px 0",lineHeight:1.5}}>{SWAP_DEPOSIT_NOTE}</p>}
+      {!lockedStone&&isSwapped&&<p style={{fontSize:13,color:"var(--ink3)",margin:"6px 2px 0",lineHeight:1.5}}>{SWAP_DEPOSIT_NOTE}</p>}
       {open&&(
         <div style={{border:"1px solid rgba(26,18,10,.1)",borderTop:"none",background:"var(--cr2)",padding:"12px 14px",overflow:"visible",width:"100%",boxSizing:"border-box"}}>
           {lockedStone?(
@@ -1091,6 +1091,63 @@ const CSS_LINES=[
   "*{scrollbar-width:none;}",
   "::-webkit-scrollbar{display:none;width:0;height:0;}",
   "@media(min-width:1025px){:root{--edge:72px;--sect:120px;}.hero-title{font-size:72px;}.page-header-title{font-size:48px;}.sec-title{font-size:40px;}.pc-name{font-size:24px;}.detail-name{font-size:40px;}.page-header{padding-top:72px;padding-bottom:48px;}}",
+  ".hero-title{line-height:1.12;}",
+  ".hero-line{padding-bottom:.1em;}",
+  ".ham{justify-content:center;align-items:flex-start;padding:0 9px;}",
+  ".pc-arrow{min-width:0;min-height:0;width:40px;height:40px;padding:0;flex:none;aspect-ratio:1/1;border-radius:50%;}",
+  ".pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}",
+  "@media(min-width:681px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr));}}",
+  "@media(min-width:1025px){.pgrid{grid-template-columns:repeat(4,minmax(0,1fr));}}",
+  ".pgrid.pgrid-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}",
+  ".pgrid[data-rv]{opacity:1;transition:none;}",
+  ".pc{background:transparent;box-shadow:none;overflow:visible;height:auto;}",
+  ".pc:hover{box-shadow:none;}",
+  ".pc-img{aspect-ratio:1/1;background:#ece6d0;}",
+  ".pc-body{padding:10px 0 0;display:block;flex:none;}",
+  ".pc-body .pc-name{margin-bottom:2px;}",
+  ".pc-body .pc-price{margin:0 0 3px;}",
+  ".pc-body .pc-stones{margin:0;font-size:12px;letter-spacing:.06em;line-height:1.4;}",
+  ".pc-compact .pc-name{font-size:16px;}",
+  ".pc-compact .pc-price{font-size:14px;}",
+  ".pc-compact .pc-stones{display:none;}",
+  ".page-header.ph-sm{padding:22px var(--edge) 20px;}",
+  ".page-header.ph-sm .page-header-title{font-size:28px;}",
+  "@media(min-width:1025px){.page-header.ph-sm{padding:44px var(--edge) 36px;}.page-header.ph-sm .page-header-title{font-size:40px;}}",
+  ".cl-row{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px;}",
+  ".cl-count{font-size:14px;color:var(--ink3);}",
+  ".sortl{position:relative;}",
+  ".sortl-btn{background:none;border:none;color:var(--emerald);font-size:14px;font-weight:500;display:flex;align-items:center;gap:4px;cursor:pointer;padding:0 0 0 12px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;}",
+  ".sortl-menu{position:absolute;right:0;top:100%;z-index:60;background:var(--cr);border:1px solid rgba(184,145,60,.45);min-width:190px;display:flex;flex-direction:column;}",
+  ".sortl-menu button{background:none;border:none;text-align:left;padding:0 14px;font-size:14px;color:var(--emerald);cursor:pointer;}",
+  ".sortl-menu button.on{font-weight:500;background:var(--cr2);}",
+  ".detail-bar{padding:4px var(--edge);background:var(--cr);border-bottom:1px solid rgba(26,18,10,.08);position:sticky;top:calc(var(--navh) + var(--bf));z-index:500;display:flex;align-items:center;gap:16px;}",
+  ".bk{background:none;border:none;cursor:pointer;font-size:14px;color:var(--emerald);display:flex;align-items:center;gap:6px;padding:0;}",
+  ".bk-sep{color:rgba(26,18,10,.25);}",
+  "@media(max-width:680px){.bk-home,.bk-sep,.bk-lbl{display:none;}.detail-bar{padding:0 var(--edge);}}",
+  "@media(max-width:680px){.detail-media{aspect-ratio:1/1;height:auto;min-height:0;}.detail-img-wrap{min-height:0;}}",
+  ".detail-add-btn{width:100%;padding:14px;font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:.02em;background:var(--emerald);color:var(--cream-t);border:none;cursor:pointer;margin-bottom:10px;min-height:48px;transition:background .25s;}",
+  ".detail-add-btn:hover{background:var(--g);}",
+  ".making-line{font-size:14px;color:var(--ink);line-height:1.6;margin:0 0 14px;}",
+  ".name-story{font-family:var(--serif);font-style:italic;font-size:18px;font-weight:500;line-height:1.5;color:var(--emerald);margin:0;}",
+  ".goes{margin-top:28px;}",
+  ".goes-t{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze);margin-bottom:12px;}",
+  ".buybar{display:none;}",
+  "@media(max-width:680px){.buybar{position:fixed;left:0;right:0;bottom:0;z-index:8000;display:flex;align-items:center;gap:12px;padding:8px var(--edge) calc(8px + env(safe-area-inset-bottom));background:var(--cr);border-top:1px solid rgba(184,145,60,.45);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility 0s .25s;}.buybar.on{transform:none;visibility:visible;transition:transform .25s;}.buybar-t{flex:1;min-width:0;}.buybar-n{font-family:var(--serif);font-size:18px;font-weight:500;color:var(--emerald);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2;}.buybar-p{font-size:14px;font-weight:500;color:var(--ink);}.buybar button{flex:none;padding:0 22px;min-height:44px;background:var(--emerald);color:var(--cream-t);border:none;font-family:var(--sans);font-size:15px;font-weight:500;cursor:pointer;}}",
+  ".qty-btn{width:32px;height:32px;min-width:0;min-height:0;font-size:16px;position:relative;}",
+  ".qty-btn::after{content:'';position:absolute;inset:-6px;}",
+  ".qty-ctrl{gap:12px;}",
+  ".qty-num{width:20px;}",
+  ".cart-remove{background:none;border:none;color:var(--bronze);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;min-height:0;position:relative;margin-top:6px;}",
+  ".cart-remove::after{content:'';position:absolute;inset:-14px -10px;}",
+  ".have-code{background:none;border:none;color:var(--bronze);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;min-height:0;margin:0 0 12px;position:relative;display:block;}",
+  ".have-code::after{content:'';position:absolute;inset:-12px -10px;}",
+  ".cart-close,.modal-close{color:var(--emerald);}",
+  "button[style*=\"background: var(--g)\"]{color:var(--cream-t)!important;}",
+  "[style*=\"background: var(--g)\"]{--gold-t:#d4aa58;--ink3:var(--cream-t);}",
+  ".care-step-icon{color:#d4aa58;}",
+  ".bk-sep{color:#8a7f6d;}",
+  ".pc-arrow{width:44px;height:44px;}",
+  ".pc-compact .pc-img [style*=\"pointer-events: none\"]{display:none!important;}",
 ];
 const CSS_TEXT=CSS_LINES.join("\n");
 function InjectCSS(){useEffect(()=>{const el=document.createElement("style");el.id="dorra-css";el.textContent=CSS_TEXT;document.head.appendChild(el);return()=>{const e=document.getElementById("dorra-css");if(e)e.remove();};},[]);return null;}
@@ -1198,18 +1255,38 @@ function Nav({page,setPage,cc,setCO,customer,onOpenAccount}){
   </>);
 }
 
-function PC({product,onV,onA}){
+const IcX=()=><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>;
+const IcArrow=({dir})=><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={dir==="r"?{transform:"scaleX(-1)"}:undefined}><path d="M19 12H5M11 6l-6 6 6 6"/></svg>;
+const IcChev=({open})=><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{transition:"transform .25s",transform:open?"rotate(180deg)":"none"}}><path d="M6 9l6 6 6-6"/></svg>;
+const IcSwap=()=><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg>;
+function SortLink({value,onChange}){
+  const[open,setOpen]=useState(false);
+  const opts=[["best","Best sellers"],["price_asc","Price: low to high"],["price_desc","Price: high to low"]];
+  return(<div className="sortl">
+    <button type="button" className="sortl-btn" onClick={()=>setOpen(o=>!o)} aria-expanded={open}>Sort<IcChev open={open}/></button>
+    {open&&<div className="sortl-menu">{opts.map(([v,l])=><button key={v} type="button" className={value===v?"on":""} onClick={()=>{onChange(v);setOpen(false);}}>{l}</button>)}</div>}
+  </div>);
+}
+function GoesWith({product,onV}){
+  const mine=new Set(product.stones||[]);
+  const pool=VISIBLE_CATALOG.filter(p=>p.type!=="Care"&&p.id!==product.id);
+  const score=p=>(p.type!==product.type?2:0)+((p.stones||[]).some(x=>mine.has(x))?1:0);
+  const picks=[...pool].sort((a,b)=>score(b)-score(a)).slice(0,3);
+  if(!picks.length||!onV)return null;
+  return(<div className="goes">
+    <div className="goes-t">Goes well with</div>
+    <div className="pgrid pgrid-3">{picks.map(p=><PC key={p.id} product={p} onV={onV} compact/>)}</div>
+  </div>);
+}
+function PC({product,onV,compact}){
   const[hover,setHover]=useState(false);
-  const[selSize,setSelSize]=useState("");
-  const[sizeErr,setSizeErr]=useState(false);
   const[pcIdx,setPcIdx]=useState(0);
   const[pcDrag,setPcDrag]=useState(0);
   const pcDragRef=useRef({startX:0,startY:0,dragging:false,moved:false,lock:null,width:300});
   const pcWrapRef=useRef(null);
   const pcImgs=[product.img,product.img2,product.img3].filter(k=>k&&IMGS[k]);
   const stockNow=useStock();
-  const price=product.price;
-
+  const stoneTxt=(product.stones||[]).length>0?(product.stoneLabel||[...new Set(product.stones)].slice(0,3).map(dn).join(" - ")):"";
   const pcTouchStart=e=>{
     pcDragRef.current={startX:e.touches[0].clientX,startY:e.touches[0].clientY,dragging:true,moved:false,lock:null,width:pcWrapRef.current?pcWrapRef.current.offsetWidth:300};
   };
@@ -1220,7 +1297,7 @@ function PC({product,onV,onA}){
     if(pcDragRef.current.lock===null&&(Math.abs(dx)>6||Math.abs(dy)>6)){
       pcDragRef.current.lock=Math.abs(dx)>Math.abs(dy)*1.3?"x":"y";
     }
-    if(pcDragRef.current.lock==="y")return; // vertical scroll intent - don't hijack, let the page scroll
+    if(pcDragRef.current.lock==="y")return;
     if(Math.abs(dx)>4)pcDragRef.current.moved=true;
     if(pcImgs.length>1)setPcDrag(dx);
   };
@@ -1233,22 +1310,22 @@ function PC({product,onV,onA}){
     setPcDrag(0);
     if(pcImgs.length>1&&Math.abs(dx)>threshold)setPcIdx(i=>dx<0?(i+1)%pcImgs.length:(i-1+pcImgs.length)%pcImgs.length);
   };
-
+  const open=()=>{if(pcDragRef.current.moved)return;onV(product,product.stones);};
   return(
-    <div className="pc" onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)}>
-      <div className="pc-img" onClick={()=>{if(pcDragRef.current.moved)return;onV(product,product.stones);}}>
+    <div className={"pc"+(compact?" pc-compact":"")} onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onClick={open}>
+      <div className="pc-img">
         <div ref={pcWrapRef} style={{position:"relative",width:"100%",height:"100%",overflow:"hidden"}}
           onTouchStart={pcTouchStart}
           onTouchMove={pcTouchMove}
           onTouchEnd={pcTouchEnd}>
           {pcImgs.length>0?pcImgs.map((imgKey,i)=>(
             <div key={imgKey} style={{position:"absolute",inset:0,transform:"translateX(calc("+((i-pcIdx)*100)+"% + "+pcDrag+"px))",transition:pcDragRef.current.dragging?"none":"transform .38s cubic-bezier(.22,.61,.36,1)"}}>
-              <img src={IMGS[imgKey]} alt={product.name} loading="lazy" draggable="false" style={{width:"100%",height:"100%",objectFit:"cover",objectPosition:"center 22%",display:"block"}}/>
+              <img src={IMGS[imgKey]} alt={product.name} draggable="false" style={{width:"100%",height:"100%",objectFit:"cover",objectPosition:"center 22%",display:"block"}}/>
             </div>
           )):<div style={{width:"100%",height:"100%",background:"var(--g)"}}/>}
-          {pcImgs.length>1&&<>
-            <button className="pc-arrow pc-arrow-l" style={{opacity:hover?1:0}} onClick={e=>{e.stopPropagation();setPcIdx(i=>(i-1+pcImgs.length)%pcImgs.length);}}>&#8592;</button>
-            <button className="pc-arrow pc-arrow-r" style={{opacity:hover?1:0}} onClick={e=>{e.stopPropagation();setPcIdx(i=>(i+1)%pcImgs.length);}}>&#8594;</button>
+          {pcImgs.length>1&&!compact&&<>
+            <button className="pc-arrow pc-arrow-l" aria-label="Previous photo" style={{opacity:hover?1:0}} onClick={e=>{e.stopPropagation();setPcIdx(i=>(i-1+pcImgs.length)%pcImgs.length);}}><IcArrow/></button>
+            <button className="pc-arrow pc-arrow-r" aria-label="Next photo" style={{opacity:hover?1:0}} onClick={e=>{e.stopPropagation();setPcIdx(i=>(i+1)%pcImgs.length);}}><IcArrow dir="r"/></button>
           </>}
           {pcImgs.length>1&&<div style={{position:"absolute",bottom:6,left:0,right:0,display:"flex",justifyContent:"center",gap:4,zIndex:2,pointerEvents:"none"}}>
             {pcImgs.map((_,i)=><div key={i} style={{width:i===pcIdx?14:4,height:3,borderRadius:2,background:i===pcIdx?"rgba(255,255,255,.9)":"rgba(255,255,255,.35)",transition:"width .3s"}}/>)}
@@ -1256,23 +1333,9 @@ function PC({product,onV,onA}){
         </div>
       </div>
       <div className="pc-body">
-        <div style={{minHeight:20}}>{(product.stones||[]).length>0&&<div className="pc-stones">{product.stoneLabel||[...new Set(product.stones)].slice(0,3).map(dn).join(" - ")}</div>}</div>
         <div className="pc-name">{product.name}</div>
-        {product.subtype&&<div style={{fontSize:12,color:"var(--ink3)",letterSpacing:".01em",textTransform:"none",marginBottom:2}}>{product.subtype}</div>}
-        <div className="pc-price">{fmt(price)}</div>
-        {product.oldWirePhoto&&<div style={{fontSize:12,color:"var(--gold-t)",letterSpacing:".02em",marginBottom:6,lineHeight:1.4}}>Now made in our new wire</div>}
-        <div style={{display:"flex",gap:5,marginBottom:8,minHeight:26}}>
-          {product.type!=="Ring"&&product.sizes&&product.sizes.length>0&&product.sizes.map(sz=>(
-            <button key={sz} onClick={()=>setSelSize(sz)} style={{flex:1,fontSize:12,letterSpacing:".08em",textTransform:"uppercase",padding:"4px 0",background:"transparent",color:selSize===sz?"var(--gold)":"var(--ink3)",border:"1px solid",borderColor:selSize===sz?"var(--gold)":"rgba(26,18,10,.15)",cursor:"pointer",transition:"all .15s"}}>
-              {sz}
-            </button>
-          ))}
-        </div>
-        {isSoldOut(product,stockNow)?<p style={{marginTop:"auto",fontSize:14,color:"var(--ink)",lineHeight:1.5,textAlign:"center"}}>{SOLD_OUT_TEXT}</p>:<button className="pc-add" style={{marginTop:"auto"}} onClick={()=>{
-          if(product.type==="Ring"){onV(product,product.stones);return;}
-          if(product.sizes&&product.sizes.length>0&&!selSize){setSizeErr(true);setTimeout(()=>setSizeErr(false),3000);return;}
-          onA({...product,wireColor:product.noCopper?"":(product.wireColor||product.photoFinish||"gold")},product.stones,price,selSize);}}>{product.type==="Ring"?"Choose Size":"Add to Cart"}</button>}
-        {sizeErr&&<p style={{fontSize:13,color:"#c0392b",textAlign:"center",marginTop:4,padding:"2px 8px",fontFamily:"var(--sans)"}}>Please select a size</p>}
+        <div className="pc-price">{isSoldOut(product,stockNow)?"Sold out":fmt(product.price)}</div>
+        {stoneTxt&&<div className="pc-stones">{stoneTxt}</div>}
       </div>
     </div>
   );
@@ -1500,7 +1563,7 @@ function HomePage({setPage,onV,onA}){
     </div>)}
         {/* Rings - swipeable carousel same card size (Earrings temporarily excluded while Onyx is hidden) */}
     <div style={{background:"var(--cr)",paddingTop:40,paddingBottom:40}}>
-      <div style={{padding:"0 16px 16px"}}>
+      <div style={{padding:"0 var(--edge) 16px"}}>
         <span className="sec-label" style={{color:"var(--gold-t)"}}>Rings</span>
       </div>
       <div style={{
@@ -1509,16 +1572,16 @@ function HomePage({setPage,onV,onA}){
         scrollbarWidth:"none",
         msOverflowStyle:"none",
         display:"flex",
-        gap:2,
-        paddingLeft:16,
-        paddingRight:16,
+        gap:12,
+        paddingLeft:"var(--edge)",
+        paddingRight:"var(--edge)",
         scrollSnapType:"x mandatory"
       }}>
         <style>{`.ae-carousel::-webkit-scrollbar{display:none}`}</style>
         {VISIBLE_CATALOG.filter(p=>p.type==="Ring").map(p=>(
           <div key={p.id} style={{
-            flex:"0 0 min(88%,420px)",
-            minWidth:"min(88%,420px)",
+            flex:"0 0 min(44%,260px)",
+            minWidth:"min(44%,260px)",
             scrollSnapAlign:"start"
           }}>
             <PC product={p} onV={onV} onA={onA}/>
@@ -1604,31 +1667,18 @@ function TypePage({type,title,sub,onV,onA,setPage,menOnly}){
       <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(var(--navh) + var(--bf))",zIndex:500}}>
         <BackBtn label="Back to Home" onClick={()=>{if(window.__dorraGo)window.__dorraGo("home");}}/>
       </div>
-      <div className="page-header">
+      <div className="page-header ph-sm">
         <span className="page-header-tag" data-rv>{title}</span>
         <h1 className="page-header-title" data-rv data-d="1">{title} Collection</h1>
-        <p className="page-header-sub" data-rv data-d="2">{sub}</p>
       </div>
       <div className="section-cream">
-        <div style={{display:"flex",gap:6,marginBottom:24,flexWrap:"wrap",alignItems:"center"}}>
-          <span style={{fontSize:13,letterSpacing:".02em",color:"var(--ink3)",textTransform:"uppercase"}}>Sort:</span>
-          {[["best","Best Sellers"],["price_asc","Price: Low to High"],["price_desc","Price: High to Low"]].map(([val,lbl])=>(
-            <button key={val} onClick={()=>setTpSort(val)}
-              style={{fontSize:13,letterSpacing:".1em",padding:"5px 14px",
-                background:tpSort===val?"var(--g)":"transparent",
-                color:tpSort===val?"var(--cr)":"var(--ink3)",
-                border:"1px solid",borderColor:tpSort===val?"var(--g)":"rgba(26,18,10,.14)",
-                cursor:"pointer",transition:"all .2s"}}>
-              {lbl}
-            </button>
-          ))}
+        <div className="cl-row"><span className="cl-count">{products.length} {products.length===1?"piece":"pieces"}</span><SortLink value={tpSort} onChange={setTpSort}/></div>
+        <div className="pgrid" data-rv>
+          {products.map(p=><PC key={p.id} product={p} onV={onV}/>)}
         </div>
-        {!menOnly&&<p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,marginBottom:28,fontStyle:"italic",letterSpacing:".01em",maxWidth:560}}>
+        {!menOnly&&<p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,marginTop:32,fontStyle:"italic",letterSpacing:".01em",maxWidth:560}}>
           Each image is an inspiration, a reflection of the copper winding style and stone selection. As every piece is shaped entirely by hand, no two are exactly alike. What you receive will carry the same soul, never the same mark.
         </p>}
-        <div className="pgrid" data-rv>
-          {products.map(p=><PC key={p.id} product={p} onV={onV} onA={onA}/>)}
-        </div>
       </div>
     </div>
   );
@@ -1710,7 +1760,7 @@ function StonesPage({onV,onA}){
                 onMouseEnter={e=>{e.currentTarget.style.background="var(--cr3)";e.currentTarget.style.borderTopColor="var(--gold)";}}
                 onMouseLeave={e=>{e.currentTarget.style.background="var(--cr2)";e.currentTarget.style.borderTopColor="transparent";}}>
                 <div style={{fontFamily:"var(--serif)",fontSize:19,color:"var(--ink)",marginBottom:4}}>{stone}</div>
-                {lore&&<p style={{fontSize:14,color:"var(--ink3)",marginBottom:8,lineHeight:1.6,fontWeight:400,fontStyle:"italic"}}>{lore.symbol.slice(0,60)}...</p>}
+                {lore&&<p style={{fontFamily:"var(--serif)",fontSize:18,color:"var(--ink3)",marginBottom:8,lineHeight:1.5,fontWeight:500,fontStyle:"italic"}}>{lore.symbol.slice(0,60)}...</p>}
                 <span style={{fontSize:13,letterSpacing:".14em",textTransform:"uppercase",color:"var(--gold-t)"}}>{pcs.length} {pcs.length===1?"piece":"pieces"} - tap to explore</span>
               </button>
             );
@@ -1727,7 +1777,7 @@ function StonesPage({onV,onA}){
                   onMouseEnter={e=>{e.currentTarget.style.background="var(--cr3)";e.currentTarget.style.borderTopColor="var(--gold)";}}
                   onMouseLeave={e=>{e.currentTarget.style.background="var(--cr2)";e.currentTarget.style.borderTopColor="transparent";}}>
                   <div style={{fontFamily:"var(--serif)",fontSize:19,color:"var(--ink)",marginBottom:4}}>{dn(stone)}</div>
-                  <p style={{fontSize:14,color:"var(--ink3)",marginBottom:8,lineHeight:1.6,fontWeight:400,fontStyle:"italic"}}>{DEC_NOTE}</p>
+                  <p style={{fontFamily:"var(--serif)",fontSize:18,color:"var(--ink3)",marginBottom:8,lineHeight:1.5,fontWeight:500,fontStyle:"italic"}}>{DEC_NOTE}</p>
                   <span style={{fontSize:13,letterSpacing:".14em",textTransform:"uppercase",color:"var(--gold-t)"}}>{pcs.length} {pcs.length===1?"piece":"pieces"} - tap to explore</span>
                 </button>
               );
@@ -2108,7 +2158,7 @@ function PackChoice({kind,on,onChange,thumb,label}){
 function FoldSection({title,children}){
   return<details className="fold"><summary>{title}<span className="fold-ic" aria-hidden="true"/></summary><div className="fold-body">{children}</div></details>;
 }
-function HowItArrives({variant}){
+function HowItArrives({variant,bare}){
   const home=variant==="home";
   const cap={fontSize:home?14:13,lineHeight:1.6,color:"var(--ink3)",margin:"8px 0 0",fontWeight:400};
   const card=(src,alt,line1,line2)=>(
@@ -2120,10 +2170,10 @@ function HowItArrives({variant}){
   const black=card(IMGS.pack_tin,"Small black Dorra tin","Small black tin.","Made for rings. Add one for EGP "+TIN_PRICE+".");
   const copper=card(IMGS.pack_tin_copper,"Large copper-coloured Dorra tin","Large copper-coloured tin.","Made for bracelets and necklaces. One is free with a bracelet or necklace order. Extra tins EGP "+TIN_PRICE+".");
   return(
-    <div data-rv={home?true:undefined} style={home?{maxWidth:900,margin:"0 auto",textAlign:"center"}:{margin:"6px 0 18px",paddingTop:16,borderTop:"1px solid rgba(26,18,10,.08)"}}>
+    <div data-rv={home?true:undefined} style={home?{maxWidth:900,margin:"0 auto",textAlign:"center"}:(bare?{margin:0}:{margin:"6px 0 18px",paddingTop:16,borderTop:"1px solid rgba(26,18,10,.08)"})}>
       {home
         ?<><span className="sec-label" style={{display:"block",marginBottom:8}}>How It Arrives</span><h2 className="sec-title" style={{marginBottom:24}}>Wrapped before it reaches you</h2></>
-        :<div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:10}}>How It Arrives</div>}
+        :(bare?null:<div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:10}}>How It Arrives</div>)}
       <div className={home?"arr-grid":undefined} style={home?{textAlign:"left"}:{display:"grid",gridTemplateColumns:variant==="ring"?"1fr 1fr":"minmax(0,260px)",gap:10}}>
         {(home||variant==="ring")&&bag}
         {(home||variant==="ring")&&black}
@@ -2132,7 +2182,7 @@ function HowItArrives({variant}){
       <p style={{...cap,marginTop:14,fontStyle:"italic",textAlign:home?"center":"left"}}>Buying a gift and something for yourself? Choose a tin for just the pieces you want.</p>
     </div>);
 }
-function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
+function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
   useEffect(()=>{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;const r=document.getElementById("app-root");if(r)r.scrollTop=0;},[]);
   const[idx,setIdx]=useState(0);
   const[drag,setDrag]=useState(0);
@@ -2140,6 +2190,8 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
   const wrapRef=useRef(null);
   const[lightbox,setLightbox]=useState(false);
   const stockNow=useStock();
+  const addRef=useRef(null);const sizeRef=useRef(null);
+  const[showBar,setShowBar]=useState(false);
   const[sizeGuide,setSizeGuide]=useState(false);
   const[selSize,setSelSize]=useState("");const[sizeErr,setSizeErr]=useState(false);
   const isGift=/bracelet|necklace/i.test(product.type||"");
@@ -2194,12 +2246,30 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
     return()=>{window.removeEventListener("keydown",onKey);document.body.style.overflow=prevOverflow;};
   },[lightbox,imgs.length]);
 
+  useEffect(()=>{
+    const el=addRef.current;
+    if(!el||!window.IntersectionObserver){setShowBar(false);return;}
+    const o=new IntersectionObserver(([e])=>setShowBar(!e.isIntersecting&&e.boundingClientRect.top<0));
+    o.observe(el);
+    return()=>o.disconnect();
+  },[product.id]);
+  const doAdd=(fromBar)=>{
+    if(product.sizes&&product.sizes.length>0&&!selSize){setSizeErr(true);if(fromBar&&sizeRef.current)sizeRef.current.scrollIntoView({behavior:"smooth",block:"center"});return;}
+    const annotatedSwaps=swaps.map((s,i)=>{
+      if(!product.noSwap&&(s==="Crystal Quartz"||s==="Lava Stone"))return s+" ("+(stoneShades[i]||(s==="Crystal Quartz"?((product.shadeOptions&&product.shadeOptions[0])||(product.type==="Ring"?CQ_SHADES_RING[0]:"Light Blue")):"Black"))+")";
+      return s;
+    });
+    if(product.price==null)return;
+    onA({...product,wireColor:product.noCopper?"":baseMetal},annotatedSwaps,price,selSize,tinOn?1:0);
+    setTinOn(false);
+  };
+
   return(
     <div style={{paddingTop:"var(--navh)",background:"var(--cr)"}}>
-      <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(var(--navh) + var(--bf))",zIndex:500,display:"flex",alignItems:"center",gap:16}}>
-        <button onClick={()=>{if(window.__dorraGo)window.__dorraGo("home");}} style={{background:"none",border:"none",cursor:"pointer",fontSize:14,color:"var(--ink3)",letterSpacing:".05em",textTransform:"none",display:"flex",alignItems:"center",gap:6,padding:"6px 0"}}>&#8592; Home</button>
-        <span style={{color:"rgba(26,18,10,.2)"}}>|</span>
-        <button onClick={onBack} style={{background:"none",border:"none",cursor:"pointer",fontSize:14,color:"var(--ink3)",letterSpacing:".05em",textTransform:"none",display:"flex",alignItems:"center",gap:6,padding:"6px 0"}}>&#8592; Collection</button>
+      <div className="detail-bar">
+        <button type="button" className="bk bk-home" onClick={()=>{if(window.__dorraGo)window.__dorraGo("home");}}><IcArrow/>Home</button>
+        <span className="bk-sep">|</span>
+        <button type="button" className="bk" onClick={onBack} aria-label="Back to the collection"><IcArrow/><span className="bk-lbl">Collection</span></button>
       </div>
       <div className="detail-layout">
 
@@ -2225,8 +2295,8 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
             ))}
           </div>
           {imgs.length>1&&<>
-            <button className="pc-arrow pc-arrow-l" onClick={e=>{e.stopPropagation();setIdx(i=>(i-1+imgs.length)%imgs.length);}}>&#8592;</button>
-            <button className="pc-arrow pc-arrow-r" onClick={e=>{e.stopPropagation();setIdx(i=>(i+1)%imgs.length);}}>&#8594;</button>
+            <button className="pc-arrow pc-arrow-l" aria-label="Previous photo" onClick={e=>{e.stopPropagation();setIdx(i=>(i-1+imgs.length)%imgs.length);}}><IcArrow/></button>
+            <button className="pc-arrow pc-arrow-r" aria-label="Next photo" onClick={e=>{e.stopPropagation();setIdx(i=>(i+1)%imgs.length);}}><IcArrow dir="r"/></button>
           </>}
           {imgs.length>1&&<div className="detail-dots">{imgs.map((_,i)=><button key={i} onClick={e=>{e.stopPropagation();setIdx(i);}} className={"detail-dot"+(i===idx?" on":"")}/>)}</div>}
         </div>
@@ -2249,8 +2319,8 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
               </div>
             ))}
             {imgs.length>1&&<>
-              <button className="pc-arrow pc-arrow-l" onClick={e=>{e.stopPropagation();setIdx(i=>(i-1+imgs.length)%imgs.length);}}>&#8592;</button>
-              <button className="pc-arrow pc-arrow-r" onClick={e=>{e.stopPropagation();setIdx(i=>(i+1)%imgs.length);}}>&#8594;</button>
+              <button className="pc-arrow pc-arrow-l" aria-label="Previous photo" onClick={e=>{e.stopPropagation();setIdx(i=>(i-1+imgs.length)%imgs.length);}}><IcArrow/></button>
+              <button className="pc-arrow pc-arrow-r" aria-label="Next photo" onClick={e=>{e.stopPropagation();setIdx(i=>(i+1)%imgs.length);}}><IcArrow dir="r"/></button>
               <div className="detail-dots">{imgs.map((_,i)=><button key={i} onClick={e=>{e.stopPropagation();setIdx(i);}} className={"detail-dot"+(i===idx?" on":"")}/>)}</div>
             </>}
           </div>
@@ -2258,27 +2328,10 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
 
         {/* RIGHT - info */}
         <div className="detail-info">
-          {product.oldWirePhoto&&<div style={{margin:"0 0 18px",padding:"14px 16px",background:"rgba(184,145,60,.09)",borderLeft:"3px solid var(--gold)"}}>
-            <div style={{fontSize:13,letterSpacing:".12em",textTransform:"uppercase",color:"var(--gold-t)",fontWeight:600,marginBottom:6}}>About this photo</div>
-            <p style={{fontSize:15,color:"var(--ink)",lineHeight:1.7,margin:0}}>{OLD_WIRE_NOTE}</p>
-          </div>}
           <span className="detail-tag">{product.type}</span>
           <h1 className="detail-name">{product.name}</h1>
           <div className="detail-price">{fmt(price)}</div>
           {product.desc&&<p className="detail-desc">{product.desc}</p>}
-          {NAME_STORIES[product.name]&&<div style={{margin:"0 0 16px",padding:"12px 14px",borderLeft:"2px solid var(--gold)",background:"rgba(184,145,60,.05)"}}>
-            <div style={{fontSize:12,letterSpacing:".22em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:4}}>The name</div>
-            <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.75,margin:0,fontStyle:"italic"}}>{NAME_STORIES[product.name]}</p>
-          </div>}
-
-          {!(product.noCopper&&!(product.stones&&product.stones.length>0)&&!product.materialsText)&&<div style={{marginBottom:16,paddingBottom:14,borderBottom:"1px solid rgba(26,18,10,.08)"}}>
-            <div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:6}}>{product.chainLength?"Materials and measurements":"Materials"}</div>
-            <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,fontWeight:400}}>
-              {product.materialsText||(product.noCopper?(dn([...new Set(product.stones||[])].join(", "))+"."):<>Copper base{product.type==="Necklace"?", stainless steel chain":""}{product.stones&&product.stones.length>0?", "+dn([...new Set(product.stones)].join(", ")):""}.</>)}
-            </p>
-            {product.chainLength&&<p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,fontWeight:400,margin:"4px 0 0"}}>Chain length: {product.chainLength}.</p>}
-            {(()=>{const cur=(swaps&&swaps.length?swaps:(product.stones||[]));const hasDec=!!product.glass||cur.includes("Crystal Quartz");if(!hasDec)return null;const hasNat=cur.some(s=>s!=="Crystal Quartz");return<p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.75,fontWeight:400,fontStyle:"italic",margin:"8px 0 0"}}>{hasNat&&!product.glass?"Decorative crystal and glass are man-made. We use them for colour, next to our natural stones.":"Decorative crystal and glass are man-made. We use them for colour."}</p>;})()}
-          </div>}
           {product.stones&&product.stones.length>0&&!product.noSwap&&<div style={{marginBottom:10}}>
             {product.stoneChoices&&<div style={{marginBottom:12}}>
               <div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:8}}>Stone</div>
@@ -2286,9 +2339,7 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
                 {product.stoneChoices.map(sc=>{const on=(swaps[0]||product.stones[0])===sc;return<button key={sc} type="button" onClick={()=>setSwaps(sw=>{const n=[...sw];n[0]=sc;return n;})} style={{flex:1,padding:"11px 8px",fontFamily:"var(--sans)",fontSize:14,letterSpacing:".04em",border:"1px solid",borderColor:on?"var(--g)":"rgba(26,18,10,.2)",background:on?"var(--g)":"transparent",color:on?"var(--gold)":"var(--ink)",cursor:"pointer"}}>{sc}</button>;})}
               </div>
             </div>}
-            <SwapPanel stones={product.stones} swaps={swaps} setSwaps={setSwaps} price={product.price} currentPrice={price} shades={stoneShades} setShades={setStoneShades} freeSwap={product.freeSwap} isRing={product.type==="Ring"} lockedStone={product.lockedStone} allowedSwaps={product.allowedSwaps} shadeOptions={product.shadeOptions} stoneChoices={product.stoneChoices}/>
           </div>}
-
           {!product.noCopper&&<div style={{marginBottom:16}}>
               <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:8}}>Wire Finish</div>
               <div style={{display:"flex",gap:8}}>
@@ -2301,7 +2352,7 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
               </div>
               {baseMetal!==photoFin&&!finKey&&<p style={{fontSize:14,color:"var(--ink3)",margin:"6px 0 0",lineHeight:1.5}}>Shown in {photoFin}</p>}
             </div>}
-          {product.sizes&&product.sizes.length>0&&<div style={{marginBottom:16}}>
+          {product.sizes&&product.sizes.length>0&&<div ref={sizeRef} style={{marginBottom:16}}>
             <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:8,display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><span>Size</span>{product.measureWrist&&<button type="button" onClick={()=>setSizeGuide(true)} style={{background:"none",border:"none",padding:0,fontSize:14,color:"var(--gold-t)",textDecoration:"underline",cursor:"pointer",textTransform:"none",letterSpacing:0}}>How to measure</button>}</div>
             {product.type==="Ring"&&<>
               <div style={{fontSize:13,color:"var(--ink3)",marginBottom:6,display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><span>Ring size (US)</span><button type="button" onClick={()=>setSizeGuide(true)} style={{background:"none",border:"none",padding:0,fontSize:14,color:"var(--gold-t)",textDecoration:"underline",cursor:"pointer"}}>How to measure</button></div>
@@ -2325,36 +2376,41 @@ function DetailPage({product,initStone,onBack,onA,cart,freeTin}){
             <PackChoice kind={tinKindForType(product.type)} on={tinOn} onChange={setTinOn} thumb={48} label={isGift?(freeUnused?"FREE":"+EGP "+TIN_PRICE):undefined}/>
             {isGift&&<p style={{fontSize:13,color:"var(--ink3)",margin:"6px 0 0",lineHeight:1.6,fontStyle:"italic"}}>{freeUnused?"One tin is free with any bracelet or necklace order.":"Your free tin is already in your cart. Add another for EGP "+TIN_PRICE+"."}</p>}
           </div>}
-          {isSoldOut(product,stockNow)?<p style={{margin:"0 0 14px",padding:"14px",border:"1px solid var(--gold)",fontSize:15,color:"var(--ink)",lineHeight:1.6,textAlign:"center"}}>{SOLD_OUT_TEXT}</p>:<button onClick={()=>{
-            if(product.sizes&&product.sizes.length>0&&!selSize){setSizeErr(true);return;}
-            const annotatedSwaps=swaps.map((s,i)=>{
-              if(!product.noSwap&&(s==="Crystal Quartz"||s==="Lava Stone"))return s+" ("+(stoneShades[i]||(s==="Crystal Quartz"?((product.shadeOptions&&product.shadeOptions[0])||(product.type==="Ring"?CQ_SHADES_RING[0]:"Light Blue")):"Black"))+")";
-              return s;
-            });
-            if(product.price==null)return;
-            onA({...product,wireColor:product.noCopper?"":baseMetal},annotatedSwaps,price,selSize,tinOn?1:0);
-            setTinOn(false);
-          }}
-            style={{width:"100%",padding:"14px",fontFamily:"var(--sans)",fontSize:13,letterSpacing:".02em",textTransform:"uppercase",background:"var(--g)",color:"var(--gold-t)",border:"none",cursor:"pointer",transition:"all .25s",marginBottom:10}}
-            onMouseEnter={e=>{e.currentTarget.style.background="var(--gold)";e.currentTarget.style.color="var(--g)";}}
-            onMouseLeave={e=>{e.currentTarget.style.background="var(--g)";e.currentTarget.style.color="var(--gold)";}}>
+          {isSoldOut(product,stockNow)?<p style={{margin:"0 0 14px",padding:"14px",border:"1px solid var(--gold)",fontSize:15,color:"var(--ink)",lineHeight:1.6,textAlign:"center"}}>{SOLD_OUT_TEXT}</p>:<button ref={addRef} className="detail-add-btn" onClick={()=>doAdd(false)}>
             {product.price==null?"Price coming soon":<>Add to Cart &nbsp; {fmt(price+tinCost)}</>}
           </button>}
           {product.noSwap&&<p style={{fontSize:14,color:"var(--ink)",lineHeight:1.6,margin:"0 0 12px"}}>Want different stones or separators? DM us on Instagram.</p>}
-          {product.type!=="Care"&&<p style={{fontSize:14,color:"var(--ink)",lineHeight:1.6,margin:"0 0 8px"}}>Made for you in 2-4 days, then delivered.</p>}
-          {product.type!=="Care"&&<p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.6,margin:"0 0 14px"}}>Pieces in their original design can be returned within 14 days of delivery. Custom pieces and pieces with swapped stones can't be returned unless they arrive faulty or damaged.</p>}
+          {product.type!=="Care"&&<p className="making-line">Made for you in 2-4 days, then delivered.</p>}
+          {product.stones&&product.stones.length>0&&!product.noSwap&&<div style={{marginBottom:14}}>
+            <SwapPanel stones={product.stones} swaps={swaps} setSwaps={setSwaps} price={product.price} currentPrice={price} shades={stoneShades} setShades={setStoneShades} freeSwap={product.freeSwap} isRing={product.type==="Ring"} lockedStone={product.lockedStone} allowedSwaps={product.allowedSwaps} shadeOptions={product.shadeOptions} stoneChoices={product.stoneChoices}/>
+          </div>}
+
+          {NAME_STORIES[product.name]&&<FoldSection title="The name"><p className="name-story">{NAME_STORIES[product.name]}</p></FoldSection>}
+          {!(product.noCopper&&!(product.stones&&product.stones.length>0)&&!product.materialsText)&&<FoldSection title="Materials and measurements">
+            <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,fontWeight:400}}>
+              {product.materialsText||(product.noCopper?(dn([...new Set(product.stones||[])].join(", "))+"."):<>Copper base{product.type==="Necklace"?", stainless steel chain":""}{product.stones&&product.stones.length>0?", "+dn([...new Set(product.stones)].join(", ")):""}.</>)}
+            </p>
+            {product.chainLength&&<p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,fontWeight:400,margin:"4px 0 0"}}>Chain length: {product.chainLength}.</p>}
+            {(()=>{const cur=(swaps&&swaps.length?swaps:(product.stones||[]));const hasDec=!!product.glass||cur.includes("Crystal Quartz");if(!hasDec)return null;const hasNat=cur.some(s=>s!=="Crystal Quartz");return<p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.75,fontWeight:400,fontStyle:"italic",margin:"8px 0 0"}}>{hasNat&&!product.glass?"Decorative crystal and glass are man-made. We use them for colour, next to our natural stones.":"Decorative crystal and glass are man-made. We use them for colour."}</p>;})()}
+          </FoldSection>}
+          {product.care&&<FoldSection title="Care"><p style={{margin:0}}>{product.care}</p></FoldSection>}
+          <FoldSection title="Delivery and returns">
+            <p style={{margin:"0 0 8px"}}>We currently deliver in Cairo and 10th of Ramadan City only. Shipping is EGP 70 to every area in Cairo and EGP 50 to 10th of Ramadan City.</p>
+            {product.type!=="Care"&&<p style={{margin:"0 0 8px"}}>Made for you in 2-4 days, then delivered.</p>}
+            {product.type!=="Care"&&<p style={{margin:0}}>Pieces in their original design can be returned within 14 days of delivery. Custom pieces and pieces with swapped stones can't be returned unless they arrive faulty or damaged.</p>}
+          </FoldSection>
+          {product.type!=="Care"&&<FoldSection title="How it arrives"><HowItArrives bare variant={tinKindForType(product.type)==="copper"?"gift":"ring"}/></FoldSection>}
           <FoldSection title="Handmade">
             {product.note||(product.variesPerOrder?"Each one is handmade from the same family of "+(product.famWord||"stones")+", so yours will look a little different from the photos.":"Each piece is handmade, so yours may differ slightly from the photos.")}
           </FoldSection>
-          {product.type!=="Care"&&<HowItArrives variant={tinKindForType(product.type)==="copper"?"gift":"ring"}/>}
-
-          {product.care&&<div style={{borderTop:"1px solid rgba(26,18,10,.08)",paddingTop:14}}>
-            <div style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:6}}>Care</div>
-            <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,fontWeight:400}}>{product.care}</p>
-          </div>}
-
+          {product.oldWirePhoto&&<FoldSection title="About this photo">{OLD_WIRE_NOTE}</FoldSection>}
+          <GoesWith product={product} onV={onV}/>
         </div>
       </div>
+      {product.price!=null&&!isSoldOut(product,stockNow)&&<div className={"buybar"+(showBar?" on":"")} aria-hidden={!showBar}>
+        <div className="buybar-t"><div className="buybar-n">{product.name}</div><div className="buybar-p">{fmt(price+tinCost)}</div></div>
+        <button type="button" tabIndex={showBar?0:-1} onClick={()=>doAdd(true)}>Add to Cart</button>
+      </div>}
     </div>
   );
 }
@@ -2439,7 +2495,7 @@ function AccountModal({customer,authToken,onClose,onLoggedIn,onLogout,initialMod
           <>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:20}}>
               <h2 style={{fontFamily:"var(--serif)",fontSize:24,fontWeight:400,color:"var(--ink)",margin:0}}>My Account</h2>
-              <button onClick={onClose} style={{background:"none",border:"none",fontSize:22,color:"var(--ink3)",cursor:"pointer"}}>&times;</button>
+              <button onClick={onClose} aria-label="Close" style={{background:"none",border:"none",color:"var(--ink3)",cursor:"pointer"}}><IcX/></button>
             </div>
             <div style={{marginBottom:20,padding:"12px 14px",background:"var(--cr2)"}}>
               <div style={{fontFamily:"var(--sans)",fontSize:17,color:"var(--ink)"}}>{customer.name}</div>
@@ -2472,7 +2528,7 @@ function AccountModal({customer,authToken,onClose,onLoggedIn,onLogout,initialMod
           <>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:20}}>
               <h2 style={{fontFamily:"var(--serif)",fontSize:24,fontWeight:400,color:"var(--ink)",margin:0}}>{mode==="login"?"Log In":"Create Account"}</h2>
-              <button onClick={onClose} style={{background:"none",border:"none",fontSize:22,color:"var(--ink3)",cursor:"pointer"}}>&times;</button>
+              <button onClick={onClose} aria-label="Close" style={{background:"none",border:"none",color:"var(--ink3)",cursor:"pointer"}}><IcX/></button>
             </div>
             <p style={{fontSize:14,color:"var(--ink3)",marginBottom:16,lineHeight:1.7}}>{mode==="login"?"Log in to see your past orders and skip re-entering your details at checkout.":"Create an account once, and future checkouts remember your details automatically."}</p>
             {mode==="signup"&&<div className="field" style={{marginBottom:10}}><label className="field-label">Full Name</label><input className="field-input" value={name} onChange={e=>setName(e.target.value)}/></div>}
@@ -2738,6 +2794,7 @@ function CartDrawer({notice,onDismissNotice,cart,onClose,onQty,onTins,freeTin,on
   const total=cart.reduce((s,i)=>s+i.price*i.qty,0)-kit.deduct;
   const[promoInput,setPromoInput]=useState("");
   const[promoErr,setPromoErr]=useState("");
+  const[promoOpen,setPromoOpen]=useState(false);
   const totalPercent=(()=>{
     const itemCount=cart.reduce((s,i)=>s+i.qty,0);
     const eligibleItems=Math.floor(itemCount/3)*3;
@@ -2777,7 +2834,7 @@ function CartDrawer({notice,onDismissNotice,cart,onClose,onQty,onTins,freeTin,on
         <div className="cart-head">
           <button onClick={onClose} style={{background:"none",border:"none",cursor:"pointer",fontSize:15,color:"var(--ink3)",letterSpacing:".07em",textTransform:"uppercase",display:"flex",alignItems:"center",gap:6,padding:"6px 0"}}>&#8592; Shop</button>
           <span className="cart-title">Cart</span>
-          <button className="cart-close" onClick={onClose} style={{fontSize:20,fontWeight:400,lineHeight:1}}>&#x2715;</button>
+          <button className="cart-close" onClick={onClose} aria-label="Close"><IcX/></button>
         </div>
         <div style={{padding:"12px 20px 0"}}><CartNotice notice={notice} onDismiss={onDismissNotice}/></div>
         <div style={{padding:"40px 24px",textAlign:"center"}}>
@@ -2790,7 +2847,7 @@ function CartDrawer({notice,onDismissNotice,cart,onClose,onQty,onTins,freeTin,on
   return(
     <div className="cart-overlay" onClick={onClose}>
       <div className="cart-drawer" onClick={e=>e.stopPropagation()}>
-        <div className="cart-head"><span className="cart-title">Your Cart ({cart.reduce((s,i)=>s+i.qty,0)})</span><button className="cart-close" onClick={onClose}>x</button></div>
+        <div className="cart-head"><span className="cart-title">Your Cart ({cart.reduce((s,i)=>s+i.qty,0)})</span><button className="cart-close" aria-label="Close" onClick={onClose}><IcX/></button></div>
         <div className="cart-items">
           <CartNotice notice={notice} onDismiss={onDismissNotice}/>
           {cart.map((item,i)=>(
@@ -2804,11 +2861,12 @@ function CartDrawer({notice,onDismissNotice,cart,onClose,onQty,onTins,freeTin,on
                 <div className="cart-item-foot">
                   <span className="cart-item-price">{(()=>{const lt=item.price*item.qty-((item.product.type==="Care"&&kit.eligible)?item.price:0);return lt===0?"FREE":fmt(lt);})()}</span>
                   <div className="qty-ctrl">
-                    <button className="qty-btn" onClick={()=>onQty(i,item.qty-1)}>-</button>
+                    <button className="qty-btn" aria-label="Fewer" onClick={()=>onQty(i,item.qty-1)}>-</button>
                     <span className="qty-num">{item.qty}</span>
-                    <button className="qty-btn" onClick={()=>onQty(i,item.qty+1)}>+</button>
+                    <button className="qty-btn" aria-label="More" onClick={()=>onQty(i,item.qty+1)}>+</button>
                   </div>
                 </div>
+                <button type="button" className="cart-remove" onClick={()=>onQty(i,0)}>Remove</button>
                 {canHaveTin(item)&&(()=>{
                   const g=isTinGift(item),ln=tin.lines[i],kind=tinKindForType(item.product.type);
                   const holder=g&&tin.uid===item.uid;
@@ -2841,7 +2899,8 @@ function CartDrawer({notice,onDismissNotice,cart,onClose,onQty,onTins,freeTin,on
         </div>
         <div className="cart-foot">
           {!kit.eligible&&kit.jewelry>0&&<div style={{fontSize:14,color:"var(--gold-t)",marginBottom:10,lineHeight:1.5}}>Add EGP {kit.toGo} more for a free care kit</div>}
-          {promos.length<MAX_PROMOS&&<div style={{display:"flex",gap:6,marginBottom:12}}>
+          {promos.length<MAX_PROMOS&&!promoOpen&&!promoErr&&<button type="button" className="have-code" onClick={()=>setPromoOpen(true)}>Have a code?</button>}
+          {promos.length<MAX_PROMOS&&(promoOpen||promoErr)&&<div style={{display:"flex",gap:6,marginBottom:12}}>
             <input value={promoInput} onChange={e=>setPromoInput(e.target.value)} placeholder="Promo code" style={{flex:1,padding:"9px 10px",fontSize:14,border:"1px solid rgba(26,18,10,.15)",background:"var(--cr)",color:"var(--ink)"}}/>
             <button type="button" className="btn btn-dark" style={{padding:"9px 16px",fontSize:13}} onClick={tryApply}>Apply</button>
           </div>}
@@ -3143,7 +3202,7 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
             </div>
           </div>
           </div>
-          <button className="modal-close" aria-label="Close checkout" onClick={closeCk} style={{fontSize:22,fontWeight:400,lineHeight:1,padding:"4px 8px"}}>&#x2715;</button>
+          <button className="modal-close" aria-label="Close checkout" onClick={closeCk}><IcX/></button>
         </div>
         <div className="modal-body">
           {step===1&&<>
@@ -3304,13 +3363,12 @@ function AllPage({onP,onA}){
   if(sort==="price_asc")filtered=[...filtered].sort((a,b)=>a.price-b.price);
   else if(sort==="price_desc")filtered=[...filtered].sort((a,b)=>b.price-a.price);
   return(<div className="pg-top">
-    <div className="page-header">
+    <div className="page-header ph-sm">
       <span className="page-header-tag" data-rv>The Collection</span>
       <h1 className="page-header-title" data-rv data-d="1">All Pieces</h1>
-      <p className="page-header-sub" data-rv data-d="2">Every Dorra design, crafted entirely by hand in Egypt.</p>
     </div>
     <div className="stick-tabs" style={{background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)"}}>
-      <div style={{display:"flex",gap:0,overflowX:"auto",padding:"0 72px",scrollbarWidth:"none"}}>
+      <div style={{display:"flex",gap:0,overflowX:"auto",padding:"0 calc(var(--edge) - 20px)",scrollbarWidth:"none"}}>
         {cats.map(cat=>(
           <button key={cat.id} onClick={()=>setFilter(cat.id)} style={{flexShrink:0,fontFamily:"var(--sans)",fontSize:13,letterSpacing:".02em",textTransform:"uppercase",background:"none",border:"none",cursor:"pointer",padding:"18px 20px",color:filter===cat.id?"var(--ink)":"var(--ink3)",borderBottom:filter===cat.id?"2px solid var(--gold)":"2px solid transparent",transition:"all .2s",fontWeight:filter===cat.id?400:300}}>
             {cat.label}{filter===cat.id&&<span style={{marginLeft:5,fontSize:13,opacity:.5}}>({filter==="all"?featured.length:featured.filter(p=>p.type===cat.id).length})</span>}
@@ -3318,23 +3376,11 @@ function AllPage({onP,onA}){
         ))}
       </div>
     </div>
-    <div style={{background:"var(--cr)",padding:"40px clamp(16px,5vw,72px) 64px"}}>
-      <div style={{display:"flex",gap:6,marginBottom:24,flexWrap:"wrap",alignItems:"center"}}>
-        <span style={{fontSize:13,letterSpacing:".02em",color:"var(--ink3)",textTransform:"uppercase"}}>Sort:</span>
-        {[["best","Best Sellers"],["price_asc","Price: Low to High"],["price_desc","Price: High to Low"]].map(([val,lbl])=>(
-          <button key={val} onClick={()=>setSort(val)}
-            style={{fontSize:13,letterSpacing:".1em",padding:"5px 14px",
-              background:sort===val?"var(--g)":"transparent",
-              color:sort===val?"var(--cr)":"var(--ink3)",
-              border:"1px solid",borderColor:sort===val?"var(--g)":"rgba(26,18,10,.14)",
-              cursor:"pointer",transition:"all .2s"}}>
-            {lbl}
-          </button>
-        ))}
-      </div>
+    <div style={{background:"var(--cr)",padding:"16px var(--edge) 64px"}}>
+      <div className="cl-row"><span className="cl-count">{filtered.length} {filtered.length===1?"piece":"pieces"}</span><SortLink value={sort} onChange={setSort}/></div>
       {filtered.length===0
         ?<p style={{textAlign:"center",padding:"52px 0",color:"var(--ink3)",fontFamily:"var(--serif)",fontSize:18,fontWeight:400}}>No pieces in this category yet.</p>
-        :<div className="pgrid" data-rv>{filtered.map(p=><PC key={p.id} product={p} onV={onP} onA={onA}/>)}</div>}
+        :<div className="pgrid" data-rv>{filtered.map(p=><PC key={p.id} product={p} onV={onP}/>)}</div>}
     </div>
   </div>);
 }
@@ -3390,7 +3436,7 @@ function WristSizeGuide({onClose}){
     <div onClick={e=>e.stopPropagation()} role="dialog" aria-label="How to measure the wrist" style={{background:"var(--cr)",maxWidth:380,width:"100%",maxHeight:"88vh",overflowY:"auto",padding:"22px 20px"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}}>
         <div style={{fontFamily:"var(--serif)",fontSize:22,color:"var(--ink)"}}>How to measure</div>
-        <button onClick={onClose} aria-label="Close" style={{background:"none",border:"none",fontSize:20,cursor:"pointer",color:"var(--ink3)"}}>x</button>
+        <button onClick={onClose} aria-label="Close" style={{background:"none",border:"none",cursor:"pointer",color:"var(--ink3)"}}><IcX/></button>
       </div>
       <ol style={{margin:"0 0 14px",paddingLeft:20,fontSize:15,color:"var(--ink)",lineHeight:1.7}}>
         <li>Wrap a string around the wrist, just below the wrist bone.</li>
@@ -3407,7 +3453,7 @@ function RingSizeGuide({onClose}){
     <div onClick={e=>e.stopPropagation()} role="dialog" aria-label="How to measure your ring size" style={{background:"var(--cr)",maxWidth:380,width:"100%",maxHeight:"88vh",overflowY:"auto",padding:"22px 20px"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}}>
         <div style={{fontFamily:"var(--serif)",fontSize:22,color:"var(--ink)"}}>How to measure</div>
-        <button onClick={onClose} aria-label="Close" style={{background:"none",border:"none",fontSize:20,cursor:"pointer",color:"var(--ink3)"}}>x</button>
+        <button onClick={onClose} aria-label="Close" style={{background:"none",border:"none",cursor:"pointer",color:"var(--ink3)"}}><IcX/></button>
       </div>
       <ol style={{margin:"0 0 14px",paddingLeft:20,fontSize:15,color:"var(--ink)",lineHeight:1.7}}>
         <li>Wrap a string around your finger.</li>
@@ -4159,7 +4205,7 @@ export default function App(){
     <Nav page={activePage} setPage={go} cc={cc} setCO={setCO} customer={customer} onOpenAccount={()=>{setAccountOpenMode("login");setAccountOpen(true);}}/>
     <div id="app-root" className="main-layout-wrapper" style={{position:"relative"}}>
       {activePage==="_detail"&&detail
-        ?<DetailPage product={detail} initStone={detailStone} onBack={()=>go({Bracelet:"bracelets",Necklace:"necklaces",Earring:"earrings",Ring:"rings"}[detail.type]||"all")} onA={addCart} cart={cart} freeTin={freeTin}/>
+        ?<DetailPage product={detail} initStone={detailStone} onBack={()=>go({Bracelet:"bracelets",Necklace:"necklaces",Earring:"earrings",Ring:"rings"}[detail.type]||"all")} onA={addCart} onV={showDetail} cart={cart} freeTin={freeTin}/>
         :<>
           {activePage==="home"&&<HomePage setPage={go} onV={showDetail} onA={addCart}/>}
           {activePage==="bracelets"&&<TypePage type="Bracelet" title="Bracelets" sub="Hand-wound copper with natural stones and decorative beads. Each piece is unique." onV={showDetail} onA={addCart}/>}
