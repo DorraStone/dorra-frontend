@@ -203,14 +203,14 @@ const CATALOG=[
   {id:10,name:"Wadi",type:"Necklace",chainLength:"40-45 cm",price:659,stones:["Turquoise","Amethyst"],img:"wadi_1",img2:"wadi_2",desc:"Turquoise and deep amethyst spheres on a stainless steel and copper chain.",care:"Turquoise is sensitive to moisture. Put on after applying perfume."},
   {id:9,name:"Fossil Coast",type:"Necklace",chainLength:"45 cm, plus the part that hangs down",price:659,variesPerOrder:true,stones:["Crystal Quartz"],img:"fossilcoast_1",img2:"fossilcoast_2",img3:"fossilcoast_3",desc:"A layered necklace on a gold-toned stainless steel chain, made mainly with hand-selected glass beads and decorative crystal. The glass is there for its colour and is not a natural stone. The exact beads vary with each piece.",stoneLabel:"Glass Beads - Decorative Crystal",materialsText:"Copper base, stainless steel chain, decorative glass beads, decorative crystal.",glass:true,famWord:"beads",care:"Remove before water."},
   {id:19,name:"Alexandria Mini",type:"Necklace",chainLength:"40-45 cm",price:450,variesPerOrder:true,stones:["Pearl","Crystal Quartz","Amethyst","Agate"],img:"alexmini_1",img2:"alexmini_2",desc:"A smaller-scale take on Alexandria - freshwater pearls, decorative crystal, amethyst and agate on a gold-toned stainless steel chain. Exact stone selection varies with each piece.",care:"Pearl must not contact perfume or water. Handle gently."},
-  {id:21,name:"Hurghada",photoFinish:"silver",type:"Bracelet",price:499,sizes:["Small","Medium","Large"],stones:["Coral","Turquoise"],img:"hurghada_1",img2:"hurghada_2",desc:"Coral and turquoise threaded together on hand-wound copper wire - a warm, coastal pairing inspired by the Red Sea.",care:"Coral and turquoise are porous - avoid water, perfume, lotions and direct sunlight."},
-  {id:6,name:"Rosetta",type:"Bracelet",price:449,sizes:["Small","Medium","Large"],stones:["Rose Quartz","Amethyst","Pearl"],img:"rosetta_4",img2:"rosetta_2",desc:"Rose quartz at the heart of a hand-coiled copper spiral, with amethyst and freshwater pearl beads. Shaped over three days.",care:"Remove before washing hands. Apply products first, then wear.",delicateNote:"Artisanal Note: Designed with a single, delicate layer of pure copper. This piece possesses a flexible, delicate fluidity that contours elegantly to your form - handle with care as a true statement of minimalist luxury."},
-  {id:14,name:"Snow",photoFinish:"silver",type:"Bracelet",subtype:"Statement",price:449,sizes:["Small","Medium","Large"],stones:["Turquoise","Crystal Quartz","Pearl","Amethyst"],img:"snow_1",img2:"snow_2",img3:"snow_3",desc:"Turquoise in varying shades on hand-wound copper wire, with decorative crystal, freshwater pearl and amethyst. Ethereal, clean, and effortlessly refined.",care:"Turquoise - avoid water, perfume and direct sunlight. Pearl must not contact liquids or perfume."},
-  {id:4,name:"Sahl Hasheesh",type:"Bracelet",price:399,sizes:["Small","Medium","Large"],stones:["Tiger's Eye","Crystal Quartz"],img:"sahlhasheesh_4",img2:"sahlhasheesh_5",desc:"Tiger's Eye and decorative crystal threaded across a copper wire structure, anchored by hand-wound spiral clasps for added strength. Textured, earthy, made to wear every day.",care:"Copper darkens naturally. Wipe with a soft dry cloth, or use the Dorra copper care kit on the copper only.",durabilityNote:"Crafted with extra structural wire spirals for enhanced durability and a resilient shape."},
-  {id:2,name:"Dahab",type:"Bracelet",oldWirePhoto:true,price:499,sizes:["Small","Medium","Large"],stones:["Turquoise","Pearl","Tiger's Eye"],img:"dahab_2",img2:"dahab_1",img3:"dahab_3",desc:"A large raw Turquoise stone at the centre of a doubled copper spiral, with Tiger's Eye spheres and freshwater pearl clusters. Every detail shaped by hand over four days.",care:"Turquoise - handle gently, avoid water and perfume. Pearl must not contact liquids. Dry cloth only."},
-  {id:3,name:"Sun & Salt",type:"Bracelet",oldWirePhoto:true,price:449,sizes:["Small","Medium","Large"],stones:["Tiger's Eye","Pearl"],img:"sunsalt_1",img2:"sunsalt_2",img3:"sunsalt_3",desc:"Tiger's Eye and freshwater pearls alternating on doubled twisted copper wire. Fire and water, held simultaneously. Renamed and reimagined.",care:"Keep away from water. Pearls always last on, first off.",delicateNote:"Artisanal Note: Designed with a single, delicate layer of pure copper. This piece possesses a flexible, delicate fluidity that contours elegantly to your form - handle with care as a true statement of minimalist luxury."},
-  {id:1,name:"The Original",hidden:true,type:"Bracelet",price:499,sizes:["Small","Medium","Large"],stones:["Crystal Quartz","Pearl"],img:"original_1",img2:"original_2",img3:"original_3",desc:"Delicate copper wirework with decorative crystal and freshwater pearls. The piece that started it all - minimal, intentional, complete.",care:"Decorative crystal - handle gently. Pearl must not contact liquids."},
-  {id:5,name:"The Citadel",hidden:true,type:"Bracelet",price:599,sizes:["Small","Medium","Large"],stones:["Crystal Quartz","Pearl","Hematite","Turquoise"],img:"citadel_1",img2:"citadel_2",img3:"citadel_3",desc:"Decorative crystal anchors this piece, surrounded by freshwater pearls, hematite, and turquoise on a doubled copper wire base with gold accents.",care:"Decorative crystal - keep away from water. Remove before washing hands."},
+  {id:21,name:"Hurghada",photoFinish:"silver",type:"Bracelet",price:499,sizes:["Small","Medium","Large","Extra Large"],stones:["Coral","Turquoise"],img:"hurghada_1",img2:"hurghada_2",desc:"Coral and turquoise threaded together on hand-wound copper wire - a warm, coastal pairing inspired by the Red Sea.",care:"Coral and turquoise are porous - avoid water, perfume, lotions and direct sunlight."},
+  {id:6,name:"Rosetta",type:"Bracelet",price:449,sizes:["Small","Medium","Large","Extra Large"],stones:["Rose Quartz","Amethyst","Pearl"],img:"rosetta_4",img2:"rosetta_2",desc:"Rose quartz at the heart of a hand-coiled copper spiral, with amethyst and freshwater pearl beads. Shaped over three days.",care:"Remove before washing hands. Apply products first, then wear.",delicateNote:"Artisanal Note: Designed with a single, delicate layer of pure copper. This piece possesses a flexible, delicate fluidity that contours elegantly to your form - handle with care as a true statement of minimalist luxury."},
+  {id:14,name:"Snow",photoFinish:"silver",type:"Bracelet",subtype:"Statement",price:449,sizes:["Small","Medium","Large","Extra Large"],stones:["Turquoise","Crystal Quartz","Pearl","Amethyst"],img:"snow_1",img2:"snow_2",img3:"snow_3",desc:"Turquoise in varying shades on hand-wound copper wire, with decorative crystal, freshwater pearl and amethyst. Ethereal, clean, and effortlessly refined.",care:"Turquoise - avoid water, perfume and direct sunlight. Pearl must not contact liquids or perfume."},
+  {id:4,name:"Sahl Hasheesh",type:"Bracelet",price:399,sizes:["Small","Medium","Large","Extra Large"],stones:["Tiger's Eye","Crystal Quartz"],img:"sahlhasheesh_4",img2:"sahlhasheesh_5",desc:"Tiger's Eye and decorative crystal threaded across a copper wire structure, anchored by hand-wound spiral clasps for added strength. Textured, earthy, made to wear every day.",care:"Copper darkens naturally. Wipe with a soft dry cloth, or use the Dorra copper care kit on the copper only.",durabilityNote:"Crafted with extra structural wire spirals for enhanced durability and a resilient shape."},
+  {id:2,name:"Dahab",type:"Bracelet",oldWirePhoto:true,price:499,sizes:["Small","Medium","Large","Extra Large"],stones:["Turquoise","Pearl","Tiger's Eye"],img:"dahab_2",img2:"dahab_1",img3:"dahab_3",desc:"A large raw Turquoise stone at the centre of a doubled copper spiral, with Tiger's Eye spheres and freshwater pearl clusters. Every detail shaped by hand over four days.",care:"Turquoise - handle gently, avoid water and perfume. Pearl must not contact liquids. Dry cloth only."},
+  {id:3,name:"Sun & Salt",type:"Bracelet",oldWirePhoto:true,price:449,sizes:["Small","Medium","Large","Extra Large"],stones:["Tiger's Eye","Pearl"],img:"sunsalt_1",img2:"sunsalt_2",img3:"sunsalt_3",desc:"Tiger's Eye and freshwater pearls alternating on doubled twisted copper wire. Fire and water, held simultaneously. Renamed and reimagined.",care:"Keep away from water. Pearls always last on, first off.",delicateNote:"Artisanal Note: Designed with a single, delicate layer of pure copper. This piece possesses a flexible, delicate fluidity that contours elegantly to your form - handle with care as a true statement of minimalist luxury."},
+  {id:1,name:"The Original",hidden:true,type:"Bracelet",price:499,sizes:["Small","Medium","Large","Extra Large"],stones:["Crystal Quartz","Pearl"],img:"original_1",img2:"original_2",img3:"original_3",desc:"Delicate copper wirework with decorative crystal and freshwater pearls. The piece that started it all - minimal, intentional, complete.",care:"Decorative crystal - handle gently. Pearl must not contact liquids."},
+  {id:5,name:"The Citadel",hidden:true,type:"Bracelet",price:599,sizes:["Small","Medium","Large","Extra Large"],stones:["Crystal Quartz","Pearl","Hematite","Turquoise"],img:"citadel_1",img2:"citadel_2",img3:"citadel_3",desc:"Decorative crystal anchors this piece, surrounded by freshwater pearls, hematite, and turquoise on a doubled copper wire base with gold accents.",care:"Decorative crystal - keep away from water. Remove before washing hands."},
   {id:12,name:"Onyx",hidden:true,type:"Earring",price:377,stones:["Pearl","Hematite","Crystal Quartz"],img:"onyx_1",img2:"onyx_2",img3:"onyx_3",desc:"Freshwater pearl, deep hematite, and decorative crystal rondelles on gold stainless steel hooks. Three stones, one intention - worn light, felt deeply.",care:"Pearl must not contact perfume or water. Put on last, take off first."},
   {id:31,name:"Mi Amore",hidden:!MEN_LAUNCH,men:true,noCopper:true,noSwap:true,type:"Bracelet",price:500,limited:true,stockSlug:"mi-amore",sizes:["Small","Medium","Large"],sizeInfo:{Small:"Wrist 16 to 17 cm · bracelet 18.5 cm",Medium:"Wrist 17.5 to 18.5 cm · bracelet 20 cm",Large:"Wrist 19 to 20 cm · bracelet 21.5 cm"},sizeNote:"Between two sizes? Take the bigger one. Need another size? DM us.",measureWrist:true,materialsText:"Hematite, Agate, Tiger's Eye, Malachite and Lava Stone. Silver-toned clasp.",note:"Stones vary in colour and pattern, so yours will look a little different from the photo.",stones:["Hematite","Agate","Tiger's Eye","Malachite","Lava Stone"],img:"mi_amore_1",img2:"",img3:"",desc:"Four statement stones, each one different, on a band of dark, shiny hematite beads. Made by hand in small batches.",care:"Take it off before water, perfume and sport. Wipe with a soft dry cloth."},
   {id:13,name:"Copper Care Kit",type:"Care",price:150,stones:[],img:"care_kit",img2:"",desc:"A copper care tin, a soft polishing cloth and a care card. Works best on necklaces, and you can use it on your non-Dorra copper pieces too. Free with every order over EGP 700, or add one for EGP 150.",care:"1. Lightly apply to the copper, avoiding the stones. 2. Let it sit for a little while. 3. Gently wipe with the cloth."},
@@ -315,7 +315,7 @@ const PROMO_CODES={
   "NOOR10":{percent:0.10,expires:null,oneTime:false},
   "SET20":{percent:0.20,expires:null,oneTime:false}, // applied automatically by the Set page, not typed by customers
 };
-const MAX_PROMOS=2;
+const MAX_PROMOS=1;
 
 /* ===== BLACK FRIDAY =====
    Flip BLACK_FRIDAY to false to switch the whole thing off (banner, free items, mystery gifts).
@@ -406,11 +406,16 @@ const shippingFor=a=>a===RAMADAN_AREA?RAMADAN_FEE:SHIPPING_FEE;
 const finishLabel=w=>w==="silver"?"Silver-Toned":w==="gold"?"Gold-Toned":(w||"");
 const uniqList=a=>{const out=[];(Array.isArray(a)?a:[a]).forEach(x=>{const t=String(x==null?"":x).trim();if(t&&!out.includes(t))out.push(t);});return out;};
 const stoneText=a=>dn(uniqList(a).join(", "));
+const BR_SIZES=["Small","Medium","Large","Extra Large"];
+const BR_DIAM={"Small":"5 cm","Medium":"5.5 cm","Large":"6 cm","Extra Large":"6.5 cm"};
+const BR_WRIST={"Small":"up to 14.5 cm","Medium":"14.5 to 16 cm","Large":"16 to 17.5 cm","Extra Large":"17.5 to 19 cm"};
+const isBr=p=>!!p&&p.type==="Bracelet"&&!p.men;
+const sizeShown=(p,sz)=>sz?((isBr(p)&&BR_DIAM[sz])?sz+", "+BR_DIAM[sz]:sz):"";
 function lineInfo(item){
   const p=item.product||{};if(p.type==="Care")return[];
   const out=[];
   if(p.wireColor)out.push(finishLabel(p.wireColor));
-  if(item.size)out.push(item.size);
+  if(item.size)out.push(sizeShown(p,item.size));
   const st=stoneText(item.swapStone);if(st)out.push(st);
   return out;
 }
@@ -445,7 +450,7 @@ const CART_KEY="dorra_cart_v2";
 function saveCartLS(cart,freeTin){
   try{
     const lines=cart.filter(i=>i.product&&!i.product.isFromScratch).map(i=>({uid:i.uid,pid:i.product.id,swap:i.swapStone,size:i.size||"",wire:i.product.wireColor||"gold",qty:i.qty,tins:i.tins||0,swapN:i.swapN||0,price:i.price}));
-    if(lines.length)localStorage.setItem(CART_KEY,JSON.stringify({lines,freeTin:freeTin||null}));else localStorage.removeItem(CART_KEY);
+    if(lines.length)localStorage.setItem(CART_KEY,JSON.stringify({lines,freeTin:freeTin||null,sv:2}));else localStorage.removeItem(CART_KEY);
   }catch(e){}
 }
 function loadCartLS(){
@@ -457,6 +462,8 @@ function loadCartLS(){
       const p=CATALOG.find(x=>x.id===l.pid);
       if(!p||p.hidden||p.price==null){notes.push((p?p.name:"One piece")+" is no longer available and was removed.");return;}
       const qty=Math.max(1,Math.floor(Number(l.qty)||1));
+      let szv=l.size||"";
+      if(raw.sv!==2&&isBr(p)&&szv==="Large"){szv="Extra Large";notes.push(p.name+": your saved Large bracelet is now Extra Large, 6.5 cm.");}
       let sw=Array.isArray(l.swap)?[...l.swap]:(l.swap?[l.swap]:[]);
       let ruleChanged=false;
       (p.stones||[]).forEach((st,ix)=>{
@@ -467,7 +474,7 @@ function loadCartLS(){
       const price=swapPrice(p,swapN);
       const wasPrice=l.price!=null?Number(l.price):swapPrice(p,l.swapN||0);
       if(ruleChanged||price!==wasPrice||(l.swapN||0)!==swapN)notes.push(p.name+(price!==wasPrice?": now "+fmt(price)+".":": updated to today's rules."));
-      cart.push({uid:l.uid||("u"+Math.random().toString(36).slice(2,9)),product:{...p,wireColor:p.type==="Care"?undefined:(p.noCopper?"":(l.wire||"gold"))},swapStone:sw,price,qty,pkg:"standard",size:l.size||"",tins:p.type==="Care"?0:Math.min(Math.max(0,Math.floor(Number(l.tins)||0)),qty),swapN});
+      cart.push({uid:l.uid||("u"+Math.random().toString(36).slice(2,9)),product:{...p,wireColor:p.type==="Care"?undefined:(p.noCopper?"":(l.wire||"gold"))},swapStone:sw,price,qty,pkg:"standard",size:szv,tins:p.type==="Care"?0:Math.min(Math.max(0,Math.floor(Number(l.tins)||0)),qty),swapN});
     });
     return{cart,freeTin:raw.freeTin||null,notes};
   }catch(e){return{cart:[],freeTin:null,notes};}
@@ -563,31 +570,32 @@ function SwapPanel({stones,swaps,setSwaps,price,currentPrice,shades,setShades,fr
             </div>
           ):(
           <>
-          <p style={{fontSize:14,color:"var(--ink3)",marginBottom:12,lineHeight:1.7}}>{freeSwap?"Swap the stone for any other at no extra cost.":"Every stone can be replaced. Each swap adds +8% to the base price."}</p>
+          <p style={{fontSize:14,color:"var(--ink3)",marginBottom:12,lineHeight:1.7}}>{freeSwap?"Swap the stone for any other at no extra cost.":"Every stone can be replaced. The price of each swap is shown under the stone."}</p>
           {stones.map((orig,i)=>{
             const cur=swaps[i]||orig;
-            const changed=!isStdS(orig,cur);
+            const others=stones.filter((s2,j)=>j!==i&&!isStdS(s2,swaps[j]||s2)).length;
+            const bump=Math.round(price*(1+(others+1)*0.08))-Math.round(price*(1+others*0.08));
+            const nat=options.filter(x=>SWAP_NATURAL.includes(x)),dec=options.filter(x=>SWAP_DECORATIVE.includes(x)),oth=options.filter(x=>!SWAP_NATURAL.includes(x)&&!SWAP_DECORATIVE.includes(x));
+            const list=[...nat,...oth,...dec];
             return(
-              <div key={i} style={{marginBottom:i<stones.length-1?10:0,paddingBottom:i<stones.length-1?10:0,borderBottom:i<stones.length-1?"1px solid rgba(26,18,10,.07)":"none"}}>
-                <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:4}}>
-                  <div style={{width:7,height:7,borderRadius:"50%",background:changed?"var(--gold)":"transparent",border:"1.5px solid",borderColor:changed?"var(--gold)":"rgba(26,18,10,.25)",flexShrink:0,transition:"all .2s"}}/>
-                  <span style={{fontSize:13,letterSpacing:".1em",textTransform:"uppercase",color:changed?"var(--gold)":"var(--ink3)"}}>Stone {i+1}: <em style={{fontStyle:"italic",letterSpacing:0,textTransform:"none"}}>{dn(orig)}</em></span>
-                  {changed&&<span style={{fontSize:13,color:"var(--gold-t)",marginLeft:"auto",letterSpacing:".08em",textTransform:"uppercase"}}>Changed</span>}
+              <div key={i} style={{marginBottom:i<stones.length-1?16:0,paddingBottom:i<stones.length-1?16:0,borderBottom:i<stones.length-1?"1px solid rgba(26,18,10,.1)":"none"}}>
+                {stones.length>1&&<div className="swc-slot">Stone {i+1} of {stones.length}</div>}
+                <div className="swc-grid">
+                  {list.map(o=>{const isO=isStdS(orig,o);const on=cur===o;return(
+                    <button type="button" key={o} className={"swc"+(on?" on":"")} aria-pressed={on} onClick={()=>{const n=[...swaps];n[i]=o;setSwaps(n);}}>
+                      <span className="swc-pic">{SP[o]?<img src={SP[o]} alt=""/>:<span className="swc-ph">{dn(o).charAt(0)}</span>}</span>
+                      <span className="swc-n">{dn(o)}</span>
+                      <span className="swc-s">{isO?"Original":(freeSwap?"Free":"+EGP "+bump)}</span>
+                    </button>);})}
                 </div>
-                <select value={cur} onChange={e=>{const n=[...swaps];n[i]=e.target.value;setSwaps(n);}}
-                  style={{width:"100%",fontFamily:"var(--sans)",fontSize:15,background:"var(--cr)",border:"1px solid rgba(26,18,10,.15)",color:"var(--ink)",padding:"7px 10px",outline:"none",cursor:"pointer",WebkitAppearance:"menulist",appearance:"menulist",display:"block",boxSizing:"border-box"}}>
-                  {(()=>{const opt=s=><option key={s} value={s}>{dn(s)}{s===orig?" (original)":""}</option>;
-                    const nat=options.filter(s=>SWAP_NATURAL.includes(s)),dec=options.filter(s=>SWAP_DECORATIVE.includes(s)),oth=options.filter(s=>!SWAP_NATURAL.includes(s)&&!SWAP_DECORATIVE.includes(s));
-                    return<>{nat.length>0&&<optgroup label="Natural stones">{nat.map(opt)}</optgroup>}{oth.length>0&&<optgroup label="Other stones and beads">{oth.map(opt)}</optgroup>}{dec.length>0&&<optgroup label="Decorative, man-made">{dec.map(opt)}</optgroup>}</>;})()}
-                </select>
-                {cur==="Crystal Quartz"&&<div style={{marginTop:8,display:"flex",flexWrap:"wrap",gap:5}}>
+                {cur==="Crystal Quartz"&&<div style={{marginTop:10,display:"flex",flexWrap:"wrap",gap:5}}>
                   <p style={{flexBasis:"100%",fontSize:13,color:"var(--ink3)",margin:"0 0 2px",lineHeight:1.5}}>Changing the shade is free. Changing to a different stone is a swap.</p>
                   {shadeList.map(shade=>(
                     <button key={shade} onClick={()=>setShades(p=>({...p,[i]:shade}))}
                       style={{padding:"5px 10px",fontSize:12,border:"1px solid",borderColor:(shades[i]||shadeList[0])===shade?"var(--g)":"rgba(26,18,10,.15)",background:(shades[i]||shadeList[0])===shade?"rgba(6,35,24,.06)":"var(--cr)",color:"var(--ink)",cursor:"pointer"}}>{shade}</button>
                   ))}
                 </div>}
-                {cur==="Lava Stone"&&<div style={{marginTop:8,display:"flex",gap:5}}>
+                {cur==="Lava Stone"&&<div style={{marginTop:10,display:"flex",gap:5}}>
                   {["Black","Colorful"].map(c=>(
                     <button key={c} onClick={()=>setShades(p=>({...p,[i]:c}))}
                       style={{padding:"5px 12px",fontSize:12,border:"1px solid",borderColor:(shades[i]||"Black")===c?"var(--g)":"rgba(26,18,10,.15)",background:(shades[i]||"Black")===c?"rgba(6,35,24,.06)":"var(--cr)",color:"var(--ink)",cursor:"pointer"}}>{c}</button>
@@ -1148,6 +1156,87 @@ const CSS_LINES=[
   ".bk-sep{color:#8a7f6d;}",
   ".pc-arrow{width:44px;height:44px;}",
   ".pc-compact .pc-img [style*=\"pointer-events: none\"]{display:none!important;}",
+  ".bf-banner{justify-content:center;}",
+  ".bf-msg{display:inline-block;animation:bf-fade .9s both;}",
+  "@keyframes bf-fade{from{opacity:0}to{opacity:1}}",
+  "@media(prefers-reduced-motion:reduce){.bf-msg{animation:none;}}",
+  ".nav-cart{border:none;padding:0;min-width:44px;min-height:44px;justify-content:center;position:relative;color:var(--cream-t);}",
+  ".nav-cart:hover{color:var(--gold-t);border:none;}",
+  ".cart-ct{position:absolute;top:5px;right:1px;width:16px;height:16px;font-size:12px;line-height:1;}",
+  ".mob-big{font-family:var(--serif);font-size:30px;font-weight:500;color:var(--cream-t);background:none;border:none;text-align:left;padding:6px 0;min-height:54px;cursor:pointer;width:100%;}",
+  ".mob-small{margin-top:24px;padding-top:18px;border-top:1px solid rgba(212,170,88,.35);display:flex;flex-direction:column;}",
+  ".mob-small button{font-size:15px;color:var(--cream-t);background:none;border:none;text-align:left;min-height:46px;cursor:pointer;width:100%;}",
+  ".mob-big.on,.mob-small .on{color:#d4aa58;}",
+  ".hero-car{display:flex;flex-direction:column;height:100%;}",
+  ".hero-car-img{flex:1;min-height:0;}",
+  ".hero-cap{display:flex;align-items:baseline;justify-content:space-between;gap:12px;background:var(--g);border:none;color:var(--cream-t);padding:14px var(--edge);cursor:pointer;text-align:left;width:100%;}",
+  ".hero-cap-n{font-family:var(--serif);font-size:22px;font-weight:500;}",
+  ".hero-cap-p{font-size:17px;font-weight:500;white-space:nowrap;}",
+  "@media(max-width:1024px){.hero{display:flex;flex-direction:column;}.hero-img{order:-1;height:auto;min-height:0;max-height:none;}.hero-car{height:auto;}.hero-car-img{flex:none;aspect-ratio:16/10;}.hero-l{padding:28px var(--edge) 44px;}}",
+  "@media(max-width:680px){.hero-car-img{aspect-ratio:1/1;}.hero-tag,.hero-rule{display:none;}}",
+  ".home-sec{padding:40px 0 8px;background:var(--cr);}",
+  ".home-sec-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 var(--edge);margin-bottom:16px;}",
+  ".home-sec-head .sec-title{margin:0;}",
+  ".home-row{display:flex;gap:12px;overflow-x:auto;padding:0 var(--edge) 8px;scroll-snap-type:x mandatory;scroll-padding-left:var(--edge);-webkit-overflow-scrolling:touch;}",
+  ".home-card{flex:0 0 42vw;max-width:260px;scroll-snap-align:start;}",
+  "@media(min-width:681px){.home-card{flex-basis:30vw;}}",
+  "@media(min-width:1025px){.home-card{flex-basis:calc((100% - 2*var(--edge) - 36px)/4);max-width:none;}.home-sec{padding-top:56px;}}",
+  ".view-all{background:none;border:none;color:var(--bronze);font-size:14px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer;padding:0;min-height:0;position:relative;}",
+  ".view-all::after{content:'';position:absolute;inset:-14px -10px;}",
+  ".home-made{background:var(--cr);padding:40px var(--edge);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;}",
+  ".home-made p{font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.4;color:var(--emerald);margin:0;max-width:520px;}",
+  ".swc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;}",
+  ".swc{background:none;border:none;padding:0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:var(--emerald);text-align:center;}",
+  ".swc-pic{width:56px;height:56px;border-radius:50%;overflow:hidden;border:1px solid rgba(26,18,10,.18);display:flex;align-items:center;justify-content:center;background:var(--cr);box-sizing:border-box;}",
+  ".swc.on .swc-pic{border:2px solid var(--emerald);box-shadow:0 0 0 2px var(--cr),0 0 0 3px var(--emerald);}",
+  ".swc-pic img{width:100%;height:100%;object-fit:cover;display:block;}",
+  ".swc-ph{font-family:var(--serif);font-size:22px;}",
+  ".swc-n{font-size:12px;line-height:1.25;font-weight:500;}",
+  ".swc-s{font-size:12px;line-height:1.2;color:var(--ink3);}",
+  ".swc.on .swc-s{color:var(--emerald);font-weight:500;}",
+  ".swc-slot{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze);margin-bottom:10px;}",
+  ".szgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}",
+  "@media(max-width:374px){.szgrid{grid-template-columns:repeat(2,minmax(0,1fr));}}",
+  ".szb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border:1px solid rgba(26,18,10,.2);background:transparent;color:var(--emerald);cursor:pointer;font-size:14px;font-weight:500;padding:6px 2px;}",
+  ".szb small{font-size:12px;font-weight:400;}",
+  ".szb.on{background:var(--g);color:var(--cream-t);border-color:var(--g);}",
+  ".bsg{border-top:1px solid rgba(184,145,60,.4);}",
+  ".bsg-row{display:grid;grid-template-columns:1.2fr .8fr 1.2fr;gap:8px;padding:10px 0;border-bottom:1px solid rgba(184,145,60,.4);font-size:14px;color:var(--ink);}",
+  ".bsg-h{font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--bronze);}",
+  ".ck-top{position:sticky;top:0;z-index:5;background:var(--cr);border-bottom:1px solid rgba(26,18,10,.09);}",
+  ".ck-head{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 52px;}",
+  ".ck-title{margin:0;font-size:22px;font-weight:500;}",
+  ".ck-back{position:absolute;left:4px;top:4px;background:none;border:none;color:var(--emerald);cursor:pointer;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;}",
+  ".ck-x{position:absolute;right:4px;top:4px;display:flex;align-items:center;justify-content:center;}",
+  ".ck-steps{display:flex;justify-content:center;gap:20px;font-size:12px;letter-spacing:.06em;color:var(--ink3);padding:0 var(--edge) 12px;}",
+  ".ck-st.on{color:var(--emerald);font-weight:500;}",
+  ".modal-body{padding:16px var(--edge) 32px;}",
+  "@media(min-width:681px){.modal-body{padding:20px 26px 28px;}.ck-steps{padding-left:26px;padding-right:26px;}}",
+  "@media(max-width:680px){.modal-overlay.ck-overlay{padding:0;background:var(--cr);backdrop-filter:none;-webkit-backdrop-filter:none;animation:none;align-items:stretch;justify-content:stretch;}.ck-modal{max-width:none;max-height:none;width:100%;height:100%;animation:none;}.ck-x{display:none;}}",
+  ".sumfold{margin:0 0 18px;border:1px solid rgba(184,145,60,.45);}",
+  ".sumfold summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 14px;font-size:15px;font-weight:500;color:var(--emerald);cursor:pointer;}",
+  ".sumfold summary::-webkit-details-marker{display:none;}",
+  ".sumfold[open] summary svg{transform:rotate(180deg)!important;}",
+  ".sumfold .order-summary{margin:0;border-top:1px solid rgba(184,145,60,.3);}",
+  ".submit-btn{font-size:15px;letter-spacing:.02em;text-transform:none;font-weight:500;min-height:52px;}",
+  ".cart-foot .btn-gold{font-size:15px!important;letter-spacing:.02em!important;min-height:52px;}",
+  ".field-note{background:none;border:none;padding:0;font-size:13px;color:var(--ink3);margin-top:6px;}",
+  ".ty-top{background:var(--g);padding:22px 0;}",
+  ".ty-body{padding:28px var(--edge) 40px;max-width:520px;margin:0 auto;}",
+  ".ty-label{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze);text-align:center;}",
+  ".ty-ref{font-family:var(--serif);font-size:30px;font-weight:500;color:var(--emerald);text-align:center;letter-spacing:.04em;margin:4px 0 20px;}",
+  ".ty-title{font-family:var(--serif);font-size:34px;font-weight:500;color:var(--ink);text-align:center;line-height:1.15;margin:0 0 8px;}",
+  ".ty-sub{text-align:center;font-size:16px;color:var(--ink3);margin:0 0 24px;}",
+  ".ty-h{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze);margin-bottom:10px;}",
+  ".ty-steps{list-style:none;margin:0 0 24px;padding:0;}",
+  ".ty-steps li{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px;}",
+  ".ty-steps li span{font-family:var(--serif);font-size:22px;font-weight:500;color:var(--bronze);min-width:22px;line-height:1.2;}",
+  ".ty-steps li p{margin:0;font-size:16px;line-height:1.55;color:var(--ink);}",
+  ".ty-sum{border-top:1px solid rgba(184,145,60,.45);padding-top:12px;margin-bottom:24px;}",
+  ".ty-row{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--ink);margin-bottom:6px;}",
+  ".ty-tot{font-weight:500;padding-top:8px;border-top:1px solid rgba(26,18,10,.1);}",
+  ".ty-wa{display:flex;align-items:center;justify-content:center;min-height:52px;background:var(--emerald);color:var(--cream-t);font-size:15px;font-weight:500;text-decoration:none;}",
+  ".ty-continue{display:block;margin:16px auto 0;background:none;border:none;color:var(--bronze);font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;}",
 ];
 const CSS_TEXT=CSS_LINES.join("\n");
 function InjectCSS(){useEffect(()=>{const el=document.createElement("style");el.id="dorra-css";el.textContent=CSS_TEXT;document.head.appendChild(el);return()=>{const e=document.getElementById("dorra-css");if(e)e.remove();};},[]);return null;}
@@ -1175,15 +1264,16 @@ const SP={
 function useRv(){useEffect(()=>{const els=document.querySelectorAll("[data-rv]");if(!els.length)return;const o=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");o.unobserve(e.target);}});},{threshold:.06,rootMargin:"0px 0px -40px 0px"});els.forEach(el=>o.observe(el));return()=>o.disconnect();});}
 
 function BlackFridayBanner({onGo}){
-  if(!TOP_BANNER)return null;
   const msg=[
     ...(SHOW_BESPOKE?["Design your own piece"]:[]),
     "Made for you in 2-4 days",
     "Free care kit over EGP 700"
   ];
-  const row=msg.map((m,i)=><span key={i}>{m}<i className="bf-dot"/></span>);
+  const[bi,setBi]=useState(0);
+  useEffect(()=>{const t=setInterval(()=>setBi(x=>(x+1)%msg.length),6000);return()=>clearInterval(t);},[msg.length]);
+  if(!TOP_BANNER)return null;
   return(<div className="bf-banner" onClick={onGo} style={{cursor:"pointer"}} role="banner">
-    <div className="bf-track">{row}{row}{row}{row}</div>
+    <span key={bi} className="bf-msg">{msg[bi%msg.length]}</span>
   </div>);
 }
 
@@ -1239,7 +1329,7 @@ function Nav({page,setPage,cc,setCO,customer,onOpenAccount}){
         <button className="nav-icon" onClick={()=>{setSs(s=>!s);setMob(false);}}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
         </button>
-        <button className="nav-cart" onClick={()=>setCO(true)}>Cart{cc>0&&<span className="cart-ct">{cc}</span>}</button>
+        <button className="nav-cart" aria-label={"Cart"+(cc>0?", "+cc+(cc===1?" item":" items"):"")} onClick={()=>setCO(true)}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>{cc>0&&<span className="cart-ct">{cc}</span>}</button>
       </div>
     </nav>
     {ss&&<div className="search-drop">
@@ -1247,9 +1337,10 @@ function Nav({page,setPage,cc,setCO,customer,onOpenAccount}){
       {results.length>0&&<div className="search-results">{results.map(p=><button key={p.id} className="search-row" onClick={()=>{go("_d_"+p.id);setSs(false);}}>{IMGS[p.img]&&<img className="search-thumb" src={IMGS[p.img]} alt={p.name}/>}<div><span className="search-name">{p.name}</span><span className="search-meta">{p.stoneLabel||dn(p.stones.join(" - "))} - {fmt(p.price)}</span></div></button>)}</div>}
     </div>}
     {mob&&<div className="mob-menu">
-      <input className="mob-search" autoFocus placeholder="Search..." value={q} onChange={e=>setQ(e.target.value)}/>
+      <input className="mob-search" placeholder="Search..." value={q} onChange={e=>setQ(e.target.value)}/>
       {results.length>0&&<div className="search-results" style={{marginBottom:16}}>{results.map(p=><button key={p.id} className="search-row" onClick={()=>{go("_d_"+p.id);setMob(false);}}>{IMGS[p.img]&&<img className="search-thumb" src={IMGS[p.img]} alt={p.name}/>}<div><span className="search-name">{p.name}</span><span className="search-meta">{p.stoneLabel||dn(p.stones.join(" - "))}</span></div></button>)}</div>}
-      {links.map(l=><button key={l.id} className={"mob-link"+(page===l.id?" on":"")} onClick={()=>go(l.id)}>{l.l}</button>)}
+      {[["rings","Rings"],["necklaces","Necklaces"],["bracelets","Bracelets"],["mens","Men"],["stones","Shop by Stone"]].map(([id,l])=><button key={id} className={"mob-big"+(page===id?" on":"")} onClick={()=>go(id)}>{l}</button>)}
+      <div className="mob-small">{[["howto","How to Order"],["care","Copper Care"],["story","Our Story"],["contact","Contact"],["returns","Returns"],["exchanges","Exchanges"]].map(([id,l])=><button key={id} className={page===id?"on":""} onClick={()=>go(id)}>{l}</button>)}</div>
       {SHOW_BESPOKE&&<button className="mob-cta" onClick={()=>go("customize")}>Design Your Dorra Piece</button>}
     </div>}
   </>);
@@ -1465,7 +1556,7 @@ function HeroCarousel({onV,setPage}){
 
   if(!items.length)return null;
   return(
-    <div ref={wrapRef} style={{position:"relative",height:"100%",minHeight:"100%",overflow:"hidden",background:"var(--g)",cursor:"pointer"}}
+    <div className="hero-car"><div className="hero-car-img" ref={wrapRef} style={{position:"relative",overflow:"hidden",background:"var(--g)",cursor:"pointer"}}
       onTouchStart={hTouchStart}
       onTouchMove={hTouchMove}
       onTouchEnd={hTouchEnd}
@@ -1495,13 +1586,6 @@ function HeroCarousel({onV,setPage}){
             transition:dragRef.current.dragging?"none":"transform .55s cubic-bezier(.22,.61,.36,1)"
           }}>
             {imgSrc&&<img src={imgSrc} alt={p.name} draggable="false" style={{width:"100%",height:"100%",objectFit:"cover",objectPosition:"center 30%",display:"block"}}/>}
-            <div style={{position:"absolute",inset:0,background:"linear-gradient(to bottom,rgba(6,35,24,.05) 0%,rgba(6,35,24,.55) 100%)"}}/>
-            <div style={{position:"absolute",bottom:"10%",left:"8%",right:"8%"}}>
-              <span style={{fontSize:13,letterSpacing:".36em",textTransform:"uppercase",color:"var(--cream-t)",display:"block",marginBottom:10}}>{p.type}</span>
-              <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(28px,3.2vw,40px)",fontWeight:400,color:"#f5efe3",lineHeight:1.05,marginBottom:12,letterSpacing:".01em"}}>{p.name}</h2>
-              <p style={{fontFamily:"var(--sans)",fontSize:17,fontWeight:500,color:"var(--cream-t)",marginBottom:20,whiteSpace:"nowrap"}}>{fmt(p.price)}</p>
-              <span style={{fontSize:13,letterSpacing:".02em",textTransform:"uppercase",color:"var(--cream-t)",borderBottom:"1px solid rgba(184,145,60,.4)",paddingBottom:4}}>Discover the piece</span>
-            </div>
           </div>
         );
       })}
@@ -1513,9 +1597,20 @@ function HeroCarousel({onV,setPage}){
         {items.map((_,i)=><div key={i} onClick={e=>{e.stopPropagation();goTo(i);}} style={{width:i===idx?24:6,height:6,borderRadius:3,background:i===idx?"var(--gold)":"rgba(245,239,227,.3)",transition:"all .3s ease",cursor:"pointer"}}/>)}
       </div>
     </div>
+    {items[idx]&&!items[idx].isSetPromo&&<button type="button" className="hero-cap" onClick={()=>onV(items[idx],items[idx].stones)}><span className="hero-cap-n">{items[idx].name}</span><span className="hero-cap-p">{fmt(items[idx].price)}</span></button>}
+    </div>
   );
 }
 
+
+function HomeRow({title,type,page,setPage,onV}){
+  const items=VISIBLE_CATALOG.filter(p=>p.type===type);
+  if(!items.length)return null;
+  return(<div className="home-sec">
+    <div className="home-sec-head"><h2 className="sec-title">{title}</h2><button type="button" className="view-all" onClick={()=>setPage(page)}>View all</button></div>
+    <div className="home-row">{items.map(p=><div key={p.id} className="home-card"><PC product={p} onV={onV}/></div>)}</div>
+  </div>);
+}
 
 function HomePage({setPage,onV,onA}){
   useRv();
@@ -1531,7 +1626,7 @@ function HomePage({setPage,onV,onA}){
           <span className="hero-line"><span><em>of Nature</em></span></span>
         </h1>
         <div className="hero-rule"/>
-        <p className="hero-sub">Natural stones, with touches of decorative crystal and glass. No two pieces alike. Every piece shaped entirely by hand in Egypt.</p>
+        <p className="hero-sub">Natural stones and copper, shaped entirely by hand in Egypt.</p>
         <div className="hero-btns">
           <button className="btn btn-gold" style={{padding:"13px 28px",fontSize:12.5,letterSpacing:".03em",justifyContent:"flex-start",textAlign:"left"}} onClick={()=>setPage("all")}>Shop Now</button>
           {SHOW_BESPOKE&&<button className="btn btn-ghost" style={{padding:"13px 28px",fontSize:12.5,letterSpacing:".03em",justifyContent:"flex-start",textAlign:"left"}} onClick={()=>setPage("customize")}>Design Your Dorra Piece</button>}
@@ -1561,51 +1656,14 @@ function HomePage({setPage,onV,onA}){
         </div>
       </div>
     </div>)}
-        {/* Rings - swipeable carousel same card size (Earrings temporarily excluded while Onyx is hidden) */}
-    <div style={{background:"var(--cr)",paddingTop:40,paddingBottom:40}}>
-      <div style={{padding:"0 var(--edge) 16px"}}>
-        <span className="sec-label" style={{color:"var(--gold-t)"}}>Rings</span>
-      </div>
-      <div style={{
-        overflowX:"auto",
-        WebkitOverflowScrolling:"touch",
-        scrollbarWidth:"none",
-        msOverflowStyle:"none",
-        display:"flex",
-        gap:12,
-        paddingLeft:"var(--edge)",
-        paddingRight:"var(--edge)",
-        scrollSnapType:"x mandatory"
-      }}>
-        <style>{`.ae-carousel::-webkit-scrollbar{display:none}`}</style>
-        {VISIBLE_CATALOG.filter(p=>p.type==="Ring").map(p=>(
-          <div key={p.id} style={{
-            flex:"0 0 min(44%,260px)",
-            minWidth:"min(44%,260px)",
-            scrollSnapAlign:"start"
-          }}>
-            <PC product={p} onV={onV} onA={onA}/>
-          </div>
-        ))}
-      </div>
+    <HomeRow title="Rings" type="Ring" page="rings" setPage={setPage} onV={onV}/>
+    <HomeRow title="Necklaces" type="Necklace" page="necklaces" setPage={setPage} onV={onV}/>
+    <HomeRow title="Bracelets" type="Bracelet" page="bracelets" setPage={setPage} onV={onV}/>
+    <div className="home-made" data-rv>
+      <p>Made to order, shaped by hand in Egypt from copper and natural stones.</p>
+      <button type="button" className="view-all" onClick={()=>setPage("story")}>Our Story</button>
     </div>
-
-    <div className="section-cream" style={{paddingTop:60,paddingBottom:52}}>
-      <div style={{textAlign:"center",padding:"0 0 52px",maxWidth:620,margin:"0 auto"}} data-rv>
-        <div style={{background:"var(--g)",padding:"52px 64px",position:"relative"}}>
-          <div style={{position:"absolute",top:16,left:16,right:16,bottom:16,border:"1px solid rgba(184,145,60,.2)",pointerEvents:"none"}}/>
-          <div style={{fontSize:32,color:"var(--gold-t)",fontFamily:"var(--serif)",lineHeight:1,marginBottom:8}}>"</div>
-          <p style={{fontFamily:"var(--serif)",fontSize:"clamp(18px,2.2vw,26px)",fontWeight:400,color:"var(--cr)",lineHeight:1.72,fontStyle:"italic",letterSpacing:".01em",margin:0}}>Every stone carries an intention.<br/>Find the one that already knows you.</p>
-          <div style={{width:36,height:1,background:"rgba(184,145,60,.4)",margin:"20px auto 0"}}/>
-        </div>
-      </div>
-      <NecklaceSection onV={onV} onA={onA} setPage={setPage}/>
-    </div>
-
-    <div className="section-cream2" style={{paddingTop:52,paddingBottom:52}}>
-      <BraceletSection onV={onV} onA={onA} setPage={setPage}/>
-    </div>
-
+    <div className="section-cream"><HowItArrives variant="home"/></div>
     {/* Care Kit Banner */}
     <div style={{background:"var(--g)",padding:"48px clamp(16px,5vw,72px)"}} data-rv>
       <div style={{maxWidth:680,margin:"0 auto",textAlign:"center"}}>
@@ -1622,20 +1680,7 @@ function HomePage({setPage,onV,onA}){
     </div>
 
     
-    <div className="section-dark">
-      <div style={{textAlign:"center",marginBottom:36}} data-rv>
-        <span className="sec-label sec-label-dark" style={{display:"block",marginBottom:8}}>How It Works</span>
-        <h2 className="sec-title sec-title-dark">Design inspiration, crafted for you</h2>
-      </div>
-      <div className="how-grid" data-rv data-d="1">
-        {[{n:"01",t:"Browse",d:"Every piece is a design starting point. Find the shape you love."},
-          {n:"02",t:"Choose your stones",d:"Swap stones for any stone you prefer. Price updates instantly."},
-          {n:"03",t:"Confirm your order",d:"Pay by InstaPay or cash on delivery. We confirm within 24 hours."},
-          {n:"04",t:"Receive your piece",d:"Made for you in 2-4 days, then delivered. Rings arrive in a Dorra dust bag, bracelets and necklaces in a Dorra tin."}
-        ].map(s=><div key={s.n} className="how-step"><div className="how-num">{s.n}</div><div className="how-title">{s.t}</div><p className="how-desc">{s.d}</p></div>)}
-      </div>
-    </div>
-    <div className="section-cream"><HowItArrives variant="home"/></div>
+
 
   </div>
     );
@@ -2254,7 +2299,7 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
     return()=>o.disconnect();
   },[product.id]);
   const doAdd=(fromBar)=>{
-    if(product.sizes&&product.sizes.length>0&&!selSize){setSizeErr(true);if(fromBar&&sizeRef.current)sizeRef.current.scrollIntoView({behavior:"smooth",block:"center"});return;}
+    if(product.sizes&&product.sizes.length>0&&!selSize){setSizeErr(true);if(sizeRef.current)sizeRef.current.scrollIntoView({behavior:"smooth",block:"center"});return;}
     const annotatedSwaps=swaps.map((s,i)=>{
       if(!product.noSwap&&(s==="Crystal Quartz"||s==="Lava Stone"))return s+" ("+(stoneShades[i]||(s==="Crystal Quartz"?((product.shadeOptions&&product.shadeOptions[0])||(product.type==="Ring"?CQ_SHADES_RING[0]:"Light Blue")):"Black"))+")";
       return s;
@@ -2301,7 +2346,7 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
           {imgs.length>1&&<div className="detail-dots">{imgs.map((_,i)=><button key={i} onClick={e=>{e.stopPropagation();setIdx(i);}} className={"detail-dot"+(i===idx?" on":"")}/>)}</div>}
         </div>
 
-        {sizeGuide&&(product.measureWrist?<WristSizeGuide onClose={()=>setSizeGuide(false)}/>:<RingSizeGuide onClose={()=>setSizeGuide(false)}/>)}
+        {sizeGuide&&(product.measureWrist?<WristSizeGuide onClose={()=>setSizeGuide(false)}/>:(isBr(product)?<BraceletSizeGuide onClose={()=>setSizeGuide(false)}/>:<RingSizeGuide onClose={()=>setSizeGuide(false)}/>))}
         {lightbox&&<div style={{position:"fixed",inset:0,zIndex:9999,background:"rgba(6,35,24,.97)",display:"flex",alignItems:"center",justifyContent:"center"}}
           onClick={()=>setLightbox(false)}
           onTouchStart={dTouchStart}
@@ -2353,7 +2398,7 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
               {baseMetal!==photoFin&&!finKey&&<p style={{fontSize:14,color:"var(--ink3)",margin:"6px 0 0",lineHeight:1.5}}>Shown in {photoFin}</p>}
             </div>}
           {product.sizes&&product.sizes.length>0&&<div ref={sizeRef} style={{marginBottom:16}}>
-            <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:8,display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><span>Size</span>{product.measureWrist&&<button type="button" onClick={()=>setSizeGuide(true)} style={{background:"none",border:"none",padding:0,fontSize:14,color:"var(--gold-t)",textDecoration:"underline",cursor:"pointer",textTransform:"none",letterSpacing:0}}>How to measure</button>}</div>
+            <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:8,display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><span>Size</span>{(product.measureWrist||isBr(product))&&<button type="button" onClick={()=>setSizeGuide(true)} style={{background:"none",border:"none",padding:0,fontSize:14,color:"var(--gold-t)",textDecoration:"underline",cursor:"pointer",textTransform:"none",letterSpacing:0}}>How to measure</button>}</div>
             {product.type==="Ring"&&<>
               <div style={{fontSize:13,color:"var(--ink3)",marginBottom:6,display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><span>Ring size (US)</span><button type="button" onClick={()=>setSizeGuide(true)} style={{background:"none",border:"none",padding:0,fontSize:14,color:"var(--gold-t)",textDecoration:"underline",cursor:"pointer"}}>How to measure</button></div>
               <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:10}}>
@@ -2362,14 +2407,15 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
               </div>
               <div style={{fontSize:13,color:"var(--ink3)",marginBottom:6}}>Not sure of your number? Choose a general size</div>
             </>}
-            <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+            {isBr(product)?<div className="szgrid">{product.sizes.map(sz=><button type="button" key={sz} className={"szb"+(selSize===sz?" on":"")} onClick={()=>{setSelSize(sz);setSizeErr(false);}}><span>{sz}</span><small>{BR_DIAM[sz]}</small></button>)}</div>:            <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
               {product.sizes.map(sz=>(
                 <button key={sz} onClick={()=>{setSelSize(sz);setSizeErr(false);}} style={{flex:1,minWidth:70,padding:"9px 8px",fontSize:14,letterSpacing:".06em",textTransform:"uppercase",background:selSize===sz?"var(--g)":"transparent",color:selSize===sz?"var(--cr)":"var(--ink3)",border:"1px solid",borderColor:selSize===sz?"var(--g)":"rgba(26,18,10,.15)",cursor:"pointer"}}>{sz}</button>
               ))}
             </div>
+            }
             {product.sizeInfo&&<div style={{marginTop:10,fontSize:14,color:"var(--ink3)",lineHeight:1.7}}>{product.sizes.map(sz=><div key={sz}><span style={{color:"var(--ink)"}}>{sz}</span> - {product.sizeInfo[sz]}</div>)}</div>}
             {product.sizeNote&&<p style={{fontSize:13,color:"var(--ink3)",margin:"8px 0 0",lineHeight:1.6}}>{product.sizeNote}</p>}
-            {sizeErr&&<p style={{fontSize:13,color:"#c0392b",marginTop:8}}>Please choose a size first.</p>}
+            {sizeErr&&<p style={{fontSize:14,color:"#a32a1f",marginTop:8}}>Please choose a size</p>}
           </div>}
           {product.type!=="Care"&&<div style={{marginBottom:14}}>
             <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:8}}>Packaging</div>
@@ -2391,6 +2437,7 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
               {product.materialsText||(product.noCopper?(dn([...new Set(product.stones||[])].join(", "))+"."):<>Copper base{product.type==="Necklace"?", stainless steel chain":""}{product.stones&&product.stones.length>0?", "+dn([...new Set(product.stones)].join(", ")):""}.</>)}
             </p>
             {product.chainLength&&<p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,fontWeight:400,margin:"4px 0 0"}}>Chain length: {product.chainLength}.</p>}
+            {isBr(product)&&<p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.85,fontWeight:400,margin:"4px 0 0"}}>Inside diameter: {BR_SIZES.map(z=>z+" "+BR_DIAM[z]).join(", ")}.</p>}
             {(()=>{const cur=(swaps&&swaps.length?swaps:(product.stones||[]));const hasDec=!!product.glass||cur.includes("Crystal Quartz");if(!hasDec)return null;const hasNat=cur.some(s=>s!=="Crystal Quartz");return<p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.75,fontWeight:400,fontStyle:"italic",margin:"8px 0 0"}}>{hasNat&&!product.glass?"Decorative crystal and glass are man-made. We use them for colour, next to our natural stones.":"Decorative crystal and glass are man-made. We use them for colour."}</p>;})()}
           </FoldSection>}
           {product.care&&<FoldSection title="Care"><p style={{margin:0}}>{product.care}</p></FoldSection>}
@@ -2788,7 +2835,20 @@ function CartNotice({notice,onDismiss}){
     <button type="button" onClick={onDismiss} style={{marginTop:6,background:"none",border:"none",padding:0,fontSize:14,color:"var(--ink)",textDecoration:"underline",cursor:"pointer"}}>OK</button>
   </div>;
 }
-function CartDrawer({notice,onDismissNotice,cart,onClose,onQty,onTins,freeTin,onUseFree,onPkg,onCk,promos,onApplyPromo,onRemovePromo,customer}){
+function CartSuggest({cart,onV}){
+  const[best,setBest]=useState([]);
+  useEffect(()=>{apiGet("/api/orders/best-sellers").then(d=>{if(Array.isArray(d))setBest(d);});},[]);
+  const counts=Object.fromEntries(best.map(b=>[b.name,b.count]));
+  const max=Math.max(1,...best.map(b=>b.count));
+  const inCart=new Set(cart.map(i=>i.product&&i.product.id));
+  const types=new Set(cart.map(i=>i.product&&i.product.type));
+  const sts=new Set(cart.flatMap(i=>(i.product&&i.product.stones)||[]));
+  const pool=VISIBLE_CATALOG.filter(p=>p.type!=="Care"&&!p.oldWirePhoto&&!inCart.has(p.id));
+  const picks=pool.map(p=>({p,score:(p.featured?60:0)+(types.has(p.type)?35:0)+((p.stones||[]).some(x=>sts.has(x))?30:0)+((counts[p.name]||0)/max)*45-(p.price/60)})).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.p);
+  if(!picks.length||!onV)return null;
+  return(<div className="goes" style={{marginTop:20}}><div className="goes-t">You might also like</div><div className="pgrid pgrid-3">{picks.map(p=><PC key={p.id} product={p} onV={onV} compact/>)}</div></div>);
+}
+function CartDrawer({notice,onDismissNotice,cart,onClose,onQty,onTins,freeTin,onUseFree,onPkg,onCk,promos,onApplyPromo,onRemovePromo,customer,onV}){
   const velvetCount=0;
   const kit=kitCalc(cart);
   const total=cart.reduce((s,i)=>s+i.price*i.qty,0)-kit.deduct;
@@ -2816,7 +2876,7 @@ function CartDrawer({notice,onDismissNotice,cart,onClose,onQty,onTins,freeTin,on
   const tryApply=()=>{
     const code=promoInput.trim().toUpperCase();
     if(!code){setPromoErr("Enter a code first.");return;}
-    if(promos.length>=MAX_PROMOS){setPromoErr("You can only use up to "+MAX_PROMOS+" codes at once.");return;}
+    if(promos.length>=MAX_PROMOS){setPromoErr("Only one code can be used per order.");return;}
     if(promos.some(p=>p.code===code)){setPromoErr("That code is already applied.");return;}
     const found=PROMO_CODES[code];
     if(!found){setPromoErr("That code isn't valid.");return;}
@@ -2896,6 +2956,7 @@ function CartDrawer({notice,onDismissNotice,cart,onClose,onQty,onTins,freeTin,on
             <div className="cart-item-img">{IMGS.care_kit&&<img src={IMGS.care_kit} alt="Copper Care Kit" style={{width:"100%",height:"100%",objectFit:"cover"}}/>}</div>
             <div className="cart-item-info"><div className="cart-item-name">Copper Care Kit: FREE</div><div style={{fontSize:13,color:"var(--ink3)"}}>Added free with your order over EGP {KIT_FREE_OVER}</div></div>
           </div>}
+          <CartSuggest cart={cart} onV={onV}/>
         </div>
         <div className="cart-foot">
           {!kit.eligible&&kit.jewelry>0&&<div style={{fontSize:14,color:"var(--gold-t)",marginBottom:10,lineHeight:1.5}}>Add EGP {kit.toGo} more for a free care kit</div>}
@@ -2995,7 +3056,7 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
   const jumpTo=n=>{const d=step-n;if(d>0&&hist.current.n>=step){window.history.go(-d);}else setStep(n);};
   const closeCk=()=>{const n=hist.current.n;hist.current.n=0;if(n>0){window.__dorraSkipPop=true;setTimeout(()=>{window.__dorraSkipPop=false;},900);try{window.history.go(-n);}catch(e){}}onClose();};
   const FIELD_IDS={name:"checkout-name",phone:"checkout-tel",email:"checkout-email",address:"checkout-address",area:"checkout-area",areaOther:"checkout-area-other",shot:"checkout-proof"};
-  const goFirstErr=(e,delay)=>{const k=["name","phone","email","address","area","areaOther","shot"].find(x=>e[x]);if(!k)return;setTimeout(()=>{const el=document.getElementById(FIELD_IDS[k]);if(el){el.scrollIntoView({block:"center",behavior:"smooth"});try{el.focus({preventScroll:true});}catch(_){}}},delay||40);};
+  const goFirstErr=(e,delay)=>{const k=["name","phone","area","areaOther","address","email","shot"].find(x=>e[x]);if(!k)return;setTimeout(()=>{const el=document.getElementById(FIELD_IDS[k]);if(el){el.scrollIntoView({block:"center",behavior:"smooth"});try{el.focus({preventScroll:true});}catch(_){}}},delay||40);};
   const clr=k=>setErrs(e=>e[k]?{...e,[k]:""}:e);
   const errMsg=k=>errs[k]?<p id={"err-"+k} role="alert" style={{fontSize:14,color:"#a32a1f",margin:"6px 0 0",lineHeight:1.5}}>{errs[k]}</p>:null;
   const errBorder=k=>errs[k]?{borderColor:"#a32a1f"}:undefined;
@@ -3087,13 +3148,14 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
   const dueNow=isCOD?customDep:(isFullOnline?tot:(hasBespoke?(customDep+discountedStandardSub+ship):customDep));
   const dueOnDelivery=isCOD?(discountedStandardSub+customBal+ship):(isFullOnline?0:(hasBespoke?customBal:(tot-customDep)));
   const amountDue=dueNow;
+  const pieceCount=(()=>{const n=cart.filter(i=>i.product&&i.product.type!=="Care").reduce((x,i)=>x+i.qty,0);return n||cart.reduce((x,i)=>x+i.qty,0);})();
   const ok1=Object.keys(validate1()).length===0;
   const needRef=pay.includes("instapay")||pay==="full_instapay";
   const needCard=(pay==="card"||pay==="card_full"||pay==="full_card");
   const ok2=pay==="full_cod"||(needRef&&instScreenshot.length>0)||pay==="apple"||pay==="full_apple"||pay==="apple_full";
   const payOptions=hasFromScratch
-    ?[{id:"instapay",label:"Instapay",sub:"40% Deposit "+fmt(customDep)+" now  "+fmt(dueOnDelivery)+" on delivery",group:"deposit"},{id:"instapay_full",label:"Instapay",sub:"Pay full "+fmt(tot)+" now",group:"full"}]
-    :[{id:"full_instapay",label:"Instapay",sub:"Pay "+fmt(tot)+" now"},{id:"full_cod",label:"Cash on Delivery",sub:"Pay on delivery"}]
+    ?[{id:"instapay",label:"InstaPay",sub:"40% Deposit "+fmt(customDep)+" now  "+fmt(dueOnDelivery)+" on delivery",group:"deposit"},{id:"instapay_full",label:"InstaPay",sub:"Pay full "+fmt(tot)+" now",group:"full"}]
+    :[{id:"full_instapay",label:"InstaPay",sub:"Pay "+fmt(tot)+" now"},{id:"full_cod",label:"Cash on Delivery",sub:"Pay on delivery"}]
 
   const[submitting,setSubmitting]=useState(false);
   const submit=async()=>{
@@ -3102,7 +3164,7 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
     if(!ok2){if(needRef){const e={shot:"Please upload a screenshot of your transfer."};setErrs(e);jumpTo(2);goFirstErr(e,350);}else setFieldErr("Please select a payment method.");return;}
     setFieldErr("");
     setSubmitting(true);
-    const mkItem=(i,ix)=>({oldWire:!!i.product.oldWirePhoto,type:i.product.type||"",tins:tin.lines[ix].tins,freeTin:tin.lines[ix].free,tinKind:tin.lines[ix].kind,name:i.product.name,stone:uniqList(i.swapStone).join(", "),qty:i.qty,price:i.price,size:i.size||"",wireColor:i.product.wireColor||"",isCustom:!!i.product.isFromScratch,swapDeposit:(i.swapN||0)>0&&!i.product.isFromScratch,stones:i.product.stones||[],customNote:i.product.desc||"",decoWires:i.product.decoWires||[],inspoImg:i.product.inspoImg||""});
+    const mkItem=(i,ix)=>({oldWire:!!i.product.oldWirePhoto,type:i.product.type||"",tins:tin.lines[ix].tins,freeTin:tin.lines[ix].free,tinKind:tin.lines[ix].kind,name:i.product.name,stone:uniqList(i.swapStone).join(", "),qty:i.qty,price:i.price,size:sizeShown(i.product,i.size),wireColor:i.product.wireColor||"",isCustom:!!i.product.isFromScratch,swapDeposit:(i.swapN||0)>0&&!i.product.isFromScratch,stones:i.product.stones||[],customNote:i.product.desc||"",decoWires:i.product.decoWires||[],inspoImg:i.product.inspoImg||""});
     const payloadItems=[];
     cart.forEach((i,ix)=>{
       const base=mkItem(i,ix);
@@ -3177,43 +3239,28 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
 
   const PayOpt=({opt})=>(
     <button onClick={()=>setPay(opt.id)} style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"11px 14px",background:pay===opt.id?"var(--g)":"var(--cr2)",border:pay===opt.id?"1px solid rgba(184,145,60,.4)":"1px solid rgba(26,18,10,.1)",cursor:"pointer",textAlign:"left",width:"100%",marginBottom:4,transition:"all .2s"}}>
-      <div><div style={{fontFamily:"var(--sans)",fontSize:15,color:pay===opt.id?"var(--cr)":"var(--ink)"}}>{opt.label}</div><div style={{fontSize:14,color:pay===opt.id?"rgba(245,239,227,.5)":"var(--ink3)",marginTop:1}}>{opt.sub}</div></div>
+      <div><div style={{fontFamily:"var(--sans)",fontSize:15,color:pay===opt.id?"var(--cr)":"var(--ink)"}}>{opt.label}</div><div style={{fontSize:14,color:pay===opt.id?"var(--cream-t)":"var(--ink3)",marginTop:1}}>{opt.sub}</div></div>
       <div style={{width:14,height:14,borderRadius:"50%",border:"1px solid",borderColor:pay===opt.id?"var(--gold)":"rgba(26,18,10,.2)",background:pay===opt.id?"var(--gold)":"transparent",flexShrink:0}}/>
     </button>
   );
 
   return(
-    <div className="modal-overlay" onClick={e=>e.target===e.currentTarget&&closeCk()}>
-      <div className="modal" style={{position:"relative"}}>
-        
-        <div className="modal-head">
-          <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between"}}>
-            <div style={{flex:1}}>
-            <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:4}}>
-              <h2 className="modal-title">Checkout</h2>
-              <button onClick={closeCk} style={{background:"none",border:"none",cursor:"pointer",fontSize:15,color:"var(--ink3)",letterSpacing:".07em",textTransform:"uppercase",display:"flex",alignItems:"center",gap:6,padding:"6px 0"}}>&#8592; keep shopping</button>
-            </div>
-            <div className="step-bar" style={{paddingTop:16}}>
-              {["Details","Payment","Confirm"].map((s,i)=>[
-                <div key={s} className={"step-dot "+(step>i+1?"step-done":step===i+1?"step-active":"step-idle")}>{step>i+1?"v":i+1}</div>,
-                <span key={s+"l"} className={"step-label"+(step===i+1?" active-label":"")}>{s}</span>,
-                i<2&&<span key={s+"x"} className="step-sep">-</span>
-              ])}
-            </div>
+    <div className="modal-overlay ck-overlay" onClick={e=>e.target===e.currentTarget&&closeCk()}>
+      <div className="modal ck-modal">
+        <div className="ck-top">
+          <div className="ck-head">
+            <button type="button" className="ck-back" aria-label={step>1?"Back":"Back to cart"} onClick={()=>{if(step>1)stepBack();else{try{window.history.back();}catch(e){onBackToCart&&onBackToCart();}}}}><IcArrow/></button>
+            <h2 className="modal-title ck-title">Checkout</h2>
+            <button type="button" className="modal-close ck-x" aria-label="Close checkout" onClick={closeCk}><IcX/></button>
           </div>
-          </div>
-          <button className="modal-close" aria-label="Close checkout" onClick={closeCk}><IcX/></button>
+          <div className="ck-steps">{["Details","Payment","Confirm"].map((st,i)=><span key={st} className={"ck-st"+(step===i+1?" on":"")}>{i+1} {st}</span>)}</div>
         </div>
         <div className="modal-body">
+          <details className="sumfold"><summary><span>{pieceCount} {pieceCount===1?"piece":"pieces"}, {fmt(tot)}</span><IcChev/></summary><Summary/></details>
           {step===1&&<>
-            <Summary/>
             <form noValidate onSubmit={e=>{e.preventDefault();const er=validate1();setErrs(er);if(Object.keys(er).length){goFirstErr(er);return;}setFieldErr("");setPhone(normPhone(phone));goStep(2);}} autoComplete="on">
-            <div className="field-grid">
-              <div className="field"><label className="field-label" htmlFor="checkout-name">Full Name *</label><input className="field-input" type="text" name="name" id="checkout-name" autoComplete="name" autoCapitalize="words" placeholder="Your name" value={name} aria-invalid={!!errs.name} aria-describedby={errs.name?"err-name":undefined} style={errBorder("name")} onChange={e=>{setName(e.target.value);clr("name");}}/>{errMsg("name")}</div>
-              <div className="field"><label className="field-label" htmlFor="checkout-tel">Phone *</label><input className="field-input" type="tel" name="tel" id="checkout-tel" autoComplete="tel" inputMode="tel" placeholder="010 1234 5678" value={phone} aria-invalid={!!errs.phone} aria-describedby={errs.phone?"err-phone":undefined} style={errBorder("phone")} onChange={e=>{setPhone(e.target.value);clr("phone");}}/>{errMsg("phone")}</div>
-            </div>
-            <div className="field"><label className="field-label" htmlFor="checkout-email">Email *</label><input className="field-input" type="email" name="email" id="checkout-email" autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck="false" placeholder="your@email.com" value={email} aria-invalid={!!errs.email} aria-describedby={errs.email?"err-email":undefined} style={errBorder("email")} onChange={e=>{setEmail(e.target.value);clr("email");}}/>{errMsg("email")}</div>
-            <div className="field"><label className="field-label" htmlFor="checkout-address">Delivery Address *</label><input className="field-input" type="text" name="street-address" id="checkout-address" autoComplete="street-address" autoCapitalize="words" placeholder="Street, building, apartment" value={address} aria-invalid={!!errs.address} aria-describedby={errs.address?"err-address":undefined} style={errBorder("address")} onChange={e=>{setAddress(e.target.value);clr("address");}}/>{errMsg("address")}</div>
+            <div className="field"><label className="field-label" htmlFor="checkout-name">Full Name *</label><input className="field-input" type="text" name="name" id="checkout-name" autoComplete="name" autoCapitalize="words" placeholder="Your name" value={name} aria-invalid={!!errs.name} aria-describedby={errs.name?"err-name":undefined} style={errBorder("name")} onChange={e=>{setName(e.target.value);clr("name");}}/>{errMsg("name")}</div>
+            <div className="field"><label className="field-label" htmlFor="checkout-tel">Phone *</label><input className="field-input" type="tel" name="tel" id="checkout-tel" autoComplete="tel" inputMode="tel" placeholder="010 1234 5678" value={phone} aria-invalid={!!errs.phone} aria-describedby={errs.phone?"err-phone":undefined} style={errBorder("phone")} onChange={e=>{setPhone(e.target.value);clr("phone");}}/>{errMsg("phone")}<div className="field-note">Only to arrange your delivery.</div></div>
             <div className="field">
               <label className="field-label" htmlFor="checkout-area">Area *</label>
               <p style={{fontSize:14,color:"var(--ink3)",margin:"0 0 8px",lineHeight:1.5}}>{DELIVERY_NOTE}</p>
@@ -3225,41 +3272,14 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
               {area===OTHER_AREA&&<><label className="field-label" htmlFor="checkout-area-other" style={{marginTop:8}}>Your area in Cairo *</label><input className="field-input" type="text" name="area-other" id="checkout-area-other" placeholder="Type your area in Cairo" value={areaOther} aria-invalid={!!errs.areaOther} style={{marginTop:4,...(errBorder("areaOther")||{})}} onChange={e=>{setAreaOther(e.target.value);clr("areaOther");}}/>{errMsg("areaOther")}</>}
               <div className="field-note">Shipping: EGP {ship}</div>
             </div>
+            <div className="field"><label className="field-label" htmlFor="checkout-address">Delivery Address *</label><input className="field-input" type="text" name="street-address" id="checkout-address" autoComplete="street-address" autoCapitalize="words" placeholder="Street, building, apartment" value={address} aria-invalid={!!errs.address} aria-describedby={errs.address?"err-address":undefined} style={errBorder("address")} onChange={e=>{setAddress(e.target.value);clr("address");}}/>{errMsg("address")}</div>
+            <div className="field"><label className="field-label" htmlFor="checkout-email">Email *</label><input className="field-input" type="email" name="email" id="checkout-email" autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck="false" placeholder="your@email.com" value={email} aria-invalid={!!errs.email} aria-describedby={errs.email?"err-email":undefined} style={errBorder("email")} onChange={e=>{setEmail(e.target.value);clr("email");}}/>{errMsg("email")}</div>
             <div className="field"><label className="field-label" htmlFor="checkout-notes">Notes</label><textarea className="field-textarea" name="notes" id="checkout-notes" autoComplete="off" style={{minHeight:52}} placeholder="Special instructions..." value={notes} onChange={e=>setNotes(e.target.value)}/></div>
-            {(()=>{
-              const sugg=getSuggestions(4);
-              if(sugg.length===0)return null;
-              return(
-                <div style={{marginTop:6,marginBottom:18}}>
-                  <div style={{fontSize:13,letterSpacing:".08em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:10}}>You might also like</div>
-                  <div style={{display:"flex",gap:10,overflowX:"auto",paddingBottom:4,WebkitOverflowScrolling:"touch"}}>
-                    {sugg.map(p=>(
-                      <div key={p.id} style={{flex:"0 0 118px",background:"var(--cr2)",border:"1px solid rgba(26,18,10,.1)"}}>
-                        {IMGS[p.img]&&<div style={{height:90,overflow:"hidden"}}><img src={IMGS[p.img]} alt={p.name} style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/></div>}
-                        <div style={{padding:"7px 8px"}}>
-                          <div style={{fontFamily:"var(--sans)",fontSize:13,color:"var(--ink)",marginBottom:2,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.name}</div>
-                          <div style={{fontSize:13,color:"var(--ink3)",marginBottom:6}}>{fmt(p.price)}</div>
-                          <button type="button" onClick={()=>{if(!onAddCart)return;if(p.sizes&&p.sizes.length){setPickFor(pickFor&&pickFor.id===p.id?null:p);}else onAddCart({...p,wireColor:p.photoFinish||"gold"},p.stones,p.price,"");}}
-                            style={{width:"100%",padding:"6px",fontSize:12,letterSpacing:".06em",textTransform:"uppercase",background:"var(--g)",color:"var(--cr)",border:"none",cursor:"pointer"}}>+ Add</button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  {pickFor&&<div style={{marginTop:10,padding:"12px 14px",background:"var(--cr2)",border:"1px solid rgba(184,145,60,.35)"}}>
-                    <div style={{fontSize:14,color:"var(--ink)",marginBottom:8}}>Choose a size for {pickFor.name}</div>
-                    {pickFor.type==="Ring"&&<div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:8}}>{RING_NUM_SIZES.map(n=><button key={n} type="button" className="btn btn-dark" style={{padding:"8px 12px",fontSize:14,minWidth:42}} onClick={()=>{onAddCart({...pickFor,wireColor:pickFor.photoFinish||"gold"},pickFor.stones,pickFor.price,"US "+n);setPickFor(null);}}>{n}</button>)}</div>}
-                    <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>{pickFor.sizes.map(sz=><button key={sz} type="button" className="btn btn-outline" style={{padding:"8px 12px",fontSize:13}} onClick={()=>{onAddCart({...pickFor,wireColor:pickFor.photoFinish||"gold"},pickFor.stones,pickFor.price,sz);setPickFor(null);}}>{sz}</button>)}</div>
-                    <button type="button" onClick={()=>setPickFor(null)} style={{background:"none",border:"none",marginTop:8,fontSize:13,color:"var(--ink3)",textDecoration:"underline",cursor:"pointer"}}>Cancel</button>
-                  </div>}
-                </div>
-              );
-            })()}
             <button type="submit" className="submit-btn">Continue to Payment</button>
             </form>
           </>}
 
           {step===2&&<>
-            <Summary/>
             <div className="field">
               <label className="field-label">Payment Method</label>
               {hasFromScratch&&<p style={{fontSize:13,letterSpacing:".14em",textTransform:"uppercase",color:"var(--ink3)",marginBottom:7,marginTop:4}}>Deposit Options (40% now)</p>}
@@ -3269,9 +3289,9 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
             </div>
             {needRef&&<div className="pay-box">
               <div style={{background:"var(--cr)",padding:"13px 15px",borderLeft:"2px solid var(--gold)",marginBottom:11}}>
-                <p style={{fontSize:14,color:"var(--ink3)",marginBottom:4}}>Send {fmt(amountDue)} to Instapay:</p>
+                <p style={{fontSize:14,color:"var(--ink3)",marginBottom:4}}>Send {fmt(amountDue)} to InstaPay:</p>
                 <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,flexWrap:"wrap",margin:"4px 0 8px"}}>
-                  <span aria-label="Instapay number 0 1 0, 2 0 6 2, 4 2 6 6" style={{fontFamily:"var(--sans)",fontVariantNumeric:"lining-nums tabular-nums",fontFeatureSettings:'"lnum" 1,"tnum" 1',fontSize:30,fontWeight:500,letterSpacing:".06em",color:"var(--ink)",whiteSpace:"nowrap",userSelect:"all"}}>010 2062 4266</span>
+                  <span aria-label="InstaPay number 0 1 0, 2 0 6 2, 4 2 6 6" style={{fontFamily:"var(--sans)",fontVariantNumeric:"lining-nums tabular-nums",fontFeatureSettings:'"lnum" 1,"tnum" 1',fontSize:30,fontWeight:500,letterSpacing:".06em",color:"var(--ink)",whiteSpace:"nowrap",userSelect:"all"}}>010 2062 4266</span>
                   <button type="button" className="btn btn-outline" onClick={copyNum} style={{padding:"10px 18px",fontSize:14,minHeight:44}}>{copied?"Copied":"Copy number"}</button>
                 </div>
                 <p style={{fontSize:14,color:"var(--gold-t)",fontWeight:400}}>Your order will be processed as soon as payment is received and confirmed.</p>
@@ -3295,7 +3315,6 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
             {pay==="full_cod"&&<div className="pay-box"><p style={{fontSize:15,color:"var(--ink3)",lineHeight:1.8}}>Pay <strong style={{color:"var(--ink)"}}>{fmt(tot)}</strong> in cash when your piece arrives.</p></div>}
             {fieldErr&&<p ref={errRef} role="alert" style={{fontSize:14,color:"#a32a1f",textAlign:"center",margin:"10px 0 0",fontWeight:500,lineHeight:1.5}}>{fieldErr}</p>}
             <div style={{display:"flex",gap:8,marginTop:8}}>
-              <button type="button" className="btn btn-dark" style={{padding:"12px 18px",fontSize:14}} onClick={stepBack}>Back</button>
               <button type="button" className="submit-btn" style={{margin:0,flex:1}} onClick={()=>{
               if(needRef&&instScreenshot.length===0){const e={shot:"Please upload a screenshot of your transfer."};setErrs(e);goFirstErr(e);return;}
               setFieldErr("");goStep(3);
@@ -3304,7 +3323,6 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
           </>}
 
           {step===3&&<>
-            <Summary/>
             <div className="confirm-section">
               <div className="confirm-section-title">Delivery Details</div>
               {[["Name",name],["Phone",normPhone(phone)||phone],["Email",email],["Address",address+", "+areaLabel],["Packaging","Standard Box"]].map(([k,v])=>(
@@ -3313,7 +3331,6 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
             </div>
             {fieldErr&&<p ref={errRef} role="alert" style={{fontSize:14,color:"#a32a1f",textAlign:"center",margin:"10px 0 0",fontWeight:500,lineHeight:1.5}}>{fieldErr}</p>}
             <div style={{display:"flex",gap:8,marginTop:8}}>
-              <button type="button" className="btn btn-dark" style={{padding:"12px 18px",fontSize:14}} onClick={stepBack}>Back</button>
               <button type="button" className="submit-btn" style={{margin:0,flex:1}} onClick={submit} disabled={submitting}>{submitting?"Placing order...":(pay==="full_cod"?"Place Order":"Confirm & Pay "+fmt(amountDue))}</button>
             </div>
             <p style={{fontSize:14,color:"var(--ink3)",textAlign:"center",marginTop:8}}>Ref: {ref}</p>
@@ -3326,26 +3343,36 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
 
 function OrderConfirm({order,onClose}){
   if(!order)return null;
+  const pay=String(order.payment||"");
+  const viaInsta=pay.includes("instapay");
+  const first=(order.customer&&order.customer.name?order.customer.name:"").split(" ")[0];
+  const wa=SOCIAL.whatsapp+"?text="+encodeURIComponent("Hello Dorra, my order number is "+order.ref+".");
+  const steps=[
+    viaInsta?"We check your InstaPay payment and email you to confirm, within 24 hours.":"We email you to confirm your order, within 24 hours.",
+    "We make your piece by hand, in 2-4 days.",
+    "We deliver it to you."+(pay==="full_cod"?" You pay in cash when it arrives.":"")
+  ];
   return(
-    <div className="modal-overlay">
-      <div className="modal" style={{maxWidth:480}}>
-        <div style={{background:"#062318",textAlign:"center",padding:"28px 24px"}}>
-          {IMGS.logo
-            ?<img src={IMGS.logo} alt="Dorra" style={{height:56,width:"auto",objectFit:"contain",display:"inline-block"}}/>
-            :<div style={{fontFamily:"var(--serif)",fontSize:32,color:"var(--gold-t)",fontWeight:400,fontStyle:"italic"}}>Dorra</div>}
-          <p style={{fontSize:13,letterSpacing:".38em",textTransform:"uppercase",color:"var(--gold-t)",marginTop:10}}>Order Confirmed</p>
+    <div className="modal-overlay ck-overlay">
+      <div className="modal ck-modal ty">
+        <div className="ty-top">
+          {IMGS.logo&&<img src={IMGS.logo} alt="Dorra" style={{height:44,width:"auto",objectFit:"contain",display:"block",margin:"0 auto"}}/>}
         </div>
-        <div style={{padding:"28px 24px",textAlign:"center"}}>
-          <span style={{fontSize:13,letterSpacing:".4em",textTransform:"uppercase",color:"var(--gold-t)",display:"block",marginBottom:12}}>Order Confirmed</span>
-          <h2 style={{fontFamily:"var(--serif)",fontSize:28,fontWeight:400,color:"var(--ink)",marginBottom:8}}>Thank you, {order.customer.name.split(" ")[0]}.</h2>
-          <p style={{fontSize:15,color:"var(--ink3)",lineHeight:1.85,marginBottom:16}}>Your order <strong style={{color:"var(--ink)"}}>{order.ref}</strong> has been received. We will confirm by email within 24 hours and begin preparing your piece by hand in Egypt.</p>
-          <div style={{background:"var(--cr2)",padding:"12px 16px",marginBottom:16,textAlign:"left"}}>
-            {order.items.map((it,i)=><div key={i} style={{display:"flex",justifyContent:"space-between",fontSize:15,marginBottom:4}}><span style={{color:"var(--ink3)"}}>{it.name} x{it.qty}</span><span>{fmt(it.price*it.qty)}</span></div>)}
-            {order.items.filter(it=>it.tins>0).map((it,i)=>{const paid=it.tins-(it.freeTin||0);return<div key={"t"+i} style={{display:"flex",justifyContent:"space-between",fontSize:15,marginBottom:4}}><span style={{color:"var(--ink3)"}}>{tinName(it.tinKind||tinKindForType(it.type))}{it.tins>1?" x"+it.tins:""}{it.freeTin?(paid>0?" (1 free)":" (free)"):""} - {it.name}</span><span>{paid>0?fmt(paid*TIN_PRICE):"Free"}</span></div>;})}
-            <div style={{display:"flex",justifyContent:"space-between",fontSize:15,paddingTop:8,borderTop:"1px solid rgba(26,18,10,.08)",fontWeight:500}}><span>Total</span><span>{fmt(order.total)}</span></div>
+        <div className="ty-body">
+          <div className="ty-label">Order number</div>
+          <div className="ty-ref">{order.ref}</div>
+          <h2 className="ty-title">Your piece is being made.</h2>
+          <p className="ty-sub">{first?"Thank you, "+first+". ":"Thank you. "}Your order has been received.</p>
+          <div className="ty-h">What happens next</div>
+          <ol className="ty-steps">{steps.map((t,i)=><li key={i}><span>{i+1}</span><p>{t}</p></li>)}</ol>
+          <div className="ty-sum">
+            {order.items.map((it,i)=><div key={i} className="ty-row"><span>{it.name} x{it.qty}{it.size?", "+it.size:""}</span><span>{it.price===0?"Free":fmt(it.price*it.qty)}</span></div>)}
+            <div className="ty-row ty-tot"><span>Total</span><span>{fmt(order.total)}</span></div>
+            {order.dueNow>0&&order.dueNow<order.total&&<div className="ty-row"><span>Due now</span><span>{fmt(order.dueNow)}</span></div>}
+            {order.dueNow>0&&order.dueNow<order.total&&<div className="ty-row"><span>On delivery</span><span>{fmt(order.dueOnDelivery)}</span></div>}
           </div>
-          {order.dueNow>0&&order.dueNow<order.total&&<p style={{fontSize:14,color:"var(--gold-t)",marginBottom:12}}>Amount due now: {fmt(order.dueNow)} - Remaining on delivery: {fmt(order.dueOnDelivery)}</p>}
-          <button className="btn btn-dark btn-full" style={{padding:"13px"}} onClick={onClose}>Continue Shopping</button>
+          <a className="ty-wa" href={wa} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+          <button type="button" className="ty-continue" onClick={onClose}>Continue shopping</button>
         </div>
       </div>
     </div>
@@ -3385,14 +3412,14 @@ function AllPage({onP,onA}){
   </div>);
 }
 
-const HOWTO_STEPS=["Pick your piece, wire finish and size.","Swap the stones if you like.","Pay by InstaPay or cash on delivery. Swapped stones need a 40% deposit by InstaPay.","Every piece is made in 2-4 days, then delivered.","Delivered in Cairo and 10th of Ramadan City."];
+const HOWTO_STEPS=["Choose your piece, wire finish and size. Swap stones if you like.","Pay by InstaPay or cash on delivery. Swapped stones need a 40% deposit by InstaPay.","Made for you in 2-4 days, then delivered in Cairo and 10th of Ramadan City."];
 const HOWTO_FAQ=[
   ["Payment",[
     ["How can I pay?","Pieces in their original design: pay by InstaPay or cash on delivery."],
     ["When is a deposit needed?","Pieces with swapped stones need a 40% deposit by InstaPay, worked out on that piece and its paid tin, after any promo code. The rest is paid on delivery. Cash on delivery is not available for these pieces, but you can also pay in full by InstaPay."],
     ["Can I get my deposit back?","Before we start making your piece, yes. Once we have started, a deposit is non-refundable."]]],
   ["Stone swaps",[
-    ["How do swaps work?","Open Swap Stones and Beads on the piece and choose another stone. Each swapped stone adds 8% to the price of the piece. The price updates as you choose."],
+    ["How do swaps work?","Open Swap Stones and Beads on the piece and choose another stone. Each swapped stone adds to the price of the piece. The amount is shown in EGP under each stone, and the price updates as you choose."],
     ["What is not a swap?","Changing the shade of a decorative crystal is free. Luxor comes with Rose Quartz or Agate at the same price. Size and wire finish are never swaps."]]],
   ["Returns",[
     ["Can I return a piece?","Pieces in their original design can be returned within 14 days of delivery. Dorra arranges the collection. The collection fee is paid by you and is taken off your refund."],
@@ -3444,6 +3471,25 @@ function WristSizeGuide({onClose}){
         <li>Measure it in cm. That's the wrist size.</li>
       </ol>
       <p style={{fontSize:15,color:"var(--ink)",margin:0,lineHeight:1.6}}>Buying it as a surprise? Measure a bracelet or watch he already wears, or choose Medium.</p>
+    </div>
+  </div>);
+}
+function BraceletSizeGuide({onClose}){
+  return(<div onClick={onClose} style={{position:"fixed",inset:0,zIndex:9998,background:"rgba(6,35,24,.72)",display:"flex",alignItems:"center",justifyContent:"center",padding:16}}>
+    <div onClick={e=>e.stopPropagation()} role="dialog" aria-label="How to measure your wrist" style={{background:"var(--cr)",maxWidth:400,width:"100%",maxHeight:"88vh",overflowY:"auto",padding:"22px 20px"}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}}>
+        <div style={{fontFamily:"var(--serif)",fontSize:24,fontWeight:500,color:"var(--ink)"}}>How to measure</div>
+        <button onClick={onClose} aria-label="Close" style={{background:"none",border:"none",cursor:"pointer",color:"var(--emerald)"}}><IcX/></button>
+      </div>
+      <div className="bsg">
+        <div className="bsg-row bsg-h"><span>Size</span><span>Across</span><span>Fits wrists</span></div>
+        {BR_SIZES.map(z=><div className="bsg-row" key={z}><strong>{z}</strong><span>{BR_DIAM[z]}</span><span>{BR_WRIST[z]}</span></div>)}
+      </div>
+      <ol style={{margin:"16px 0 0",paddingLeft:20,fontSize:15,color:"var(--ink)",lineHeight:1.7}}>
+        <li>Wrap a strip of paper around your wrist, just below the bone.</li>
+        <li>Mark where it meets and measure it in cm.</li>
+        <li>Between two sizes? Choose the bigger one.</li>
+      </ol>
     </div>
   </div>);
 }
@@ -4061,7 +4107,7 @@ function Footer({setPage}){
 
         {/* Handmade disclaimer - shown on every page */}
         <div style={{marginTop:32,padding:"16px 20px",background:"rgba(184,145,60,.06)",borderLeft:"2px solid var(--gold)"}}>
-          <p style={{fontFamily:"var(--sans)",fontSize:13,fontWeight:400,color:"var(--cream-t)",lineHeight:1.8,margin:0}}>Every Dorra piece is entirely handmade - the product you receive may vary slightly from the photos shown, and no two pieces are ever perfectly identical. Images across this website are a faithful reference, not an exact guarantee, of the piece that will be made for you.</p>
+          <p style={{fontFamily:"var(--sans)",fontSize:13,fontWeight:400,color:"var(--cream-t)",lineHeight:1.8,margin:0}}>Every piece is handmade, so yours may differ slightly from the photos shown.</p>
         </div>
 
         {/* Bottom */}
@@ -4227,7 +4273,7 @@ export default function App(){
         </>}
     </div>
     <Footer setPage={go}/>
-    {cO&&<CartDrawer notice={cartNotes} onDismissNotice={()=>setCartNotes([])} cart={cart} onClose={()=>setCO(false)} onQty={upQ} onTins={upTins} freeTin={freeTin} onUseFree={useFreeTin} onPkg={updPkg} onCk={()=>{setCO(false);setCk(true);}} promos={promos} onApplyPromo={p=>setPromos(prev=>[...prev,p])} onRemovePromo={code=>setPromos(prev=>prev.filter(p=>p.code!==code))} customer={customer}/>}
+    {cO&&<CartDrawer onV={(p2,st2)=>{setCO(false);showDetail(p2,st2);}} notice={cartNotes} onDismissNotice={()=>setCartNotes([])} cart={cart} onClose={()=>setCO(false)} onQty={upQ} onTins={upTins} freeTin={freeTin} onUseFree={useFreeTin} onPkg={updPkg} onCk={()=>{setCO(false);setCk(true);}} promos={promos} onApplyPromo={p=>setPromos(prev=>[...prev,p])} onRemovePromo={code=>setPromos(prev=>prev.filter(p=>p.code!==code))} customer={customer}/>}
     {ck&&<Checkout onBackToCart={()=>{setCk(false);setCO(true);}} cart={cart} freeTin={freeTin} onClose={()=>setCk(false)} onOk={()=>{setCk(false);setCart([]);setPromos([]);setFreeTin(null);}} setLastOrder={setLastOrder} promos={promos} onAddCart={addCart} customer={customer} authToken={authToken}/>}
     {lastOrder&&<OrderConfirm order={lastOrder} onClose={()=>{setLastOrder(null);if(window.__dorraGo)window.__dorraGo("home");}}/>}
     {toast&&<div className="toast"><span className="toast-dot"/>{toast}</div>}
