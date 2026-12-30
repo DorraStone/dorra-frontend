@@ -2498,6 +2498,7 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
   const phR=phPick(product,phC,entries);
   const viewE=entries[Math.min(idx,Math.max(entries.length-1,0))];
   const viewCost=viewE?phCost(viewE,phC):0;
+  const chooseText=(()=>{const e=viewE;if(!e)return"Choose this one";const fin=new Set(entries.map(x=>x.finish).filter(Boolean)).size>1;const ps=[];if(e.chain)ps.push(String(e.chain).toLowerCase()+" chain");if(e.pick&&e.pick!=="Mint green")ps.push(String(e.pick).toLowerCase());if(e.finish&&!product.noCopper)ps.push(e.finish);return ps.length?"Choose "+ps.join(", "):"Choose this one";})();
   const showPhBar=entries.length>1&&!!viewE&&!needStone&&(viewCost===0||!(phR.cost>0&&phR.top.includes(viewE)));
   const phText=(phR.cost>0&&(!viewE||phR.top.includes(viewE)))?phNote(viewE||phR.entry,phC):"";
   const phLabs=phLabels(entries,product);
@@ -2624,7 +2625,7 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
             <button className="pc-arrow pc-arrow-r" aria-label="Next photo" onClick={e=>{e.stopPropagation();setIdx(i=>(i+1)%imgs.length);}}><IcArrow dir="r"/></button>
           </>}
           {showPhBar&&<div className="ph-bar" onClick={e=>e.stopPropagation()} onTouchStart={e=>e.stopPropagation()} onTouchMove={e=>e.stopPropagation()} onTouchEnd={e=>e.stopPropagation()}>
-            {viewCost===0?<span className="ph-bar-t"><Tk/>Your choice</span>:<><span className="ph-bar-t">You're viewing: {phViewing(viewE)}</span><button type="button" className="ph-bar-b" onClick={chooseView}>Choose this one</button></>}
+            {viewCost===0?<span className="ph-bar-t"><Tk/>Your choice</span>:<><span className="ph-bar-t">You're viewing: {phViewing(viewE)}</span><button type="button" className="ph-bar-b" onClick={chooseView}>{chooseText}</button></>}
           </div>}
         </div>
         {entries.length>1&&<div className="ph-row" ref={rowRef}>{entries.map((e,i)=><button type="button" key={e.img+i} className={"ph-th"+(i===idx?" on":"")} aria-label={"Photo "+(i+1)+": "+phLabs[i]} aria-current={i===idx} onClick={()=>setIdx(i)}><span className="ph-sq"><img src={IMGS[e.img]} alt=""/></span><span className="ph-lb">{phLabs[i]}</span></button>)}</div>}
@@ -3510,6 +3511,18 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
     ?[{id:"instapay",label:"InstaPay",sub:"40% Deposit "+fmt(customDep)+" now  "+fmt(dueOnDelivery)+" on delivery",group:"deposit"},{id:"instapay_full",label:"InstaPay",sub:"Pay full "+fmt(tot)+" now",group:"full"}]
     :[{id:"full_instapay",label:"InstaPay",sub:"Pay "+fmt(tot)+" now"},{id:"full_cod",label:"Cash on Delivery",sub:"Pay on delivery"}]
 
+  const pkgText=(i,ix)=>{
+    if(i.product.type==="Care")return"";
+    const l=tin.lines[ix];
+    const money=n=>"EGP "+TIN_PRICE+(n>1?" each":"");
+    if(isTinGift(i)){
+      if(l.tins>0)return tinName("copper")+(l.tins>1?" x"+l.tins:"")+(l.free?(l.paid>0?" (1 free, "+l.paid+" at EGP "+TIN_PRICE+")":" (free)"):" ("+money(l.tins)+")");
+      const firstGift=cart.findIndex(x=>x.product.type!=="Care"&&isTinGift(x));
+      return (tin.copper===0&&ix===firstGift)?"Large copper-coloured tin (free)":"Together in the large copper-coloured tin";
+    }
+    if(l.tins>0)return tinName("black")+(l.tins>1?" x"+l.tins:"")+" ("+money(l.tins)+")";
+    return"Dust bag";
+  };
   const[submitting,setSubmitting]=useState(false);
   const submit=async()=>{
     if(submitting)return;
@@ -3517,7 +3530,7 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
     if(!ok2){if(needRef){const e={shot:"Please upload a screenshot of your transfer."};setErrs(e);jumpTo(2);goFirstErr(e,350);}else setFieldErr("Please select a payment method.");return;}
     setFieldErr("");
     setSubmitting(true);
-    const mkItem=(i,ix)=>({oldWire:!!i.product.oldWirePhoto,type:i.product.type||"",tins:tin.lines[ix].tins,freeTin:tin.lines[ix].free,tinKind:tin.lines[ix].kind,name:i.product.name,stone:(i.product.menVersions?menVerText((i.swapStone||[])[0]):(partChanges(i.product,i.swapStone).join("; ")||uniqList(i.swapStone).join(", "))),qty:i.qty,price:i.price,size:sizeShown(i.product,i.size),length:(i.product.type==="Necklace"&&(i.product.lenSel||i.product.chainLength))||"",chain:i.product.chain||"",wireColor:i.product.type==="Care"?"":(i.product.wireColor||""),isCustom:!!i.product.isFromScratch,swapDeposit:(i.swapN||0)>0&&!i.product.isFromScratch,stones:(i.product.menVersions?[menVerText((i.swapStone||[])[0])]:(i.product.stoneChoices?uniqList(i.swapStone):(i.product.stones||[]))),customNote:i.product.desc||"",decoWires:i.product.decoWires||[],inspoImg:i.product.inspoImg||""});
+    const mkItem=(i,ix)=>({packaging:pkgText(i,ix),oldWire:!!i.product.oldWirePhoto,type:i.product.type||"",tins:tin.lines[ix].tins,freeTin:tin.lines[ix].free,tinKind:tin.lines[ix].kind,name:i.product.name,stone:(i.product.menVersions?menVerText((i.swapStone||[])[0]):(partChanges(i.product,i.swapStone).join("; ")||uniqList(i.swapStone).join(", "))),qty:i.qty,price:i.price,size:sizeShown(i.product,i.size),length:(i.product.type==="Necklace"&&(i.product.lenSel||i.product.chainLength))||"",chain:i.product.chain||"",wireColor:i.product.type==="Care"?"":(i.product.wireColor||""),isCustom:!!i.product.isFromScratch,swapDeposit:(i.swapN||0)>0&&!i.product.isFromScratch,stones:(i.product.menVersions?[menVerText((i.swapStone||[])[0])]:(i.product.stoneChoices?uniqList(i.swapStone):(i.product.stones||[]))),customNote:i.product.desc||"",decoWires:i.product.decoWires||[],inspoImg:i.product.inspoImg||""});
     const payloadItems=[];
     cart.forEach((i,ix)=>{
       const base=mkItem(i,ix);
@@ -3684,9 +3697,9 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
             </div>
             <div className="confirm-section">
               <div className="confirm-section-title">Your Pieces</div>
-              {cart.map((i,ix)=>{const care=i.product.type==="Care";const l=tin.lines[ix];const pk=care?"":((l&&l.tins>0)?tinName(l.kind)+(l.tins>1?" x"+l.tins:""):"Dust bag");const info=lineInfo(i);return(
+              {cart.map((i,ix)=>{const care=i.product.type==="Care";const l=tin.lines[ix];const pk=pkgText(i,ix);const lineTot=i.price*i.qty-((care&&kit.eligible&&ix===kit.kitIdx)?i.price:0);const info=lineInfo(i);return(
                 <div key={"cp"+ix} style={{padding:"9px 0",borderTop:ix?"1px solid rgba(26,18,10,.08)":"none"}}>
-                  <div style={{display:"flex",justifyContent:"space-between",gap:10,fontSize:15,color:"var(--ink)"}}><span>{i.product.name} x{i.qty}</span><span>{fmt(i.price*i.qty)}</span></div>
+                  <div style={{display:"flex",justifyContent:"space-between",gap:10,fontSize:15,color:"var(--ink)"}}><span>{i.product.name} x{i.qty}</span><span>{lineTot===0?"FREE":fmt(lineTot)}</span></div>
                   {info.map((t,k)=><div key={k} style={{fontSize:14,color:"var(--ink3)",lineHeight:1.6}}>{t}</div>)}
                   {pk&&<div style={{fontSize:14,color:"var(--ink3)",lineHeight:1.6}}>Packaging: {pk}</div>}
                 </div>);})}
@@ -3695,7 +3708,12 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
             <div className="confirm-section">
               <div className="confirm-section-title">Payment</div>
               <div className="confirm-row"><span className="confirm-key">Method</span><span className="confirm-val">{(()=>{const o=payOptions.find(x=>x.id===pay);return o?(o.label+(o.sub?" - "+o.sub:"")):pay;})()}</span></div>
-              <div className="confirm-row"><span className="confirm-key">Total</span><span className="confirm-val">{fmt(tot)}</span></div>
+              <div className="confirm-row"><span className="confirm-key">Subtotal</span><span className="confirm-val">{fmt(sub)}</span></div>
+              {bf.value>0&&<div className="confirm-row"><span className="confirm-key">Black Friday</span><span className="confirm-val">-{fmt(bf.value)}</span></div>}
+              {discount>0&&<div className="confirm-row"><span className="confirm-key">Discount</span><span className="confirm-val">-{fmt(discount)}</span></div>}
+              {tin.total>0&&<div className="confirm-row"><span className="confirm-key">Tins</span><span className="confirm-val">{tin.fee>0?fmt(tin.fee):"Free"}</span></div>}
+              <div className="confirm-row"><span className="confirm-key">Shipping</span><span className="confirm-val">{fmt(ship)}</span></div>
+              <div className="confirm-row"><span className="confirm-key" style={{color:"var(--ink)",fontWeight:500}}>Total</span><span className="confirm-val" style={{fontWeight:500}}>{fmt(tot)}</span></div>
             </div>
             {notes.trim()&&<div className="confirm-section"><div className="confirm-section-title">Notes</div><p style={{fontSize:15,color:"var(--ink)",lineHeight:1.6,margin:0,whiteSpace:"pre-wrap"}}>{notes}</p></div>}
             {fieldErr&&<p ref={errRef} role="alert" style={{fontSize:14,color:"#a32a1f",textAlign:"center",margin:"10px 0 0",fontWeight:500,lineHeight:1.5}}>{fieldErr}</p>}
