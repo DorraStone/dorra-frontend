@@ -1928,7 +1928,7 @@ function HomePage({setPage,onV,onA}){
           <span className="hero-line"><span><em>of Nature</em></span></span>
         </h1>
         <div className="hero-rule"/>
-        <p className="hero-sub">Natural stones and copper, shaped entirely by hand in Egypt.</p>
+        <p className="hero-sub">Dorra means pearl. Nature makes the beauty. We shape it by hand in Egypt.</p>
         <div className="hero-btns">
           <button className="btn btn-gold" style={{padding:"13px 28px",fontSize:12.5,letterSpacing:".03em",justifyContent:"flex-start",textAlign:"left"}} onClick={()=>setPage("all")}>Shop Now</button>
           {SHOW_BESPOKE&&<button className="btn btn-ghost" style={{padding:"13px 28px",fontSize:12.5,letterSpacing:".03em",justifyContent:"flex-start",textAlign:"left"}} onClick={()=>setPage("customize")}>Design Your Dorra Piece</button>}
@@ -2198,7 +2198,7 @@ function StoryPage(){useRv();return(<div className="pg-top">
       <span className="sec-label sec-label-dark" data-rv>Our Story</span>
       <h2 className="sec-title sec-title-dark" style={{marginBottom:10}} data-rv data-d="1">Nature is the original artisan. We are her hands.</h2>
       <div className="sec-rule"/>
-      <p style={{fontSize:15,color:"var(--cream-t)",lineHeight:2.0,maxWidth:380,fontWeight:400}} data-rv data-d="2">Dorra was born from the belief that the earth holds more beauty than any factory could. Each piece carries a stone chosen for its meaning, set in copper shaped by hand.</p>
+      <p style={{fontSize:15,color:"var(--cream-t)",lineHeight:2.0,maxWidth:380,fontWeight:400}} data-rv data-d="2">Dorra was born from the belief that the earth holds more beauty than any factory could. Each piece starts with something we loved, a stone, a pearl or a bead of colour, and copper shaped around it by hand.</p>
       <blockquote className="blockquote" data-rv data-d="3">"A pearl is not made by a jeweler. It is made by nature."</blockquote>
     </div>
     <div className="story-light">
