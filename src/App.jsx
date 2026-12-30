@@ -218,7 +218,7 @@ const CATALOG=[
   {id:25,name:"Ra",subtype:"Statement",type:"Ring",price:299,sizes:["Small","Medium","Large","Pinky"],stones:["Tiger's Eye"],parts:["The stone"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],img:"ra_1",desc:"One large round tiger's eye caged in coiled copper wire on a thick, layered band. Warm like the sun it is named for.",care:"Avoid prolonged water and perfume. Wipe with a soft dry cloth."},
   {id:26,name:"Luxor",stoneTags:["Agate"],subtype:"Standard",type:"Ring",price:199,sizes:["Small","Medium","Large","Pinky"],stones:["Rose Quartz"],parts:["The three stones"],stoneChoices:["Rose Quartz","Agate"],photoMap:[{img:"luxor_1",pick:"Rose Quartz",finish:"gold"},{img:"luxor_2",pick:"Agate",finish:"gold"}],materialsText:"Copper base, Rose Quartz or Agate.",allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],img:"luxor_1",img2:"luxor_2",desc:"Three raw-cut stones on a doubled wire band. Choose rose quartz or agate.",care:"Keep dry. Wipe with a soft dry cloth. Avoid perfume and harsh chemicals."},
   {id:15,name:"Marsa",photoLabels:["Close-up","Full view"],subtype:"Statement",type:"Ring",price:199,sizes:["Small","Medium","Large","Pinky"],stones:["Turquoise"],parts:["The stone"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral"],img:"marsa_1",img2:"marsa_2",desc:"A statement ring set with turquoise, hand-wound on a slim copper band.",care:"Porous stone - avoid water, perfume, lotions and direct sunlight. Wipe with a soft dry cloth only."},
-  {id:17,name:"Mira",photoForce:{gold:"mira_teal",Teal:"mira_teal"},photoFinish:"silver",shadeIdx:0,photoMap:[{img:"mira_1",pick:"Ruby Red",finish:"silver"},{img:"mira_teal",pick:"Teal",finish:"gold"},{img:"mira_2",pick:"Mint green",finish:"gold"}],subtype:"Standard",type:"Ring",price:99,sizes:["Small","Medium","Large","Pinky"],stones:["Crystal Quartz","Crystal Quartz","Crystal Quartz"],lockedStone:true,img:"mira_1",img2:"mira_teal",img3:"mira_2",desc:"Three small decorative crystals on a fine copper band. Lovely on the little finger, or any finger you like.",care:"Keep dry. Wipe with a soft dry cloth. Avoid perfume and harsh chemicals."},
+  {id:17,name:"Mira",photoForce:{gold:"mira_teal",Teal:"mira_teal"},photoFinish:"silver",shadeIdx:0,photoMap:[{img:"mira_1",pick:"Ruby Red",finish:"silver"},{img:"mira_teal",pick:"Teal",finish:"gold"}],subtype:"Standard",type:"Ring",price:99,sizes:["Small","Medium","Large","Pinky"],stones:["Crystal Quartz","Crystal Quartz","Crystal Quartz"],lockedStone:true,img:"mira_1",img2:"mira_teal",desc:"Three small decorative crystals on a fine copper band. Lovely on the little finger, or any finger you like.",care:"Keep dry. Wipe with a soft dry cloth. Avoid perfume and harsh chemicals."},
   {id:32,name:"Loulia",subtype:"Standard",type:"Ring",price:149,sizes:["Small","Medium","Large","Pinky"],stones:["Pearl"],parts:["The pearl"],allowedSwaps:["Turquoise","Amethyst","Pearl","Malachite","Lava Stone","Crystal Quartz","Agate","Hematite","Coral","Rose Quartz","Tiger's Eye"],img:"loulia_1",img2:"loulia_2",img3:"loulia_3",desc:"A cultured freshwater pearl on a fine copper band. Simple enough for every day.",care:"Pearl must not contact water or perfume. Put on last, take off first."},
   {id:34,name:"Karkadeh",subtype:"Statement",type:"Ring",price:199,sizes:["Small","Medium","Large","Pinky"],stones:["Glass"],parts:["The glass bead"],noSwap:true,quiet:true,glass:true,colourOptions:["Red","Orange","Pink","Green"],photoMap:[{img:"karkadeh_1",pick:"Red",finish:"gold"},{img:"karkadeh_2",pick:"Red",finish:"gold"}],materialsText:"Copper base, decorative glass.",img:"karkadeh_1",img2:"karkadeh_2",desc:"A glass bead, hand-wrapped in copper. The glass is there for its colour and is not a natural stone.",care:"Handle gently. Wipe with a soft dry cloth. Avoid harsh chemicals."},
   {id:18,name:"Céleste",photoLabels:["Front","Full view","Close-up"],lenOpts:"std",type:"Necklace",chainLength:"40-45 cm",price:999,stones:["Turquoise", "Pearl"],parts:["Centre stone", "Four side pearls"],img:"celeste_1",img2:"celeste_2",img3:"celeste_3",desc:"Turquoise and cultured freshwater pearl on a gold-toned stainless steel chain. A quiet luxury piece for everyday wear.",care:"Turquoise - avoid water, perfume and direct sunlight. Pearl must not contact liquids or perfume."},
@@ -343,6 +343,7 @@ const pearlMat=s=>typeof s==="string"?s.replace(/\bPearls?\b/g,PEARL_LONG).repla
 const phEntries=p=>p.photoMap?p.photoMap.filter(e=>e.img&&IMGS[e.img]):[p.img,p.img2,p.img3,p.img4,p.img5].filter(k=>k&&IMGS[k]).map(k=>({img:k,finish:p.photoFinish||"gold",...(p.shadeIdx!=null&&p.shadeOptions&&p.shadeOptions[0]==="As pictured"?{pick:"As pictured"}:{})}));
 const PH_COST={chain:4,pick:3,finish:1};
 const phCost=(e,c)=>Object.keys(PH_COST).reduce((n,a)=>n+((e[a]!=null&&c[a]!=null&&e[a]!==c[a])?PH_COST[a]:0),0);
+const IMG_BG={loulia_1:"#ece8cf",loulia_2:"#ede7cd",loulia_3:"#ede9ce",sadaf_1:"#ede8cf",sadaf_2:"#ede9cf",sadaf_3:"#ede9ce",karkadeh_1:"#ede9d0",karkadeh_2:"#ebe5cc",mediterranean_1:"#eeeacd",rose_thick:"#eeeacd",amar_1:"#eeeacd",amar_2:"#ede9cd",rosetta_5:"#ede8cd",rosetta_6:"#eee9cf",mira_teal:"#eeeacd",bahr_1:"#ede9ce",bahr_2:"#eeeacd",mi_amore_1:"#ede7ce",mi_amore_2:"#ece6cd",lotus_1:"#eae3d0",lotus_2:"#eee9cc",nile_1:"#ede8d0",nile_2:"#ece7d1",sinai_2:"#ede7cd",ra_1:"#eee9cc",luxor_1:"#eee9d0",luxor_2:"#ece6d0",hurghada_1:"#e7e5cd",hurghada_2:"#e9e5ca",siwa_1:"#e9e5ca",siwa_2:"#eae5ca",siwa_3:"#e7e5cc",celeste_1:"#e9e5ca",celeste_2:"#e9e4cb",celeste_3:"#e4dfc6",alexmini_1:"#e8e6d0",alexmini_2:"#e9e7d0",rose_1:"#e8e6cf",rose_2:"#e8e6cf",alexandria_silver_1:"#e9e4cb",marsa_1:"#e9e5ce",marsa_2:"#e5e3cc",rosetta_4:"#e9e3cd",mira_1:"#e7e5ce",mira_2:"#e7e5ce",sahlhasheesh_4:"#e9e5ca",sahlhasheesh_5:"#ebe7cc",logo_ar:"#01271a",b5c:"#010506",b5d:"#000306",b6a:"#0e0e0f",b6b:"#000611",b6c:"#010507",b7a:"#090f0d",b7b:"#000408",b7c:"#040d0c",bs_new1:"#060b0d",bs_new2:"#091519",bs_new3:"#040a0d",logo:"#000000",logo_bi:"#01271a",sg1:"#0c110f",sg2:"#131d22",sg3:"#0c0e0e",at1:"#212728",at2:"#0a0b0b",at3:"#08080a",cs1:"#090d0a",cs2:"#040a0e",cs3:"#0c0c09",pr1:"#020102",pr2:"#010301",pr3:"#010203",pr4:"#040703",sb_new1:"#00070c",sb_new2:"#02060c",sb_new4:"#020202",sb_new5:"#101514",sb_new6:"#111a1a",sp_new1:"#15292c",sp_new2:"#040b0d",sp_new3:"#03090c",alexandria_1:"#eae4ce",alexandria_2:"#eae4ce",alexandria_3:"#ece5d2",citadel_1:"#eae4ce",citadel_2:"#eae4cc",citadel_3:"#eae4cc",dahab_1:"#eae4cc",dahab_2:"#e7e1c9",dahab_3:"#e7e1cb",fossilcoast_1:"#eae4cc",fossilcoast_2:"#e7e5ce",fossilcoast_3:"#eae4cc",onyx_1:"#e8e6cd",onyx_2:"#ebe5cd",onyx_3:"#e9e7d0",original_1:"#e9e3cb",original_2:"#ece6ce",original_3:"#ece6ce",rosetta_1:"#e7e1c9",rosetta_2:"#e8e2ca",rosetta_3:"#eae4cc",sahlhasheesh_1:"#ebe5cd",sahlhasheesh_2:"#e7e5cc",sahlhasheesh_3:"#e8e2ca",snow_1:"#e8e6cf",snow_2:"#e7e5ce",snow_3:"#eae4cc",sunsalt_1:"#e9e3cb",sunsalt_2:"#e8e2cc",sunsalt_3:"#ebe5cd",wadi_1:"#eae4cc",wadi_2:"#ebe5cd"};
 function phPick(p,c,es0){
   const es=es0||phEntries(p);if(!es.length)return{imgs:[],entry:null,top:[],cost:0};
   if(p.photoForce){const F=p.photoForce;const k=(c.finish==="gold"&&F.gold)||(c.pick&&F[c.pick]);const fe=k&&es.find(e=>e.img===k);if(fe)return{imgs:[fe.img],entry:fe,top:[fe],cost:phCost(fe,c)};}
@@ -509,7 +510,8 @@ const menVerPrice=(p,sw)=>/^Three /.test((sw&&sw[0])||"")?p.priceThree:p.price;
 const menVerText=x=>/^Three /.test(x||"")?"Three "+String(x).slice(6).toLowerCase():"Four stones";
 const isMenBr=p=>!!p&&p.type==="Bracelet"&&!!p.men;
 const diamOf=(p,sz)=>isMenBr(p)?MEN_DIAM[sz]:BR_DIAM[sz];
-const sizeShown=(p,sz)=>!sz?"":((isMenBr(p)&&MEN_DIAM[sz])?"Men's "+sz+", "+MEN_DIAM[sz]:((isBr(p)&&BR_DIAM[sz])?sz+", "+BR_DIAM[sz]:sz));
+const RING_US={Small:"about US 5-6",Medium:"about US 7-8",Large:"about US 9-10",Pinky:"about US 3-4"};
+const sizeShown=(p,sz)=>!sz?"":((p.type==="Ring"&&RING_US[sz])?sz+" ("+RING_US[sz]+")":((isMenBr(p)&&MEN_DIAM[sz])?"Men's "+sz+", "+MEN_DIAM[sz]:((isBr(p)&&BR_DIAM[sz])?sz+", "+BR_DIAM[sz]:sz)));
 function lineInfo(item){
   const p=item.product||{};if(p.type==="Care")return[];
   const out=[];
@@ -986,7 +988,7 @@ const CSS_LINES=[
   ".detail-care{background:var(--cr2);padding:14px 16px;border-top:1px solid rgba(26,18,10,.08);margin-top:auto;}",
   ".size-btn{padding:8px 20px;font-family:var(--sans);font-size:13px;letter-spacing:.14em;text-transform:uppercase;background:transparent;border:1px solid rgba(26,18,10,.2);cursor:pointer;color:var(--ink3);transition:all .2s;}",
   ".size-btn:hover,.size-btn.active{background:var(--g);color:var(--cr);border-color:var(--g);}",
-  ".detail-media img{width:100%;height:100%;object-fit:contain;background:var(--cr2);display:block;}",
+  ".detail-media img{width:100%;height:100%;object-fit:contain;background:#eee9d0;display:block;}",
   ".detail-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:4;}",
   ".detail-dot{width:5px;height:5px;border-radius:50%;border:none;cursor:pointer;padding:0;transition:background .2s,transform .2s;}",
   ".detail-dot.on{background:var(--gold);width:14px;}",
@@ -1059,6 +1061,7 @@ const CSS_LINES=[
   ".field-label{font-size:12px;letter-spacing:.01em;text-transform:none;color:var(--ink3);display:block;margin-bottom:4px;}",
   ".field-input,.field-select,.field-textarea{font-family:var(--sans);font-size:16px;font-weight:400;background:var(--cr2);border:none;border-bottom:1px solid rgba(26,18,10,.14);color:var(--ink);padding:8px 0;outline:none;width:100%;transition:border-color .2s;}",
   ".field-input:focus,.field-select:focus,.field-textarea:focus{border-bottom-color:var(--gold);}",
+  ".pg-form .field-input,.pg-form .field-select,.pg-form .field-textarea{padding:11px 14px;border:1px solid rgba(26,18,10,.14);}",
   ".field-textarea{min-height:80px;resize:vertical;padding:8px;border:1px solid rgba(26,18,10,.12);background:var(--cr2);}",
   ".field-select{appearance:none;background:var(--cr2);padding:8px;}",
   ".field-note{font-size:14px;color:var(--ink3);margin-top:4px;line-height:1.65;border-left:2px solid var(--gold);padding-left:8px;background:var(--cr2);padding:6px 8px;}",
@@ -1239,8 +1242,8 @@ const CSS_LINES=[
   ".detail-dot{min-height:0;min-width:0;position:relative;}",
   ".detail-dot::after{content:'';position:absolute;inset:-18px -6px;}",
   ".ham,.nav-icon,.cart-close,.modal-close{min-width:44px;min-height:44px;}",
-  ".detail-media{background:#ece6d0;}",
-  ".detail-media img{object-fit:cover;object-position:center 40%;background:#ece6d0;}",
+  ".detail-media{background:#eee9d0;}",
+  ".detail-media img{object-fit:cover;object-position:center 40%;background:#eee9d0;}",
   ".btn-gold{background:var(--emerald);color:var(--cream-t);font-weight:500;}",
   ".btn-gold:hover{background:var(--g);box-shadow:none;}",
   ".hero .btn-gold,.section-dark .btn-gold,.section-dark2 .btn-gold,.bespoke-panel .btn-gold,.story-dark .btn-gold,.contact-dark .btn-gold,.page-header .btn-gold,footer .btn-gold{background:var(--gold);color:var(--g);}",
@@ -1399,6 +1402,8 @@ const CSS_LINES=[
   ".sbs-hero{display:block;width:84px;height:84px;margin:0 0 18px;}",
   ".file-pick{font-family:var(--sans);font-size:15px;color:var(--cream-t);padding:6px 0;max-width:100%;}",
   ".file-pick::file-selector-button{font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--cream-t);background:transparent;border:1px solid var(--gold-t);padding:10px 16px;margin-right:12px;cursor:pointer;min-height:44px;}",
+  ".file-pick-lt{color:var(--ink3);}",
+  ".file-pick-lt::file-selector-button{color:var(--ink);}",
   ".batch-line{font-size:15px;color:var(--ink3);margin:-6px 0 12px;}",
   ".batch-left{font-size:16px;font-weight:600;color:#5e1222;margin:-6px 0 12px;}",
   ".soldout-box{margin:0 0 14px;padding:14px;border:1px solid var(--gold);text-align:center;}",
@@ -1545,7 +1550,7 @@ function Nav({page,setPage,cc,setCO,customer,onOpenAccount}){
     {mob&&<div className="mob-menu">
       <input className="mob-search" placeholder="Search..." value={q} onChange={e=>setQ(e.target.value)}/>
       {results.length>0&&<div className="search-results" style={{marginBottom:16}}>{results.map(p=><button key={p.id} className="search-row" onClick={()=>{go("_d_"+p.id);setMob(false);}}>{IMGS[p.img]&&<img className="search-thumb" src={IMGS[p.img]} alt={p.name}/>}<div><span className="search-name">{p.name}</span><span className="search-meta">{p.stoneLabel||dn(p.stones.join(" - "))}</span></div></button>)}</div>}
-      {[["rings","Rings"],["necklaces","Necklaces"],["bracelets","Bracelets"],["mens","Men"],["stones","Shop by Stone"]].map(([id,l])=><button key={id} className={"mob-big"+(page===id?" on":"")} onClick={()=>go(id)}>{l}</button>)}
+      {[["all","All Pieces"],["rings","Rings"],["necklaces","Necklaces"],["bracelets","Bracelets"],["mens","Men"],["stones","Shop by Stone"]].map(([id,l])=><button key={id} className={"mob-big"+(page===id?" on":"")} onClick={()=>go(id)}>{l}</button>)}
       <div className="mob-small">{[["howto","How to Order"],["care","Copper Care"],["story","Our Story"],["contact","Contact"],["returns","Returns"],["exchanges","Exchanges"]].map(([id,l])=><button key={id} className={page===id?"on":""} onClick={()=>go(id)}>{l}</button>)}</div>
       {SHOW_BESPOKE&&<button className="mob-cta" onClick={()=>go("customize")}>Design Your Dorra Piece</button>}
     </div>}
@@ -1902,6 +1907,7 @@ function ComingSoonPage({title}){
         <span style={{fontSize:13,letterSpacing:".4em",textTransform:"uppercase",color:"var(--gold-t)",display:"block",marginBottom:18}}>Coming Soon</span>
         <h1 style={{fontFamily:"var(--serif)",fontSize:"clamp(28px,4vw,44px)",fontWeight:400,color:"var(--ink)",marginBottom:16}}>{title}</h1>
         <p style={{fontSize:15,color:"var(--ink3)",lineHeight:1.8,maxWidth:420,margin:"0 auto"}}>We're hand-crafting something new. Check back soon.</p>
+        <a className="btn btn-dark" href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",marginTop:22}}>Follow us on Instagram</a>
       </div>
     </div>
   );
@@ -2064,7 +2070,7 @@ function StoryPage(){useRv();return(<div className="pg-top">
         </div>
         {IMGS.logo_ar&&<img src={IMGS.logo_ar} alt="Dorra" style={{height:100,width:"auto",flexShrink:0}}/>}
       </div>
-      <p style={{fontSize:15,color:"var(--cream-t)",lineHeight:2.0,maxWidth:380,marginBottom:24,fontWeight:400}} data-rv data-d="2">In Arabic, Dorra means pearl - not found in the earth, born from a living creature's patient response to discomfort. A grain of sand held for years, becoming luminous.</p>
+      <p style={{fontSize:15,color:"var(--cream-t)",lineHeight:2.0,maxWidth:380,marginBottom:24,fontWeight:400}} data-rv data-d="2">In Arabic, Dorra means pearl - not found in the earth, but grown slowly inside a living shell, layer by layer, until it glows.</p>
       <div data-rv data-d="3">{[{n:"01",t:"The stone is chosen",tx:"Every piece begins with a stone selected for what it carries, not just how it looks."},{n:"02",t:"The copper is shaped",tx:"Raw copper wire, wound by hand over 2-4 days. No molds. No machines."},{n:"03",t:"The piece is finished",tx:"Polished, paired with its stone card, wrapped in a Dorra dust bag or tin."},{n:"04",t:"It finds its wearer",tx:"Every Dorra piece is made to order, for one person."}].map(item=><div key={item.n} className="timeline-row"><div className="timeline-num">{item.n}</div><div><div className="timeline-title">{item.t}</div><p className="timeline-sub">{item.tx}</p></div></div>)}</div>
     </div>
     <div className="story-right">{IMGS.logo_ar&&<img src={IMGS.logo_ar} alt="" style={{height:150,width:"auto"}}/>}</div>
@@ -2075,7 +2081,7 @@ function StoryPage(){useRv();return(<div className="pg-top">
       <h2 className="sec-title sec-title-dark" style={{marginBottom:10}} data-rv data-d="1">Nature is the original artisan. We are her hands.</h2>
       <div className="sec-rule"/>
       <p style={{fontSize:15,color:"var(--cream-t)",lineHeight:2.0,maxWidth:380,fontWeight:400}} data-rv data-d="2">Dorra was born from the belief that the earth holds more beauty than any factory could. Each piece carries a stone chosen for its meaning, set in copper shaped by hand.</p>
-      <blockquote className="blockquote" data-rv data-d="3">"A pearl is not made by a jeweler. It is made by the sea."</blockquote>
+      <blockquote className="blockquote" data-rv data-d="3">"A pearl is not made by a jeweler. It is made by nature."</blockquote>
     </div>
     <div className="story-light">
       <div style={{textAlign:"center"}}>
@@ -2085,7 +2091,7 @@ function StoryPage(){useRv();return(<div className="pg-top">
     </div>
   </div>
   <div style={{background:"var(--cr)",padding:"56px clamp(16px,5vw,72px) 0",maxWidth:680,margin:"0 auto"}} data-rv>
-    <span className="sec-label" style={{marginBottom:10}}>Our Story</span>
+    <span className="sec-label" style={{marginBottom:10}}>Our Materials</span>
     <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(24px,3vw,32px)",fontWeight:400,color:"var(--ink)",marginBottom:16}}>What's natural, and what isn't</h2>
     <p style={{fontSize:15,color:"var(--ink3)",lineHeight:1.9,fontWeight:400}}>We work with natural stones. Sometimes we add glass or crystal for colour. When we do, we tell you, because you should know exactly what you're wearing.</p>
   </div>
@@ -2096,7 +2102,7 @@ function StoryPage(){useRv();return(<div className="pg-top">
   </div>
 </div>);}
 
-function ContactPage(){const[form,setForm]=useState({name:"",email:"",subject:"",message:""}),[sent,setSent]=useState(false);useRv();const send=()=>{if(!form.name||!form.email||!form.message)return;window.location.href="mailto:dorrastonejewelry@gmail.com?subject="+encodeURIComponent(form.subject||"Message from "+form.name)+"&body="+encodeURIComponent("Name: "+form.name+"\nEmail: "+form.email+"\n\n"+form.message);setSent(true);};return(<div className="pg-top"><div className="contact-split"><div className="contact-dark"><span className="sec-label sec-label-dark" data-rv>Get in Touch</span><h1 className="sec-title sec-title-dark" data-rv data-d="1" style={{marginBottom:28}}>We would love to hear from you</h1><div className="sec-rule"/>{[{l:"Email",v:"dorrastonejewelry@gmail.com",h:"mailto:dorrastonejewelry@gmail.com"},{l:"Instagram",v:"@dorrastones",h:SOCIAL.instagram},{l:"Location",v:"Cairo"},{l:"WhatsApp",v:"+20 102 062 4266",h:SOCIAL.whatsapp}].map((d,i)=><div key={d.l} data-rv data-d={String(i+2)}><div className="contact-label">{d.l}</div><div className="contact-val">{d.h?<a className="contact-link" href={d.h} {...(d.h.startsWith("http")?{target:"_blank",rel:"noopener noreferrer"}:{})}>{d.v}</a>:d.v}</div></div>)}<blockquote className="blockquote" data-rv data-d="4">"The Luxury of Nature."</blockquote></div><div className="contact-light">{sent?<div className="success-block"><div className="success-icon">*</div><div className="success-title">Message Sent</div><p style={{fontSize:13,color:"var(--ink3)"}}>We reply within 24 hours.</p><button className="btn btn-dark" onClick={()=>setSent(false)}>Send Another</button></div>:<div data-rv><h2 style={{fontFamily:"var(--serif)",fontSize:23,fontWeight:400,color:"var(--ink)",marginBottom:20}}>Send a Message</h2><div className="field"><label className="field-label">Your Name</label><input className="field-input" placeholder="Full name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></div><div className="field"><label className="field-label">Email</label><input className="field-input" type="email" placeholder="your@email.com" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></div><div className="field"><label className="field-label">Subject</label><input className="field-input" placeholder="Subject" value={form.subject} onChange={e=>setForm({...form,subject:e.target.value})}/></div><div className="field"><label className="field-label">Message</label><textarea className="field-textarea" style={{minHeight:96}} placeholder="Your message..." value={form.message} onChange={e=>setForm({...form,message:e.target.value})}/></div><button className="btn btn-dark btn-full" style={{padding:"13px",marginTop:4}} onClick={send}>Send Message</button></div>}</div></div></div>);}
+function ContactPage(){const[form,setForm]=useState({name:"",email:"",subject:"",message:""}),[sent,setSent]=useState(false);useRv();const send=()=>{if(!form.name||!form.email||!form.message)return;window.location.href="mailto:dorrastonejewelry@gmail.com?subject="+encodeURIComponent(form.subject||"Message from "+form.name)+"&body="+encodeURIComponent("Name: "+form.name+"\nEmail: "+form.email+"\n\n"+form.message);setSent(true);};return(<div className="pg-top"><div className="contact-split"><div className="contact-dark"><span className="sec-label sec-label-dark" data-rv>Get in Touch</span><h1 className="sec-title sec-title-dark" data-rv data-d="1" style={{marginBottom:28}}>We would love to hear from you</h1><div className="sec-rule"/>{[{l:"Email",v:"dorrastonejewelry@gmail.com",h:"mailto:dorrastonejewelry@gmail.com"},{l:"Instagram",v:"@dorrastones",h:SOCIAL.instagram},{l:"TikTok",v:"@dorrastone",h:SOCIAL.tiktok},{l:"Location",v:"Cairo"},{l:"WhatsApp",v:"+20 102 062 4266",h:SOCIAL.whatsapp}].map((d,i)=><div key={d.l} data-rv data-d={String(i+2)}><div className="contact-label">{d.l}</div><div className="contact-val">{d.h?<a className="contact-link" href={d.h} {...(d.h.startsWith("http")?{target:"_blank",rel:"noopener noreferrer"}:{})}>{d.v}</a>:d.v}</div></div>)}<blockquote className="blockquote" data-rv data-d="4">"The Luxury of Nature."</blockquote></div><div className="contact-light">{sent?<div className="success-block"><div className="success-icon">*</div><div className="success-title">Message Sent</div><p style={{fontSize:13,color:"var(--ink3)"}}>We reply within 24 hours.</p><button className="btn btn-dark" onClick={()=>setSent(false)}>Send Another</button></div>:<div data-rv><h2 style={{fontFamily:"var(--serif)",fontSize:23,fontWeight:400,color:"var(--ink)",marginBottom:20}}>Send a Message</h2><div className="field"><label className="field-label">Your Name</label><input className="field-input" placeholder="Full name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></div><div className="field"><label className="field-label">Email</label><input className="field-input" type="email" placeholder="your@email.com" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></div><div className="field"><label className="field-label">Subject</label><input className="field-input" placeholder="Subject" value={form.subject} onChange={e=>setForm({...form,subject:e.target.value})}/></div><div className="field"><label className="field-label">Message</label><textarea className="field-textarea" style={{minHeight:96}} placeholder="Your message..." value={form.message} onChange={e=>setForm({...form,message:e.target.value})}/></div><button className="btn btn-dark btn-full" style={{padding:"13px",marginTop:4}} onClick={send}>Send Message</button></div>}</div></div></div>);}
 
 function CustomizePage({onAddCart,onGoCart}){
   // Suggested 3-piece Set: always includes at least one Necklace or Bracelet (per business
@@ -2602,7 +2608,7 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
             {imgs.length===0&&product.menVersions&&<div className="photo-soon">Photo coming soon</div>}
             {imgs.map((imgKey,i)=>(
               <div key={imgKey} style={{
-                position:"absolute",inset:0,
+                position:"absolute",inset:0,background:IMG_BG[imgKey]||"#eee9d0",
                 transform:"translateX(calc("+((i-idx)*100)+"% + "+drag+"px))",
                 transition:dragRef.current.dragging?"none":"transform .4s cubic-bezier(.22,.61,.36,1)"
               }}>
@@ -2755,10 +2761,11 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
             </>}
             {(isBr(product)||isMenBr(product))?<div className="szgrid" style={isMenBr(product)?{gridTemplateColumns:"repeat(2,minmax(0,1fr))"}:undefined}>{product.sizes.map(sz=><button type="button" key={sz} className={"szb"+(selSize===sz?" on":"")} onClick={()=>{setSelSize(sz);setSizeErr(false);}}><span>{selSize===sz&&<Tk/>}{sz}</span><small>{diamOf(product,sz)}</small></button>)}</div>:            <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
               {product.sizes.map(sz=>(
-                <button key={sz} onClick={()=>{setSelSize(sz);setSizeErr(false);}} style={{flex:1,minWidth:70,padding:"9px 8px",fontSize:14,letterSpacing:".06em",textTransform:"uppercase",background:selSize===sz?"var(--g)":"transparent",color:selSize===sz?"var(--cr)":"var(--ink3)",border:"1px solid",borderColor:selSize===sz?"var(--g)":"rgba(26,18,10,.15)",cursor:"pointer"}}>{selSize===sz&&<Tk/>}{sz}</button>
+                <button key={sz} onClick={()=>{setSelSize(sz);setSizeErr(false);}} style={{flex:1,minWidth:70,padding:"9px 8px",fontSize:14,letterSpacing:".06em",textTransform:"uppercase",background:selSize===sz?"var(--g)":"transparent",color:selSize===sz?"var(--cr)":"var(--ink3)",border:"1px solid",borderColor:selSize===sz?"var(--g)":"rgba(26,18,10,.15)",cursor:"pointer"}}>{selSize===sz&&<Tk/>}{sz}{product.type==="Ring"&&RING_US[sz]&&<span style={{display:"block",fontSize:12,letterSpacing:0,textTransform:"none",marginTop:2,opacity:.85}}>{RING_US[sz]}</span>}</button>
               ))}
             </div>
             }
+            {product.type==="Ring"&&<p style={{fontSize:13,color:"var(--ink3)",margin:"8px 0 0",lineHeight:1.6}}>These are approximate. For the best fit, <button type="button" onClick={()=>setSizeGuide(true)} style={{background:"none",border:"none",padding:0,fontSize:13,color:"var(--gold-t)",textDecoration:"underline",cursor:"pointer"}}>measure your finger</button>.</p>}
             {product.sizeInfo&&<div style={{marginTop:10,fontSize:14,color:"var(--ink3)",lineHeight:1.7}}>{product.sizes.map(sz=><div key={sz}><span style={{color:"var(--ink)"}}>{sz}</span> - {product.sizeInfo[sz]}</div>)}</div>}
             {product.sizeNote&&<p style={{fontSize:13,color:"var(--ink3)",margin:"8px 0 0",lineHeight:1.6}}>{product.sizeNote}</p>}
             {sizeErr&&<p style={{fontSize:14,color:"#a32a1f",marginTop:8}}>Please choose a size</p>}
@@ -2790,7 +2797,7 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
           <FoldSection title="Delivery and returns">
             <p style={{margin:"0 0 8px"}}>{DELIVERY_NOTE} Shipping is EGP 70 in Cairo.</p>
             {product.type!=="Care"&&<p style={{margin:"0 0 8px"}}>Made for you in 2-4 days, then delivered.</p>}
-            {product.type!=="Care"&&<p style={{margin:0}}>Pieces in their original design can be returned within 14 days of delivery. Custom pieces and pieces with swapped stones can't be returned unless they arrive faulty or damaged.</p>}
+            {product.type!=="Care"&&<p style={{margin:0}}>Pieces in their original design can be returned within 14 days of delivery. Custom pieces and pieces with swapped stones can't be returned unless they arrive faulty, damaged or wrong.</p>}
           </FoldSection>
           {product.type!=="Care"&&<FoldSection title="How it arrives"><HowItArrives bare variant={tinKindForType(product.type)==="copper"?"gift":"ring"}/></FoldSection>}
           {product.type!=="Care"&&<FoldSection title="Handmade">
@@ -3335,6 +3342,7 @@ function CartDrawer({notice,onDismissNotice,cart,onClose,onQty,onTins,freeTin,on
           {promos.length>0&&<div className="cart-total-row"><span className="cart-total-label">Discount</span><span className="cart-total-val" style={{color:"var(--gold-t)"}}>-{fmt(discount)}</span></div>}
           {gifts>0&&<div className="cart-total-row"><span className="cart-total-label">Mystery gift x{gifts}</span><span className="cart-total-val" style={{color:"var(--gold-t)"}}>FREE</span></div>}
           <div className="cart-total-row"><span className="cart-total-label">Total</span><span className="cart-total-val">{fmt(finalTotal)}</span></div>
+          <p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.5,margin:"2px 0 0"}}>Shipping is added at checkout.</p>
           <p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.5,margin:"10px 0 0",textAlign:"center"}}>{DELIVERY_NOTE}</p>
           <button type="button" onClick={()=>{if(window.__dorraGo)window.__dorraGo("howto");}} style={{display:"block",margin:"6px auto 0",background:"none",border:"none",fontSize:14,color:"var(--gold-t)",textDecoration:"underline",cursor:"pointer"}}>How to order</button>
           <button className="btn btn-gold btn-full" style={{padding:"15px",fontSize:13,letterSpacing:".02em",marginTop:10}} onClick={onCk}>Proceed to Checkout</button>
@@ -3411,7 +3419,7 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
     if(!EMAIL_RE.test(email.trim()))e.email="Please enter a valid email address.";
     if(address.trim().length<6)e.address="Please add your street, building and apartment.";
     if(!area||!DELIVERY_AREAS.includes(area))e.area="Please choose your delivery area.";
-    else if(area===OTHER_AREA&&!areaOther.trim())e.areaOther="Please type your area in Cairo.";
+    else if(area===OTHER_AREA&&!areaOther.trim())e.areaOther="Please write your area.";
     return e;};
   // Typed details are kept (for this visit) if checkout is closed and opened again
   const DKEY="dorra_checkout_details";
@@ -3608,16 +3616,16 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
             <div className="field"><label className="field-label" htmlFor="checkout-tel">Phone *</label><input className="field-input" type="tel" name="tel" id="checkout-tel" autoComplete="tel" inputMode="tel" placeholder="010 1234 5678" value={phone} aria-invalid={!!errs.phone} aria-describedby={errs.phone?"err-phone":undefined} style={errBorder("phone")} onChange={e=>{setPhone(e.target.value);clr("phone");}}/>{errMsg("phone")}<div className="field-note">Only to arrange your delivery.</div></div>
             <div className="field">
               <label className="field-label" htmlFor="checkout-area">Area *</label>
-              <p style={{fontSize:14,color:"var(--ink3)",margin:"0 0 8px",lineHeight:1.5}}>{DELIVERY_NOTE}</p>
+              <p style={{fontSize:14,color:"var(--ink3)",margin:"0 0 8px",lineHeight:1.5}}>We currently deliver across Cairo.</p>
               <select className="field-select" name="delivery-area" id="checkout-area" value={area} aria-invalid={!!errs.area} aria-describedby={errs.area?"err-area":undefined} style={errBorder("area")} onChange={e=>{setArea(e.target.value);clr("area");}}>
                 <option value="">Choose your area</option>
                 {DELIVERY_AREAS.map(ct=><option key={ct} value={ct}>{ct}</option>)}
               </select>
               {errMsg("area")}
-              {area===OTHER_AREA&&<><label className="field-label" htmlFor="checkout-area-other" style={{marginTop:8}}>Your area in Cairo *</label><input className="field-input" type="text" name="area-other" id="checkout-area-other" placeholder="Type your area in Cairo" value={areaOther} aria-invalid={!!errs.areaOther} style={{marginTop:4,...(errBorder("areaOther")||{})}} onChange={e=>{setAreaOther(e.target.value);clr("areaOther");}}/>{errMsg("areaOther")}</>}
-              {area&&<div className="field-note">Shipping: EGP {ship}</div>}
+              {area===OTHER_AREA&&<><label className="field-label" htmlFor="checkout-area-other" style={{marginTop:8}}>Write your area *</label><input className="field-input" type="text" name="area-other" id="checkout-area-other" placeholder="Write your area" value={areaOther} aria-invalid={!!errs.areaOther} style={{marginTop:4,...(errBorder("areaOther")||{})}} onChange={e=>{setAreaOther(e.target.value);clr("areaOther");}}/>{errMsg("areaOther")}</>}
+              {area&&<div className="field-note" style={{display:"block",margin:"10px 0 0",fontWeight:500,color:"var(--ink)"}}>Shipping: EGP {ship}</div>}
             </div>
-            <div className="field"><label className="field-label" htmlFor="checkout-address">Delivery Address *</label><input className="field-input" type="text" name="street-address" id="checkout-address" autoComplete="street-address" autoCapitalize="words" placeholder="Street, building, apartment" value={address} aria-invalid={!!errs.address} aria-describedby={errs.address?"err-address":undefined} style={errBorder("address")} onChange={e=>{setAddress(e.target.value);clr("address");}}/>{errMsg("address")}</div>
+            <div className="field"><label className="field-label" htmlFor="checkout-address">Delivery Address *</label><input className="field-input" type="text" name="street-address" id="checkout-address" autoComplete="street-address" autoCapitalize="words" placeholder="Street, building, floor, apartment, landmark" value={address} aria-invalid={!!errs.address} aria-describedby={errs.address?"err-address":undefined} style={errBorder("address")} onChange={e=>{setAddress(e.target.value);clr("address");}}/>{errMsg("address")}</div>
             <div className="field"><label className="field-label" htmlFor="checkout-email">Email *</label><input className="field-input" type="email" name="email" id="checkout-email" autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck="false" placeholder="your@email.com" value={email} aria-invalid={!!errs.email} aria-describedby={errs.email?"err-email":undefined} style={errBorder("email")} onChange={e=>{setEmail(e.target.value);clr("email");}}/>{errMsg("email")}</div>
             <div className="field"><label className="field-label" htmlFor="checkout-notes">Notes</label><textarea className="field-textarea" name="notes" id="checkout-notes" autoComplete="off" style={{minHeight:52}} placeholder="Different necklace length, gift message or anything else" value={notes} onChange={e=>setNotes(e.target.value)}/></div>
             <button type="submit" className="submit-btn">Continue to Payment</button>
@@ -3644,7 +3652,7 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
               <div className="field">
                 <label className="field-label" htmlFor="checkout-proof">Payment Screenshot * <span style={{fontSize:13,color:"var(--ink3)",fontWeight:400,letterSpacing:0,textTransform:"none"}}>(required)</span></label>
                 <p style={{fontSize:14,color:"var(--ink3)",marginBottom:8,lineHeight:1.65}}>Upload a screenshot of your transfer. Your order is processed after we verify it.</p>
-                <input type="file" id="checkout-proof" name="payment-screenshot" accept="image/*" aria-invalid={!!errs.shot} onChange={e=>{const f=e.target.files[0];if(!f)return;clr("shot");const r=new FileReader();r.onload=ev=>shrinkImage(ev.target.result,1400,small=>setInstScreenshot(small));r.readAsDataURL(f);}} style={{fontSize:16,color:"var(--ink3)"}}/>
+                <input type="file" className="file-pick file-pick-lt" id="checkout-proof" name="payment-screenshot" accept="image/*" aria-invalid={!!errs.shot} onChange={e=>{const f=e.target.files[0];if(!f)return;clr("shot");const r=new FileReader();r.onload=ev=>shrinkImage(ev.target.result,1400,small=>setInstScreenshot(small));r.readAsDataURL(f);}} style={{fontSize:16,color:"var(--ink3)"}}/>
                 {errMsg("shot")}
                 {instScreenshot&&<div style={{marginTop:8,padding:"6px",background:"var(--cr2)",border:"1px solid rgba(184,145,60,.15)"}}><img src={instScreenshot} alt="payment proof" style={{maxHeight:140,maxWidth:"100%",objectFit:"contain",display:"block"}}/><p style={{fontSize:13,color:"var(--gold-t)",marginTop:4}}>Screenshot uploaded</p></div>}
               </div>
@@ -3657,7 +3665,7 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
                 <div className="field"><label className="field-label">CVV</label><input className="field-input" placeholder="123" maxLength={3} value={cardC} onChange={e=>setCardC(e.target.value.replace(/[^0-9]/g,""))}/></div>
               </div>
             </div>}
-            {pay==="full_cod"&&<div className="pay-box"><p style={{fontSize:15,color:"var(--ink3)",lineHeight:1.8}}>Pay <strong style={{color:"var(--ink)"}}>{fmt(tot)}</strong> in cash when your piece arrives.</p></div>}
+            {pay==="full_cod"&&<div className="pay-box"><p style={{fontSize:15,color:"var(--ink3)",lineHeight:1.8}}>Pay <strong style={{color:"var(--ink)"}}>{fmt(tot)}</strong> in cash when your order arrives.</p></div>}
             {fieldErr&&<p ref={errRef} role="alert" style={{fontSize:14,color:"#a32a1f",textAlign:"center",margin:"10px 0 0",fontWeight:500,lineHeight:1.5}}>{fieldErr}</p>}
             <div style={{display:"flex",gap:8,marginTop:8}}>
               <button type="button" className="submit-btn" style={{margin:0,flex:1}} onClick={()=>{
@@ -3670,10 +3678,26 @@ function Checkout({onBackToCart,cart,freeTin,onClose,onOk,setLastOrder,promos,on
           {step===3&&<>
             <div className="confirm-section">
               <div className="confirm-section-title">Delivery Details</div>
-              {[["Name",name],["Phone",normPhone(phone)||phone],["Email",email],["Address",address+", "+areaLabel],["Packaging","Standard Box"]].map(([k,v])=>(
+              {[["Name",name],["Phone",normPhone(phone)||phone],["Email",email],["Address",address+", "+areaLabel]].map(([k,v])=>(
                 <div key={k} className="confirm-row"><span className="confirm-key">{k}</span><span className="confirm-val">{v}</span></div>
               ))}
             </div>
+            <div className="confirm-section">
+              <div className="confirm-section-title">Your Pieces</div>
+              {cart.map((i,ix)=>{const care=i.product.type==="Care";const l=tin.lines[ix];const pk=care?"":((l&&l.tins>0)?tinName(l.kind)+(l.tins>1?" x"+l.tins:""):"Dust bag");const info=lineInfo(i);return(
+                <div key={"cp"+ix} style={{padding:"9px 0",borderTop:ix?"1px solid rgba(26,18,10,.08)":"none"}}>
+                  <div style={{display:"flex",justifyContent:"space-between",gap:10,fontSize:15,color:"var(--ink)"}}><span>{i.product.name} x{i.qty}</span><span>{fmt(i.price*i.qty)}</span></div>
+                  {info.map((t,k)=><div key={k} style={{fontSize:14,color:"var(--ink3)",lineHeight:1.6}}>{t}</div>)}
+                  {pk&&<div style={{fontSize:14,color:"var(--ink3)",lineHeight:1.6}}>Packaging: {pk}</div>}
+                </div>);})}
+              {kit.auto&&<div style={{padding:"9px 0",borderTop:"1px solid rgba(26,18,10,.08)",display:"flex",justifyContent:"space-between",fontSize:15,color:"var(--ink)"}}><span>Copper Care Kit</span><span>FREE</span></div>}
+            </div>
+            <div className="confirm-section">
+              <div className="confirm-section-title">Payment</div>
+              <div className="confirm-row"><span className="confirm-key">Method</span><span className="confirm-val">{(()=>{const o=payOptions.find(x=>x.id===pay);return o?(o.label+(o.sub?" - "+o.sub:"")):pay;})()}</span></div>
+              <div className="confirm-row"><span className="confirm-key">Total</span><span className="confirm-val">{fmt(tot)}</span></div>
+            </div>
+            {notes.trim()&&<div className="confirm-section"><div className="confirm-section-title">Notes</div><p style={{fontSize:15,color:"var(--ink)",lineHeight:1.6,margin:0,whiteSpace:"pre-wrap"}}>{notes}</p></div>}
             {fieldErr&&<p ref={errRef} role="alert" style={{fontSize:14,color:"#a32a1f",textAlign:"center",margin:"10px 0 0",fontWeight:500,lineHeight:1.5}}>{fieldErr}</p>}
             <div style={{display:"flex",gap:8,marginTop:8}}>
               <button type="button" className="submit-btn" style={{margin:0,flex:1}} onClick={submit} disabled={submitting}>{submitting?"Placing order...":(pay==="full_cod"?"Place Order":"Confirm & Pay "+fmt(amountDue))}</button>
@@ -3764,11 +3788,12 @@ const HOWTO_FAQ=[
     ["When is a deposit needed?","Pieces with swapped stones need a 40% deposit by InstaPay, worked out on that piece and its paid tin, after any promo code. The rest is paid on delivery. Cash on delivery is not available for these pieces, but you can also pay in full by InstaPay."],
     ["Can I get my deposit back?","Before we start making your piece, yes. Once we have started, a deposit is non-refundable."]]],
   ["Stone swaps",[
-    ["How do swaps work?","Open Swap Stones and Beads on the piece and choose another stone. Each swapped stone adds to the price of the piece. The amount is shown in EGP under each stone, and the price updates as you choose."],
-    ["What is not a swap?","Changing the shade of a decorative crystal is free. Luxor comes with Rose Quartz or Agate at the same price. Size and wire finish are never swaps."]]],
+    ["How do swaps work?","Open Swap Stones and Beads on the piece and choose another stone. Most swaps add to the price of the piece. The amount is shown in EGP under each stone, and the price updates as you choose. Nour's stone can be changed at no extra cost."],
+    ["What is not a swap?","Changing the shade of a decorative crystal is free. Luxor comes with Rose Quartz or Agate at the same price. Size, wire finish and necklace length are never swaps."]]],
   ["Returns",[
-    ["Can I return a piece?","Pieces in their original design can be returned within 14 days of delivery. Dorra arranges the collection. The collection fee is paid by you and is taken off your refund."],
-    ["What can't be returned?","Custom pieces and pieces with swapped stones can't be returned unless they arrive faulty or damaged."]]],
+    ["Can I return a piece?","Pieces in their original design can be returned within 14 days of delivery. Dorra arranges the collection. The collection fee is paid by you and is taken off your refund. If your piece arrives faulty, damaged or wrong, Dorra pays the collection fee."],
+    ["Can I exchange a piece?","Yes, within 14 days of delivery, if the piece is unworn. Dorra arranges the collection and sends your new piece, and you pay for both trips. You can exchange an original piece for one with a different stone: the usual swap price and 40% InstaPay deposit apply. Swapped stones and custom pieces can't be exchanged unless they arrive faulty, damaged or wrong. If your piece arrives faulty, damaged or wrong, Dorra pays for the collection and the new delivery."],
+    ["What can't be returned?","Custom pieces and pieces with swapped stones can't be returned unless they arrive faulty, damaged or wrong."]]],
   ["Delivery",[
     ["Where do you deliver?",DELIVERY_NOTE],
     ["How much is shipping?","Shipping is EGP 70 in Cairo."],
@@ -3880,12 +3905,12 @@ function RingSizeGuide({onClose}){
   </div>);
 }
 function ReturnsPage({setPage}){
-  const[form,setForm]=useState({code:"",name:"",address:"",reason:""});
+  const[form,setForm]=useState({code:"",name:"",phone:"",address:"",reason:""});
   const[sent,setSent]=useState(false);
   useRv();
   const submit=async()=>{
-    if(!form.code||!form.name||!form.address||!form.reason)return;
-    try{await apiPost("/api/orders/returns",{ref:form.code,name:form.name,address:form.address,reason:form.reason});}catch(e){console.error(e);}
+    if(!form.code||!form.name||!form.phone.trim()||!form.address||!form.reason)return;
+    try{await apiPost("/api/orders/returns",{ref:form.code,name:form.name,phone:form.phone.trim(),address:form.address,reason:form.reason});}catch(e){console.error(e);}
     setSent(true);
   };
   return(<div className="pg-top">
@@ -3898,8 +3923,8 @@ function ReturnsPage({setPage}){
       <div style={{marginBottom:28,paddingBottom:24,borderBottom:"1px solid rgba(26,18,10,.08)"}} data-rv>
         <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(22px,2.6vw,28px)",fontWeight:400,color:"var(--ink)",margin:"0 0 14px"}}>Returns policy</h2>
         {[["Return period","You can request a return within 14 days of delivery."],
-          ["Return shipping","Dorra arranges collection from your address. The collection fee is paid by you and is deducted from your refund."],
-          ["Custom pieces and swapped stones","Pieces in their original design can be returned within 14 days of delivery. Custom pieces and pieces with swapped stones can't be returned unless they arrive faulty or damaged."],
+          ["Return shipping","Dorra arranges collection from your address. The collection fee is paid by you and is deducted from your refund. If your piece arrives faulty, damaged or wrong, Dorra pays the collection fee."],
+          ["Custom pieces and swapped stones","Pieces in their original design can be returned within 14 days of delivery. Custom pieces and pieces with swapped stones can't be returned unless they arrive faulty, damaged or wrong."],
           ["Deposits","A deposit is non-refundable once we have started making your piece. Before we start, it can be refunded."]].map(([t,tx])=>(
           <div key={t} style={{marginBottom:12}}>
             <div style={{fontSize:12,letterSpacing:".18em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:3}}>{t}</div>
@@ -3908,12 +3933,13 @@ function ReturnsPage({setPage}){
         <p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.7,fontWeight:400,margin:"14px 0 0",fontStyle:"italic"}}>To start a return, fill in the form below.</p>
       </div>
       {sent?<div style={{textAlign:"center",padding:"40px 0"}}><div style={{fontFamily:"var(--serif)",fontSize:44,color:"var(--gold-t)",marginBottom:12}}>*</div><p style={{fontSize:13,color:"var(--ink3)"}}>Your request has been received. This is not yet a confirmation  our team will review and contact you within 2-3 business days.</p><button className="btn btn-dark" style={{marginTop:12}} onClick={()=>setSent(false)}>Submit Another</button></div>
-      :<div>
+      :<div className="pg-form">
         <div className="field"><label className="field-label">Order Reference Code *</label><input className="field-input" placeholder="e.g. DRR-ABC123" value={form.code} onChange={e=>setForm({...form,code:e.target.value})}/></div>
         <div className="field"><label className="field-label">Your Name *</label><input className="field-input" placeholder="Full name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></div>
+        <div className="field"><label className="field-label">Phone *</label><input className="field-input" type="tel" inputMode="tel" autoComplete="tel" placeholder="010 1234 5678" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})}/></div>
         <div className="field"><label className="field-label">Collection Address *</label><input className="field-input" placeholder="Address for collection" value={form.address} onChange={e=>setForm({...form,address:e.target.value})}/></div>
         <div className="field"><label className="field-label">Reason *</label><textarea className="field-textarea" placeholder="Please describe your reason..." value={form.reason} onChange={e=>setForm({...form,reason:e.target.value})}/></div>
-        <button className="btn btn-dark btn-full" style={{padding:"13px"}} onClick={submit} disabled={!form.code||!form.name||!form.address||!form.reason}>Submit Return Request</button>
+        <button className="btn btn-dark btn-full" style={{padding:"13px"}} onClick={submit} disabled={!form.code||!form.name||!form.phone.trim()||!form.address||!form.reason}>Submit Return Request</button>
         <div style={{borderTop:"1px solid rgba(26,18,10,.08)",marginTop:24,paddingTop:16,display:"flex",gap:12,justifyContent:"center"}}>
           <button className="btn btn-outline" onClick={()=>setPage("exchanges")}>Exchanges</button>
           <button className="btn btn-outline" onClick={()=>setPage("reviews")}>Leave a Review</button>
@@ -3924,34 +3950,53 @@ function ReturnsPage({setPage}){
 }
 
 function ExchangesPage({setPage}){
-  const[form,setForm]=useState({code:"",name:"",address:"",reason:"",sizing:""});
+  const[form,setForm]=useState({code:"",name:"",phone:"",address:"",reason:"",wanted:"",details:"",photo:""});
   const[sent,setSent]=useState(false);
   useRv();
+  const needWanted=form.reason==="sizing"||form.reason==="stone_swap";
+  const REASONS={sizing:"Sizing",stone_swap:"Different stone",faulty:"Arrived faulty",wrong:"Wrong piece",damaged:"Arrived damaged",other:"Other"};
+  const ready=form.code&&form.name&&form.phone.trim()&&form.address&&form.reason&&(!needWanted||form.wanted.trim());
   const submit=async()=>{
-    if(!form.code||!form.name||!form.address||!form.reason)return;
-    try{await apiPost("/api/orders/exchanges",{ref:form.code,name:form.name,address:form.address,reason:form.reason});}catch(e){console.error(e);}
+    if(!ready)return;
+    const details=[needWanted?((form.reason==="sizing"?"Size wanted: ":"Stone wanted: ")+form.wanted.trim()):"",form.details.trim()].filter(Boolean).join(" | ");
+    try{await apiPost("/api/orders/exchanges",{ref:form.code,name:form.name,phone:form.phone.trim(),address:form.address,reason:REASONS[form.reason]||form.reason,details,photo:form.photo});}catch(e){console.error(e);}
     setSent(true);
   };
+  const onPhoto=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>shrinkImage(ev.target.result,1400,small=>setForm(x=>({...x,photo:small})));r.readAsDataURL(f);};
   return(<div className="pg-top">
       <div style={{padding:"8px 16px",background:"var(--cr)",borderBottom:"1px solid rgba(26,18,10,.08)",position:"sticky",top:"calc(var(--navh) + var(--bf))",zIndex:500}}>
         <button onClick={()=>{if(window.__dorraGo)window.__dorraGo("home");}} style={{background:"none",border:"none",cursor:"pointer",fontSize:15,color:"var(--ink3)",letterSpacing:".07em",textTransform:"uppercase",display:"flex",alignItems:"center",gap:6,padding:"6px 0"}}>&#8592; Home</button>
       </div>
-      
     <div className="page-header"><span className="page-header-tag" data-rv>After Your Order</span><h1 className="page-header-title" data-rv data-d="1">Exchanges</h1><p className="page-header-sub" data-rv data-d="2">Sizing or stone adjustments handled with care.</p></div>
     <div className="section-cream" style={{maxWidth:560,margin:"0 auto"}}>
-      {sent?<div style={{textAlign:"center",padding:"40px 0"}}><div style={{fontFamily:"var(--serif)",fontSize:44,color:"var(--gold-t)",marginBottom:12}}>*</div><p style={{fontSize:13,color:"var(--ink3)"}}>Your request has been received. This is not yet a confirmation  our team will review and contact you within 2-3 business days.</p><button className="btn btn-dark" style={{marginTop:12}} onClick={()=>setSent(false)}>Submit Another</button></div>
-      :<div>
+      <div style={{marginBottom:28,paddingBottom:24,borderBottom:"1px solid rgba(26,18,10,.08)"}} data-rv>
+        <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(22px,2.6vw,28px)",fontWeight:400,color:"var(--ink)",margin:"0 0 14px"}}>Exchanges policy</h2>
+        {[["Exchange period","You can request an exchange within 14 days of delivery. The piece must be unworn."],
+          ["Collection and delivery","Dorra arranges the collection and sends your new piece. You pay for both trips."],
+          ["Different stone","You can exchange an original piece for one with a different stone. The usual swap price and 40% InstaPay deposit apply."],
+          ["Swapped stones and custom pieces","These can't be exchanged unless they arrive faulty, damaged or wrong."],
+          ["Arrived faulty, damaged or wrong?","Dorra pays for the collection and the new delivery. Please add a photo so we can help you faster."]].map(([t,tx])=>(
+          <div key={t} style={{marginBottom:12}}>
+            <div style={{fontSize:12,letterSpacing:".18em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:3}}>{t}</div>
+            <p style={{fontSize:14,color:"var(--ink3)",lineHeight:1.75,fontWeight:400,margin:0}}>{tx}</p>
+          </div>))}
+        <p style={{fontSize:13,color:"var(--ink3)",lineHeight:1.7,fontWeight:400,margin:"14px 0 0",fontStyle:"italic"}}>To start an exchange, fill in the form below.</p>
+      </div>
+      {sent?<div style={{textAlign:"center",padding:"40px 0"}}><div style={{fontFamily:"var(--serif)",fontSize:44,color:"var(--gold-t)",marginBottom:12}}>*</div><p style={{fontSize:13,color:"var(--ink3)"}}>Your request has been received. This is not yet a confirmation - our team will review and contact you within 2-3 business days.</p><button className="btn btn-dark" style={{marginTop:12}} onClick={()=>setSent(false)}>Submit Another</button></div>
+      :<div className="pg-form">
         <div className="field"><label className="field-label">Order Reference Code *</label><input className="field-input" placeholder="e.g. DRR-ABC123" value={form.code} onChange={e=>setForm({...form,code:e.target.value})}/></div>
         <div className="field"><label className="field-label">Your Name *</label><input className="field-input" placeholder="Full name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></div>
+        <div className="field"><label className="field-label">Phone *</label><input className="field-input" type="tel" inputMode="tel" autoComplete="tel" placeholder="010 1234 5678" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})}/></div>
         <div className="field"><label className="field-label">Collection Address *</label><input className="field-input" placeholder="Address for collection" value={form.address} onChange={e=>setForm({...form,address:e.target.value})}/></div>
         <div className="field"><label className="field-label">Reason *</label>
-          <select className="field-select" value={form.reason} onChange={e=>setForm({...form,reason:e.target.value,sizing:""})}>
-            <option value="">Select...</option><option value="sizing">Sizing</option><option value="stone_swap">Different stone</option><option value="damaged">Arrived damaged</option><option value="other">Other</option>
+          <select className="field-select" value={form.reason} onChange={e=>setForm({...form,reason:e.target.value,wanted:"",details:""})}>
+            <option value="">Select...</option>{Object.keys(REASONS).map(k=><option key={k} value={k}>{REASONS[k]}</option>)}
           </select>
         </div>
-        {form.reason==="sizing"&&<div className="field"><label className="field-label">Sizing</label><select className="field-select" value={form.sizing} onChange={e=>setForm({...form,sizing:e.target.value})}><option value="">Select...</option><option value="too_small">Too small - need Medium</option><option value="too_large">Too large - need Small</option></select></div>}
-        {form.reason&&form.reason!=="sizing"&&<div className="field"><label className="field-label">Details</label><textarea className="field-textarea" value={form.sizing} onChange={e=>setForm({...form,sizing:e.target.value})}/></div>}
-        <button className="btn btn-dark btn-full" style={{padding:"13px"}} onClick={submit} disabled={!form.code||!form.name||!form.address||!form.reason}>Submit Exchange Request</button>
+        {needWanted&&<div className="field"><label className="field-label">{form.reason==="sizing"?"Which size would you like? *":"Which stone would you like? *"}</label><input className="field-input" placeholder={form.reason==="sizing"?"e.g. Medium, or US 7":"e.g. Rose Quartz"} value={form.wanted} onChange={e=>setForm({...form,wanted:e.target.value})}/></div>}
+        {form.reason&&<div className="field"><label className="field-label">Details</label><textarea className="field-textarea" value={form.details} onChange={e=>setForm({...form,details:e.target.value})}/></div>}
+        <div className="field"><label className="field-label">Photo (optional)</label><input type="file" className="file-pick file-pick-lt" accept="image/*" onChange={onPhoto}/>{form.photo&&<p style={{fontSize:13,color:"var(--ink3)",margin:"4px 0 0"}}>Photo added.</p>}</div>
+        <button className="btn btn-dark btn-full" style={{padding:"13px"}} onClick={submit} disabled={!ready}>Submit Exchange Request</button>
         <div style={{borderTop:"1px solid rgba(26,18,10,.08)",marginTop:24,paddingTop:16,display:"flex",gap:12,justifyContent:"center"}}>
           <button className="btn btn-outline" onClick={()=>setPage("returns")}>Returns</button>
           <button className="btn btn-outline" onClick={()=>setPage("reviews")}>Leave a Review</button>
@@ -3989,7 +4034,7 @@ function ReviewsPage(){
         <button onClick={()=>{if(window.__dorraGo)window.__dorraGo("home");}} style={{background:"none",border:"none",cursor:"pointer",fontSize:15,color:"var(--ink3)",letterSpacing:".07em",textTransform:"uppercase",display:"flex",alignItems:"center",gap:6,padding:"6px 0"}}>&#8592; Home</button>
       </div>
       
-    <div className="page-header"><span className="page-header-tag" data-rv>Voices</span><h1 className="page-header-title" data-rv data-d="1">From Our Wearers</h1><p className="page-header-sub" data-rv data-d="2">Every Dorra piece finds the person it was meant for.</p></div>
+    <div className="page-header"><span className="page-header-tag" data-rv>Voices</span><h1 className="page-header-title" data-rv data-d="1">{published.length>0?"From Our Wearers":"Tell us about your piece"}</h1><p className="page-header-sub" data-rv data-d="2">Every Dorra piece finds the person it was meant for.</p></div>
     {published.length>0&&<div style={{background:"var(--cr2)",padding:"52px clamp(16px,5vw,72px)",borderBottom:"1px solid rgba(26,18,10,.06)"}}>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(280px,1fr))",gap:2,width:"100%",boxSizing:"border-box"}}>
         {published.map((rev,i)=>(
