@@ -228,8 +228,8 @@ const CATALOG=[
   {id:7,name:"Mediterranean",lenOpts:"std",type:"Necklace",chainLength:"40-45 cm",price:659,stones:["Pearl", "Crystal Quartz"],parts:["Three large pearls", "Small side beads"],img:"mediterranean_1",initShades:{1:"Light Blue"},desc:"Three cultured freshwater pearls in hand-wound gold-toned copper wire, with small decorative crystals on each side.",care:"Pearl must not contact perfume or water. Put on last, take off first."},
   {id:10,name:"Wadi",lenOpts:"std",type:"Necklace",chainLength:"40-45 cm",price:659,stones:["Turquoise", "Amethyst"],parts:["Centre stone", "Four round stones"],img:"wadi_1",img2:"wadi_2",desc:"Turquoise and deep amethyst spheres on a stainless steel and copper chain.",care:"Turquoise is sensitive to moisture. Put on after applying perfume."},
   {id:9,name:"Fossil Coast",initShades:{0:"As pictured"},shadeOptions:["As pictured","Ruby Red","Orange","Transparent Orange","Mustard Yellow","Emerald Green","Teal","Light Blue","Navy","Lilac"],shadeIdx:0,photoLabels:["Front","Close-up","Side"],stoneTags:["Glass"],type:"Necklace",chainLength:"45 cm, plus the part that hangs down",price:659,variesPerOrder:true,stones:["Crystal Quartz"],parts:["Small crystals between the glass"],fixedParts:["Glass beads: part of the design"],img:"fossilcoast_1",img2:"fossilcoast_2",img3:"fossilcoast_3",desc:"A layered necklace on a gold-toned stainless steel chain, made mainly with hand-selected glass beads, with small decorative crystals between them. The glass is there for its colour and is not a natural stone. The exact beads vary with each piece.",stoneLabel:"Glass Beads - Decorative Crystal",materialsText:"Copper base, stainless steel chain, decorative glass beads, decorative crystal.",glass:true,famWord:"beads",care:"Remove before water."},
-  {id:19,name:"Alexandria Mini",initShades:{1:"As pictured"},shadeOptions:["As pictured","Ruby Red","Orange","Transparent Orange","Mustard Yellow","Emerald Green","Teal","Light Blue","Navy","Lilac"],shadeIdx:1,photoLabels:["Close-up","Full view"],lenOpts:"std",origNames:{4:"Green agate"},origPics:{4:"alexmini_green"},type:"Necklace",chainLength:"40-45 cm",price:450,variesPerOrder:true,stones:["Pearl","Crystal Quartz","Amethyst","Agate","Agate","Coral","Malachite","Rose Quartz"],parts:["Pearls", "Crystals", "Purple stones", "Agate stones", "Green stones", "Red coral", "Dark green stones", "Pale pink stones"],img:"alexmini_1",img2:"alexmini_2",desc:"A smaller-scale take on Alexandria - cultured freshwater pearls, decorative crystal, amethyst, agate, coral, malachite and rose quartz on a gold-toned stainless steel chain.",care:"Pearl must not contact perfume or water. Handle gently."},
-  {id:21,name:"Hurghada",photoFinish:"silver",type:"Bracelet",price:499,sizes:["Small","Medium","Large","Extra Large"],stones:["Turquoise", "Turquoise", "Coral"],parts:["Large centre stone", "Small stones on one side", "Stones on the other side"],img:"hurghada_1",img2:"hurghada_2",desc:"Coral and turquoise threaded together on hand-wound copper wire - a warm, coastal pairing inspired by the Red Sea.",care:"Coral and turquoise are porous - avoid water, perfume, lotions and direct sunlight."},
+  {id:19,name:"Alexandria Mini",stoneDots:[{s:"Pearl",x:13.9,y:42.2},{s:"Crystal Quartz",x:28.3,y:57.8},{s:"Crystal Quartz",x:24.7,y:49.3},{s:"Amethyst",x:21.5,y:57.8},{s:"Agate",x:81.6,y:54.0},{s:"Crystal Quartz",x:75.5,y:47.0},{s:"Agate",x:66.5,y:57.5},{s:"Agate",x:52.8,y:70.5},{s:"Coral",x:67.0,y:72.8},{s:"Malachite",x:38.9,y:66.7},{s:"Rose Quartz",x:53.9,y:77.8}],initShades:{1:"As pictured"},shadeOptions:["As pictured","Ruby Red","Orange","Transparent Orange","Mustard Yellow","Emerald Green","Teal","Light Blue","Navy","Lilac"],shadeIdx:1,photoLabels:["Close-up","Full view"],lenOpts:"std",origNames:{4:"Green agate"},origPics:{4:"alexmini_green"},type:"Necklace",chainLength:"40-45 cm",price:450,variesPerOrder:true,stones:["Pearl","Crystal Quartz","Amethyst","Agate","Agate","Coral","Malachite","Rose Quartz"],parts:["Pearls", "Crystals", "Purple stones", "Agate stones", "Green stones", "Red coral", "Dark green stones", "Pale pink stones"],img:"alexmini_1",img2:"alexmini_2",desc:"A smaller-scale take on Alexandria - cultured freshwater pearls, decorative crystal, amethyst, agate, coral, malachite and rose quartz on a gold-toned stainless steel chain.",care:"Pearl must not contact perfume or water. Handle gently."},
+  {id:21,name:"Hurghada",stoneDots:[{s:"Coral",x:29.4,y:50.5},{s:"Turquoise",x:47.8,y:59.4},{s:"Turquoise",x:68.3,y:41.7},{s:"Turquoise",x:73.8,y:48.0},{s:"Turquoise",x:74.2,y:55.0},{s:"Turquoise",x:66.7,y:60.0}],photoFinish:"silver",type:"Bracelet",price:499,sizes:["Small","Medium","Large","Extra Large"],stones:["Turquoise", "Turquoise", "Coral"],parts:["Large centre stone", "Small stones on one side", "Stones on the other side"],img:"hurghada_1",img2:"hurghada_2",desc:"Coral and turquoise threaded together on hand-wound copper wire - a warm, coastal pairing inspired by the Red Sea.",care:"Coral and turquoise are porous - avoid water, perfume, lotions and direct sunlight."},
   {id:6,name:"Rosetta",type:"Bracelet",price:449,sizes:["Small","Medium","Large","Extra Large"],stones:["Rose Quartz", "Amethyst", "Pearl"],parts:["Large centre stone", "Two stones beside it", "Small pearls"],img:"rosetta_4",img2:"rosetta_5",img3:"rosetta_6",desc:"Rose quartz at the heart of a hand-coiled copper spiral, with amethyst and cultured freshwater pearl beads.",care:"Remove before washing hands. Apply products first, then wear.",delicateNote:"Artisanal Note: Designed with a single, delicate layer of pure copper. This piece possesses a flexible, delicate fluidity that contours elegantly to your form - handle with care as a true statement of minimalist luxury."},
   {id:14,name:"Snow",initShades:{2:"As pictured"},shadeOptions:["As pictured","Ruby Red","Orange","Transparent Orange","Mustard Yellow","Emerald Green","Teal","Light Blue","Navy","Lilac"],shadeIdx:2,photoFinish:"silver",type:"Bracelet",subtype:"Statement",price:449,sizes:["Small","Medium","Large","Extra Large"],stones:["Turquoise", "Turquoise", "Crystal Quartz", "Pearl", "Amethyst"],parts:["Large centre stone", "Small stones", "Crystals", "Pearls", "Small purple stones"],img:"snow_1",img2:"snow_2",img3:"snow_3",desc:"Turquoise in varying shades on hand-wound copper wire, with decorative crystal, cultured freshwater pearl and amethyst. Ethereal, clean, and effortlessly refined.",care:"Turquoise - avoid water, perfume and direct sunlight. Pearl must not contact liquids or perfume."},
   {id:4,name:"Sahl Hasheesh",initShades:{1:"As pictured"},shadeOptions:["As pictured","Ruby Red","Orange","Transparent Orange","Mustard Yellow","Emerald Green","Teal","Light Blue","Navy","Lilac"],shadeIdx:1,type:"Bracelet",price:399,sizes:["Small","Medium","Large","Extra Large"],stones:["Tiger's Eye","Crystal Quartz"],parts:["Round brown stones", "Small coloured beads"],img:"sahlhasheesh_4",img2:"sahlhasheesh_5",desc:"Tiger's Eye and decorative crystal threaded across a copper wire structure, anchored by hand-wound spiral clasps for added strength. Textured, earthy, made to wear every day.",care:"Copper darkens naturally. Wipe with a soft dry cloth, or use the Dorra copper care kit on the copper only.",durabilityNote:"Crafted with extra structural wire spirals for enhanced durability and a resilient shape."},
@@ -1433,6 +1433,25 @@ const CSS_LINES=[
   ".order-line{font-size:15px;color:var(--ink);line-height:1.5;margin:0 0 10px;font-weight:500;}",
   ".bk-mini{display:none;}",
   "@media(max-width:680px){.bk-mini{display:flex;align-items:center;gap:10px;margin-left:auto;background:none;border:none;padding:4px 0;cursor:pointer;min-width:0;}.bk-mini-img{width:44px;height:44px;flex:none;overflow:hidden;background:var(--cr2);}.bk-mini-img img{width:100%;height:100%;object-fit:cover;display:block;}.bk-mini-name{font-family:var(--serif);font-size:19px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}}",
+  ".tp-layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;}",
+  ".tp-sq{position:relative;width:min(100cqw,100cqh);height:min(100cqw,100cqh);pointer-events:none;}",
+  ".tp-pos{position:absolute;width:0;height:0;}",
+  ".tp-dot{position:absolute;left:-17px;top:-17px;width:34px!important;max-width:none!important;height:34px!important;padding:0!important;box-sizing:border-box;border:none;background:none;cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;min-height:0;opacity:0;animation:tpIn 1.2s ease .5s forwards;}",
+  ".tp-dot-i{position:relative;width:9px!important;height:9px!important;flex:none;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1.5px rgba(245,239,227,.9);display:block;}",
+  ".tp-dot-i::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--gold);opacity:0;animation:tpRing 4.8s ease-in-out 1.6s infinite;}",
+  ".tp-dot.on .tp-dot-i::after{animation:none;opacity:.7;}",
+  "@keyframes tpIn{to{opacity:1;}}",
+  "@keyframes tpRing{0%,100%{opacity:0;transform:scale(.8);}50%{opacity:.55;transform:scale(1.25);}}",
+  ".tp-label{position:absolute;top:16px;left:0;width:max-content;max-width:190px;background:var(--cr);color:var(--ink);border:1px solid rgba(184,145,60,.5);padding:9px 12px;font-size:13px;line-height:1.45;pointer-events:auto;z-index:6;box-shadow:0 4px 16px rgba(26,18,10,.12);animation:tpLb .4s ease both;transform:translateX(-50%);}",
+  ".tp-label.tp-l{transform:translateX(-14px);}.tp-label.tp-r{transform:translateX(calc(-100% + 14px));}",
+  ".tp-label.tp-up{top:auto;bottom:16px;}",
+  ".tp-label strong{display:block;font-weight:500;font-size:14px;margin-bottom:2px;}.tp-label span{display:block;color:var(--ink3);}",
+  "@keyframes tpLb{from{opacity:0;}to{opacity:1;}}",
+  ".tp-hint{position:absolute;left:12px;top:12px;z-index:4;background:rgba(245,239,227,.92);color:var(--ink3);font-size:12px;letter-spacing:.04em;padding:5px 10px;pointer-events:none;opacity:0;animation:tpIn 1s ease 1s forwards;}",
+  "@media(prefers-reduced-motion:reduce){.tp-dot{animation:none;opacity:1;}.tp-dot-i::after{animation:none;opacity:0;}.tp-label{animation:none;}.tp-hint{animation:none;opacity:1;}}",
+  ".wire-wrap{position:relative;padding:0 0 78px 20px;}",
+  ".wire-wrap .timeline-row{position:relative;z-index:1;}",
+  ".wire-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0;}",
   ".field-note{background:none;border:none;padding:0;font-size:13px;color:var(--ink3);margin-top:6px;}",
   ".ty-top{background:var(--g);padding:22px 0;}",
   ".ty-body{padding:28px var(--edge) 40px;max-width:520px;margin:0 auto;}",
@@ -2059,6 +2078,40 @@ function CarePage({setPage,onA}){useRv();return(<div className="pg-top">
               if(kit&&onA){onA(kit,[],kit.price);}
             }}>Add Copper Care Kit, EGP 150</button></div></div></div>);}
 
+function WireTimeline({items}){
+  const wrap=useRef(null),svg=useRef(null),path=useRef(null),len=useRef(0);
+  useEffect(()=>{
+    const w=wrap.current,p=path.current,sv=svg.current;if(!w||!p||!sv)return;
+    const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf=0,live=false;
+    const build=()=>{
+      const W=w.offsetWidth,H=w.offsetHeight;const wr=w.getBoundingClientRect();
+      sv.setAttribute("viewBox","0 0 "+W+" "+H);
+      let d="M 6 0";
+      const nums=[...w.querySelectorAll(".timeline-num")];
+      nums.forEach(n=>{const r=n.getBoundingClientRect();const cx=r.left-wr.left+r.width/2,cy=r.top-wr.top+r.height/2;const rx=Math.max(r.width/2+9,24),ry=r.height/2+9;
+        d+=" L 6 "+(cy-ry-18)+" C 6 "+(cy-ry-6)+" "+(cx-rx*.6)+" "+(cy-ry)+" "+cx+" "+(cy-ry)+" A "+rx+" "+ry+" 0 0 1 "+cx+" "+(cy+ry)+" A "+rx+" "+ry+" 0 0 1 "+(cx-rx)+" "+cy+" C "+(cx-rx-4)+" "+(cy+ry*.8)+" 6 "+(cy+ry*.5)+" 6 "+(cy+ry+14);});
+      const sy=H-44;d+=" L 6 "+(sy-30);
+      // spiral
+      const cx=34,cy=sy,turns=2.4,steps=70,R=24;
+      for(let k=0;k<=steps;k++){const t=k/steps;const a=Math.PI*(1+2*turns*t);const rad=R*(1-t)+2;d+=" L "+(cx+Math.cos(a)*rad*1.0-(0))+" "+(cy+Math.sin(a)*rad*(k===0?1:1)+ (1-t)*0);}
+      p.setAttribute("d",d);len.current=p.getTotalLength();p.style.strokeDasharray=len.current;
+      draw();
+    };
+    const draw=()=>{raf=0;if(!len.current)return;if(reduce){p.style.strokeDashoffset=0;return;}const r=w.getBoundingClientRect();const vh=window.innerHeight||800;const pr=Math.min(1,Math.max(0,(vh*0.8-r.top)/(r.height+vh*0.05)));p.style.strokeDashoffset=len.current*(1-pr);};
+    const onScroll=()=>{if(!raf)raf=requestAnimationFrame(draw);};
+    const io=window.IntersectionObserver?new IntersectionObserver(([e])=>{if(e.isIntersecting&&!live&&!reduce){live=true;window.addEventListener("scroll",onScroll,{passive:true});draw();}else if(!e.isIntersecting&&live){live=false;window.removeEventListener("scroll",onScroll);draw();}},{rootMargin:"100px 0px"}):null;
+    if(io)io.observe(w);else if(!reduce){live=true;window.addEventListener("scroll",onScroll,{passive:true});}
+    build();
+    const ro=window.ResizeObserver?new ResizeObserver(()=>build()):null;if(ro)ro.observe(w);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
+    return()=>{if(io)io.disconnect();if(ro)ro.disconnect();window.removeEventListener("scroll",onScroll);if(raf)cancelAnimationFrame(raf);};
+  },[]);
+  return(<div className="wire-wrap" ref={wrap}>
+    <svg className="wire-svg" ref={svg} aria-hidden="true" focusable="false"><path ref={path} d="" fill="none" stroke="#b8913c" strokeOpacity=".6" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" style={{willChange:"stroke-dashoffset"}}/></svg>
+    {items.map(item=><div key={item.n} className="timeline-row"><div className="timeline-num">{item.n}</div><div><div className="timeline-title">{item.t}</div><p className="timeline-sub">{item.tx}</p></div></div>)}
+  </div>);
+}
 function StoryPage(){useRv();return(<div className="pg-top">
   <div className="story-split">
     <div className="story-left">
@@ -2071,7 +2124,7 @@ function StoryPage(){useRv();return(<div className="pg-top">
         {IMGS.logo_ar&&<img src={IMGS.logo_ar} alt="Dorra" style={{height:100,width:"auto",flexShrink:0}}/>}
       </div>
       <p style={{fontSize:15,color:"var(--cream-t)",lineHeight:2.0,maxWidth:380,marginBottom:24,fontWeight:400}} data-rv data-d="2">In Arabic, Dorra means pearl - not found in the earth, but grown slowly inside a living shell, layer by layer, until it glows.</p>
-      <div data-rv data-d="3">{[{n:"01",t:"The stone is chosen",tx:"Every piece begins with a stone selected for what it carries, not just how it looks."},{n:"02",t:"The copper is shaped",tx:"Raw copper wire, wound by hand over 2-4 days. No molds. No machines."},{n:"03",t:"The piece is finished",tx:"Polished, paired with its stone card, wrapped in a Dorra dust bag or tin."},{n:"04",t:"It finds its wearer",tx:"Every Dorra piece is made to order, for one person."}].map(item=><div key={item.n} className="timeline-row"><div className="timeline-num">{item.n}</div><div><div className="timeline-title">{item.t}</div><p className="timeline-sub">{item.tx}</p></div></div>)}</div>
+      <div data-rv data-d="3"><WireTimeline items={[{n:"01",t:"The stone is chosen",tx:"Every piece begins with a stone selected for what it carries, not just how it looks."},{n:"02",t:"The copper is shaped",tx:"Raw copper wire, wound by hand over 2-4 days. No molds. No machines."},{n:"03",t:"The piece is finished",tx:"Polished, paired with its stone card, wrapped in a Dorra dust bag or tin."},{n:"04",t:"It finds its wearer",tx:"Every Dorra piece is made to order, for one person."}]}/></div>
     </div>
     <div className="story-right">{IMGS.logo_ar&&<img src={IMGS.logo_ar} alt="" style={{height:150,width:"auto"}}/>}</div>
   </div>
@@ -2464,6 +2517,10 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
   const[baseMetal,setBaseMetal]=useState(photoFin);
   useEffect(()=>{setBaseMetal(product.photoFinish||"gold");},[product.id]);
   const[swaps,setSwaps]=useState(()=>product.stones?[...product.stones]:[]);
+  const[dotOpen,setDotOpen]=useState(null);
+  const[dotHint,setDotHint]=useState(()=>{try{return sessionStorage.getItem("dorra_dot_hint")!=="1";}catch(e){return true;}});
+  useEffect(()=>{setDotOpen(null);},[idx,product.id]);
+  useEffect(()=>{if(dotOpen==null)return;const h=e=>{if(!e.target.closest||!e.target.closest(".tp-dot,.tp-label"))setDotOpen(null);};document.addEventListener("pointerdown",h);return()=>document.removeEventListener("pointerdown",h);},[dotOpen]);
   const[stoneSet,setStoneSet]=useState(false);
   const stoneRef=useRef(null);
   const needStone=!!product.stoneChoices&&!stoneSet;
@@ -2609,7 +2666,7 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
             {imgs.length===0&&product.menVersions&&<div className="photo-soon">Photo coming soon</div>}
             {imgs.map((imgKey,i)=>(
               <div key={imgKey} style={{
-                position:"absolute",inset:0,background:IMG_BG[imgKey]||"#eee9d0",
+                position:"absolute",inset:0,containerType:"size",background:IMG_BG[imgKey]||"#eee9d0",
                 transform:"translateX(calc("+((i-idx)*100)+"% + "+drag+"px))",
                 transition:dragRef.current.dragging?"none":"transform .4s cubic-bezier(.22,.61,.36,1)"
               }}>
@@ -2617,6 +2674,14 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
                   ?<img src={IMGS[imgKey]} alt={product.name} draggable="false" style={{width:"100%",height:"100%",objectFit:"contain",display:"block"}}/>
                   :<div style={{width:"100%",height:"100%",background:"var(--g)"}}/>
                 }
+                {product.stoneDots&&imgKey===product.img&&i===idx&&<div className="tp-layer"><div className="tp-sq">
+                  {product.stoneDots.map((d,k)=>{const open=dotOpen===k;const crys=d.s==="Crystal Quartz";const nm=crys?"Decorative crystal":d.s;const line=crys?"Decorative crystal, man-made and chosen for its colour":(STONE_LINE[d.s]||"");const side=d.x<30?"l":(d.x>70?"r":"c");return(
+                    <span key={d.s} className="tp-pos" style={{left:d.x+"%",top:d.y+"%"}}>
+                      <button type="button" className={"tp-dot"+(open?" on":"")} aria-label={"Stone: "+nm} aria-expanded={open} onClick={e=>{e.stopPropagation();setDotOpen(open?null:k);if(dotHint){setDotHint(false);try{sessionStorage.setItem("dorra_dot_hint","1");}catch(er){}}}}><span className="tp-dot-i"/></button>
+                      {open&&<div className={"tp-label tp-"+side+(d.y>62?" tp-up":"")} role="status" onClick={e=>e.stopPropagation()}><strong>{nm}</strong><span>{line}</span></div>}
+                    </span>);})}
+                </div></div>}
+                {product.stoneDots&&imgKey===product.img&&i===idx&&dotHint&&<span className="tp-hint">Tap the stones</span>}
               </div>
             ))}
           </div>
