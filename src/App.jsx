@@ -240,7 +240,7 @@ const CATALOG=[
   {id:1,name:"The Original",initShades:{0:"As pictured"},shadeOptions:["As pictured","Ruby Red","Orange","Transparent Orange","Mustard Yellow","Emerald Green","Teal","Light Blue","Navy","Lilac"],shadeIdx:0,photoLabels:["Front","Side","Close-up"],hidden:true,type:"Bracelet",price:499,sizes:["Small","Medium","Large","Extra Large"],stones:["Crystal Quartz","Pearl"],img:"original_1",img2:"original_2",img3:"original_3",desc:"Delicate copper wirework with decorative crystal and cultured freshwater pearls. The piece that started it all - minimal, intentional, complete.",care:"Decorative crystal - handle gently. Pearl must not contact liquids."},
   {id:5,name:"The Citadel",initShades:{0:"As pictured"},shadeOptions:["As pictured","Ruby Red","Orange","Transparent Orange","Mustard Yellow","Emerald Green","Teal","Light Blue","Navy","Lilac"],shadeIdx:0,photoLabels:["Front","Close-up","Side"],hidden:true,type:"Bracelet",price:599,sizes:["Small","Medium","Large","Extra Large"],stones:["Crystal Quartz","Pearl","Hematite","Turquoise"],img:"citadel_1",img2:"citadel_2",img3:"citadel_3",desc:"Decorative crystal anchors this piece, surrounded by cultured freshwater pearls, hematite, and turquoise on a doubled copper wire base with gold accents.",care:"Decorative crystal - keep away from water. Remove before washing hands."},
   {id:12,name:"Onyx",initShades:{2:"As pictured"},shadeOptions:["As pictured","Ruby Red","Orange","Transparent Orange","Mustard Yellow","Emerald Green","Teal","Light Blue","Navy","Lilac"],shadeIdx:2,photoLabels:["Pair","Single","Side"],hidden:true,type:"Earring",price:377,stones:["Pearl","Hematite","Crystal Quartz"],img:"onyx_1",img2:"onyx_2",img3:"onyx_3",desc:"Cultured freshwater pearl, deep hematite, and decorative crystal rondelles on gold stainless steel hooks. Three stones, one intention - worn light, felt deeply.",care:"Pearl must not contact perfume or water. Put on last, take off first."},
-  {id:31,name:"Mi Amore",hidden:!MEN_LAUNCH,men:true,noCopper:true,noSwap:true,type:"Bracelet",price:499,limited:true,stockSlug:"mi-amore",sizes:["Small to Medium","Large to Extra Large"],sizeNote:"Adjustable chain, so you can wear it tighter or looser.",menVersions:true,priceThree:449,fromPrice:449,quiet:true,imgThree:["mi_amore_three_1","mi_amore_three_2"],measureWrist:true,materialsText:"Hematite throughout. The middle stones are either tiger's eye, agate, malachite and lava stone, or one of those stones three times. Silver-toned clasp, adjustable chain.",note:"Stones vary in colour and pattern, so yours will look a little different from the photo.",stones:["Hematite","Agate","Tiger's Eye","Malachite","Lava Stone"],img:"mi_amore_1",img2:"mi_amore_2",desc:"Dark, shiny hematite beads with statement stones in the middle: four different stones, or one stone three times. The middle stones are slightly larger than the hematite beads around them. Made by hand in small batches.",care:"Take it off before water, perfume and sport. Wipe with a soft dry cloth."},
+  {id:31,name:"Mi Amore",photoLabels:["Four stones","Four stones, side","Three tiger's eye","Three tiger's eye, side"],hidden:!MEN_LAUNCH,men:true,noCopper:true,noSwap:true,type:"Bracelet",price:499,sizes:["Small to Medium","Large to Extra Large"],sizeNote:"Adjustable chain, so you can wear it tighter or looser.",menVersions:true,priceThree:449,fromPrice:449,quiet:true,imgThree:["mi_amore_three_1","mi_amore_three_2"],measureWrist:true,materialsText:"Hematite throughout. The middle stones are either tiger's eye, agate, malachite and lava stone, or one of those stones three times. Natural stones, adjustable chain.",note:"Stones vary in colour and pattern, so yours will look a little different from the photo.",stones:["Hematite","Agate","Tiger's Eye","Malachite","Lava Stone"],img:"mi_amore_1",img2:"mi_amore_2",desc:"Dark, shiny hematite beads with statement stones in the middle: four different stones, or one stone three times. The middle stones are slightly larger than the hematite beads around them. Made to order, by hand.",care:"Take it off before water, perfume and sport. Wipe with a soft dry cloth."},
   {id:13,name:"Copper Care Kit",type:"Care",price:150,stones:[],materialsText:"Care tin, polishing cloth, care card.",img:"care_kit",img2:"",desc:"A copper care tin, a soft polishing cloth and a care card. Works best on necklaces, and you can use it on your non-Dorra copper pieces too. Free with every order over EGP 700, or add one for EGP 150.",care:"1. Lightly apply to the copper, avoiding the stones. 2. Let it sit for a little while. 3. Gently wipe with the cloth."},
 ];
 
@@ -2592,7 +2592,9 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
   const stoneRef=useRef(null);
   const needStone=!!product.stoneChoices&&!stoneSet;
   useEffect(()=>{setStoneSet(false);},[product.id]);
-  const[miVer,setMiVer]=useState("four");
+  const[miVer,setMiVer]=useState("");
+  const verRef=useRef(null);
+  const needVer=!!product.menVersions&&!miVer;
   const[miStone,setMiStone]=useState("Tiger's Eye");
   const miSw=miVer==="three"?"Three "+miStone:"Four stones";
   const[colour,setColour]=useState(product.colourOptions?product.colourOptions[0]:"");
@@ -2615,7 +2617,7 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
     if(!product.noSwap&&(s==="Crystal Quartz"||s==="Lava Stone"))return s+" ("+(stoneShades[i]||(s==="Crystal Quartz"?((product.shadeOptions&&product.shadeOptions[0])||(product.type==="Ring"?CQ_SHADES_RING[0]:"Light Blue")):"Black"))+")";
     return s;
   });
-  const entries=(product.menVersions&&miVer==="three")?(product.imgThree||[]).filter(k=>k&&IMGS[k]).map(k=>({img:k})):phEntries(product);
+  const entries=product.menVersions?[...phEntries(product),...(product.imgThree||[]).filter(k=>k&&IMGS[k]).map(k=>({img:k}))]:phEntries(product);
   const imgs=entries.map(e=>e.img);
   const phC=phCtx(product,{finish:baseMetal,chain,colour,sw:annotated,stoneUnset:needStone});
   const phR=phPick(product,phC,entries);
@@ -2626,8 +2628,8 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
   const phText=(phR.cost>0&&(!viewE||phR.top.includes(viewE)))?phNote(viewE||phR.entry,phC):"";
   const phLabs=phLabels(entries,product);
   const rowRef=useRef(null);
-  const phSig=JSON.stringify(phC)+"|"+(product.menVersions?miVer:"");
-  useEffect(()=>{const best=phR.entry?entries.indexOf(phR.entry):0;setIdx(cur=>{const e=entries[cur];if(e&&phCost(e,phC)===phR.cost)return cur;return best<0?0:best;});},[phSig,product.id]);
+  const phSig=JSON.stringify(phC)+"|"+(product.menVersions?miVer+"|"+miStone:"");
+  useEffect(()=>{if(product.menVersions){const fourN=phEntries(product).length;setIdx(miVer==="three"&&miStone==="Tiger's Eye"?fourN:0);return;}const best=phR.entry?entries.indexOf(phR.entry):0;setIdx(cur=>{const e=entries[cur];if(e&&phCost(e,phC)===phR.cost)return cur;return best<0?0:best;});},[phSig,product.id]);
   useEffect(()=>{const r=rowRef.current;if(!r)return;const c=r.children[idx];if(c){r.scrollTo({left:Math.max(0,c.offsetLeft-(r.clientWidth-c.offsetWidth)/2),behavior:"smooth"});}},[idx]);
   const chooseView=()=>{
     const e=viewE;if(!e)return;
@@ -2695,6 +2697,7 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
   const showBar=useGone(addRef,60,product.id);
   const doAdd=(fromBar)=>{
     if(needStone){if(stoneRef.current)stoneRef.current.scrollIntoView({behavior:"smooth",block:"center"});return;}
+    if(needVer){if(verRef.current)verRef.current.scrollIntoView({behavior:"smooth",block:"center"});return;}
     if(product.sizes&&product.sizes.length>0&&!selSize){setSizeErr(true);if(sizeRef.current)sizeRef.current.scrollIntoView({behavior:"smooth",block:"center"});return;}
     const annotatedSwaps=annotated;
     if(product.chainOptions&&chain==="Thicker"&&baseMetal==="silver"){setChain("Fine");setChainMsg("Silver-toned comes in the fine chain.");return;}
@@ -2837,8 +2840,8 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
               </div>
               {chainMsg&&<p style={{fontSize:14,color:"var(--ink3)",margin:"8px 0 0",lineHeight:1.5}}>{chainMsg}</p>}
             </div>}
-          {product.menVersions&&<div style={{marginBottom:16}}>
-            <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:8}}>Middle stones</div>
+          {product.menVersions&&<div ref={verRef} style={{marginBottom:16}}>
+            <div style={{fontSize:14,letterSpacing:".02em",textTransform:"uppercase",color:"var(--gold-t)",marginBottom:8}}>Choose your version</div>
             {[{id:"four",t:"Four stones",pr:product.price,d:"Tiger's eye, agate, malachite and lava stone."},{id:"three",t:"One stone, three times",pr:product.priceThree,d:"Three beads of the same stone."}].map(o=>(
               <button key={o.id} type="button" className={"mv-opt"+(miVer===o.id?" on":"")} aria-pressed={miVer===o.id} onClick={()=>{setMiVer(o.id);setIdx(0);}}>
                 <span><span className="mv-t">{o.t}</span><span className="mv-d">{o.d}</span></span>
@@ -2851,7 +2854,7 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
                   <span className="swc-pic">{SP[o]?<img src={SP[o]} alt=""/>:null}</span><span className="swc-n">{dn(o)}</span>
                 </button>)}
               </div>
-              {imgs.length>0&&miStone!=="Tiger's Eye"&&<p style={{fontSize:14,color:"var(--ink3)",margin:"8px 0 0",lineHeight:1.5}}>Shown in tiger's eye. Yours will be made in {miStone.toLowerCase()}.</p>}
+              {imgs.length>0&&miStone!=="Tiger's Eye"&&<p style={{fontSize:14,color:"var(--ink3)",margin:"8px 0 0",lineHeight:1.5}}>Shown with four stones. Yours will be made with three {miStone.toLowerCase()}.</p>}
             </>}
             <p style={{fontSize:14,color:"var(--ink3)",margin:"8px 0 0",lineHeight:1.5}}>The rest of the bracelet is hematite.</p>
           </div>}
@@ -2903,12 +2906,12 @@ function DetailPage({product,initStone,onBack,onA,onV,cart,freeTin}){
             <PackChoice kind={tinKindForType(product.type)} on={tinOn} onChange={setTinOn} thumb={48} label={isGift?(freeUnused?"FREE":"+EGP "+TIN_PRICE):undefined}/>
             {isGift&&<p style={{fontSize:13,color:"var(--ink3)",margin:"6px 0 0",lineHeight:1.6,fontStyle:"italic"}}>{freeUnused?"One tin is free with any bracelet or necklace order.":"Your free tin is already in your cart. Add another for EGP "+TIN_PRICE+"."}</p>}
           </div>}
-          {product.type!=="Care"&&<p className="order-line">{(needStone||needSize)?("Please choose your "+(needStone&&needSize?"stone and size":needStone?"stone":"size")):"Your order: "+orderParts.join(", ")}</p>}
+          {product.type!=="Care"&&<p className="order-line">{(needStone||needSize||needVer)?("Please choose your "+(needVer&&needSize?"version and size":needVer?"version":needStone&&needSize?"stone and size":needStone?"stone":"size")):"Your order: "+orderParts.join(", ")}</p>}
           {isSoldOut(product,stockNow)?<div className="soldout-box"><p>{SOLD_OUT_TEXT}</p><a className="btn-wa" href={SOCIAL.whatsapp} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></div>:<button ref={addRef} className="detail-add-btn" onClick={()=>doAdd(false)}>
             {product.price==null?"Price coming soon":<>Add to Cart &nbsp; {fmt(price+tinCost)}</>}
           </button>}
           {product.noSwap&&!product.quiet&&<p style={{fontSize:14,color:"var(--ink)",lineHeight:1.6,margin:"0 0 12px"}}>Want different stones or separators? DM us on Instagram.</p>}
-          {product.type!=="Care"&&<p className="making-line">Made for you in 2-4 days, then delivered.</p>}
+          {product.type!=="Care"&&<p className="making-line">{product.menVersions?"Made to order in 2–4 days":"Made for you in 2-4 days, then delivered."}</p>}
           {product.stones&&product.stones.length>0&&!product.noSwap&&!product.lockedStone&&<div style={{marginBottom:14}}>
             <SwapPanel intro={product.swapIntro} origNames={product.origNames} origPics={product.origPics} fixedParts={product.fixedParts} parts={product.parts} initShades={product.initShades} stones={product.stones} swaps={swaps} setSwaps={setSwaps} price={product.price} currentPrice={price-lenAdd} shades={stoneShades} setShades={setStoneShades} freeSwap={product.freeSwap} isRing={product.type==="Ring"} lockedStone={product.lockedStone} allowedSwaps={product.allowedSwaps} shadeOptions={product.shadeOptions} stoneChoices={product.stoneChoices}/>
           </div>}
@@ -4418,7 +4421,6 @@ function AdminPanel({secret}){
         {/* ORDERS TAB */}
         {!loading&&tab==="orders"&&(
           <div>
-            <AdminStock secret={secret}/>
             {orders.length===0&&<p style={{color:G.faint,fontSize:14,textAlign:"center",padding:"40px 0"}}>No orders yet.</p>}
             {orders.map(o=>(
               <div key={o.ref||o._id} style={{background:G.card,marginBottom:12,padding:"18px 20px",borderLeft:"2px solid "+(statusColors[o.status]||G.gold)}}>
